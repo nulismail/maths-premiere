@@ -1,0 +1,11 @@
+# dépendances (réinstallées par npm ci)
+node_modules/
+# PRIVÉ : copies de l'élève, feuilles de la tablette, exports — ne jamais publier
+copies/
+data/
+_export/
+# site généré par tools/build-pages.js
+_site/
+*.log
+.DS_Store
+Thumbs.db

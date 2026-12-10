@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f′ — Maths 1ère</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <button id="navToggle" class="ibtn" title="Afficher / masquer le menu">☰</button>
+  <button id="brand" class="brand ibtn-text" title="Accueil"><span class="logo">f′</span><span>Maths 1ère · <b id="lessonName">Dérivation</b></span></button>
+  <div class="mid">
+    <span id="score" title="Réponses justes"></span>
+    <button id="chrono" class="pill chrono" title="Chronomètre">⏱</button>
+    <button id="timerBtn" class="pill" title="DS blanc chronométré (compte à rebours)">📝 DS blanc</button>
+  </div>
+  <div class="right">
+    <button id="sheetToggle" class="pill" title="Afficher / masquer la copie (S Pen)">✍️ Copie</button>
+    <button id="phoneBtn" class="pill phone off" title="Connecter le téléphone"><span id="phoneTxt">Téléphone non connecté</span></button>
+  </div>
+</header>
+
+<div id="layout">
+  <nav id="nav"></nav>
+  <main id="prob"></main>
+  <div id="splitter" title="Glisser pour redimensionner"></div>
+  <section id="sheet">
+    <div class="tools">
+      <div class="grp">
+        <button class="t col on" data-color="#1d4ed8" title="Bleu"><i style="background:#1d4ed8"></i></button>
+        <button class="t col" data-color="#111827" title="Noir"><i style="background:#111827"></i></button>
+        <button class="t col" data-color="#dc2626" title="Rouge"><i style="background:#dc2626"></i></button>
+        <button class="t col" data-color="#15803d" title="Vert"><i style="background:#15803d"></i></button>
+        <button class="t" id="tSize" title="Épaisseur">M</button>
+        <button class="t" id="tEraser" title="Gomme (E)">⌫</button>
+      </div>
+      <div class="grp">
+        <button class="t" id="tUndo" title="Annuler (Ctrl+Z)">↶</button>
+        <button class="t" id="tRedo" title="Rétablir (Ctrl+Y)">↷</button>
+        <button class="t" id="tClear" title="Effacer toute la copie">🗑</button>
+      </div>
+      <div class="grp">
+        <button class="t wide on" id="tFollow" title="La vue suit la zone où tu écris sur le téléphone">📱 Suivre</button>
+        <button class="t" id="tFit" title="Voir toute la largeur de la copie">⤢</button>
+        <button class="t" id="tZoomOut" title="Dézoomer">−</button>
+        <button class="t" id="tZoomIn" title="Zoomer">+</button>
+      </div>
+    </div>
+    <div id="canvasWrap">
+      <canvas id="board"></canvas>
+      <canvas id="overlay"></canvas>
+      <canvas id="cursor"></canvas>
+      <div id="emptyHint">Écris ici avec ton S Pen (téléphone)… ou à la souris.</div>
+    </div>
+    <div class="sheetFoot">
+      <span id="sheetName"></span>
+      <button id="correctBtn" class="primary">📸 Faire corriger ma copie par Claude</button>
+    </div>
+  </section>
+</div>
+
+<div id="drawer" class="hidden">
+  <div class="dhead"><b>Correction de ta copie</b><button id="drawerClose" class="x">✕</button></div>
+  <div id="drawerBody"></div>
+</div>
+
+<div id="modal" class="hidden">
+  <div class="mbox">
+    <button id="modalClose" class="x">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ink.js"></script>
+<script src="mathcheck.js"></script>
+<script src="lecons.js"></script>
+<script src="problems.js"></script>
+<script src="ch2.js"></script>
+<script src="ch4.js"></script>
+<script src="ds.js"></script>
+<script src="gen.js"></script>
+<script src="cours-ch2.js"></script>
+<script src="cours-ch3.js"></script>
+<script src="cours-ch4.js"></script>
+<script src="cours-ds.js"></script>
+<script src="graph.js"></script>
+<script src="cours.js"></script>
+<script src="exos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

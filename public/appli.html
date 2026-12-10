@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>f′ Entraînement maths</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="appli.css">
+</head>
+<body>
+<div id="app">
+  <header id="mtop">
+    <button id="mMenu" class="hb" title="Menu : cours et exercices">☰</button>
+    <div id="mTitle">Accueil</div>
+    <span id="mTimer" class="chrono"></span>
+    <span id="score"></span>
+    <div class="seg" id="views">
+      <button data-v="exo" title="Exercices seuls">📚</button>
+      <button data-v="split" title="Exercices + copie">◫</button>
+      <button data-v="copie" title="Copie seule">✍️</button>
+    </div>
+    <button id="mMore" class="hb" title="Plus d'options">⋮</button>
+  </header>
+  <div id="mmain">
+    <main id="prob"></main>
+    <section id="msheet">
+      <canvas id="board"></canvas>
+      <canvas id="overlay"></canvas>
+      <div id="emptyHint">Écris ici avec ton S Pen ✍️</div>
+      <div id="bar">
+        <button class="b" id="toggle" title="Masquer la barre">☰</button>
+        <button class="b col on" data-color="#1d4ed8" title="Bleu"><span class="dot" style="background:#1d4ed8"></span></button>
+        <button class="b col" data-color="#111827" title="Noir"><span class="dot" style="background:#111827"></span></button>
+        <button class="b col" data-color="#dc2626" title="Rouge"><span class="dot" style="background:#dc2626"></span></button>
+        <button class="b col" data-color="#15803d" title="Vert"><span class="dot" style="background:#15803d"></span></button>
+        <button class="b" id="size" title="Épaisseur">M</button>
+        <button class="b" id="eraser" title="Gomme">⌫</button>
+        <button class="b" id="undo" title="Annuler">↶</button>
+        <button class="b" id="redo" title="Rétablir">↷</button>
+        <button class="b" id="down" title="Descendre d'un écran">⇣</button>
+        <button class="b" id="fit" title="Recentrer">⤢</button>
+        <button class="b" id="lock" title="Bloquer le défilement au doigt">✋</button>
+        <button class="b" id="doc" title="Afficher l'énoncé">📄</button>
+        <button class="b" id="clear" title="Effacer toute la copie">🗑</button>
+      </div>
+      <div id="enonce"></div>
+    </section>
+  </div>
+</div>
+
+<div id="navWrap" class="hidden">
+  <aside id="navPanel">
+    <div class="nphead"><span class="logo">f′</span><b>Maths 1ère</b><button class="x" id="navClose">✕</button></div>
+    <nav id="nav"></nav>
+  </aside>
+</div>
+
+<div id="menu" class="hidden">
+  <button data-act="home">🏠 Accueil</button>
+  <button data-act="correct">📤 Faire corriger ma copie</button>
+  <button data-act="timer">📝 DS blanc chronométré</button>
+  <button data-act="draft">📝 Brouillon libre</button>
+  <button data-act="full">⛶ Plein écran</button>
+  <button data-act="install" class="hidden">📲 Installer l'appli</button>
+  <button data-act="pad" class="hidden">🖥 Écrire sur la copie du PC</button>
+  <button data-act="help">❔ Aide et gestes</button>
+  <div id="offState"></div>
+</div>
+
+<div id="mathkeys" class="hidden"></div>
+
+<div id="modal" class="hidden">
+  <div class="mbox">
+    <button id="modalClose" class="x">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ink.js"></script>
+<script src="mathcheck.js"></script>
+<script src="lecons.js"></script>
+<script src="problems.js"></script>
+<script src="ch2.js"></script>
+<script src="ch4.js"></script>
+<script src="ds.js"></script>
+<script src="gen.js"></script>
+<script src="cours-ch2.js"></script>
+<script src="cours-ch3.js"></script>
+<script src="cours-ch4.js"></script>
+<script src="cours-ds.js"></script>
+<script src="graph.js"></script>
+<script src="cours.js"></script>
+<script src="exos.js"></script>
+<script src="padinput.js"></script>
+<script src="localhub.js"></script>
+<script src="appli.js"></script>
+</body>
+</html>

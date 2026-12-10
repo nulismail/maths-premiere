@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1f2937">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Tablette S Pen</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root { --bar: 52px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e4e8ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; touch-action: none; }
+  #wrap { position: fixed; inset: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #overlay { pointer-events: none; }
+  #bar { position: fixed; left: max(6px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); z-index: 5;
+    display: flex; flex-direction: column; gap: 5px; padding: 6px; background: rgba(31, 41, 55, .92); border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  #bar.hidden > :not(#toggle) { display: none; }
+  .b { width: var(--bar); height: 40px; border: 0; border-radius: 10px; background: #374151; color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .b.on { background: #2563eb; }
+  .b:active { filter: brightness(1.3); }
+  .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; }
+  .sep { height: 1px; background: #4b5563; margin: 2px 4px; }
+  /* téléphone en paysage : la barre ne tient pas sur une colonne -> 2 ou 3 colonnes */
+  @media (max-height: 760px) {
+    #bar { display: grid; grid-template-columns: repeat(2, 46px); grid-auto-rows: 38px; gap: 4px; padding: 5px; }
+    #bar .b { width: 46px; height: 38px; font-size: 17px; }
+    #bar .sep { display: none; }
+    #toggle { grid-column: 1 / -1; width: auto !important; }
+    #bar.hidden { grid-template-columns: 46px; }
+  }
+  @media (max-height: 470px) {
+    #bar { grid-template-columns: repeat(3, 44px); grid-auto-rows: 36px; }
+    #bar .b { width: 44px; height: 36px; }
+    #bar.hidden { grid-template-columns: 44px; }
+  }
+  #status { position: fixed; right: 10px; top: 8px; z-index: 6; font-size: 12px; color: #374151; background: rgba(255,255,255,.85); padding: 3px 9px; border-radius: 99px; pointer-events: none; }
+  #status::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; margin-right: 6px; vertical-align: 0; }
+  #status.ok::before { background: #22c55e; }
+  #enonce { position: fixed; right: 8px; top: 34px; z-index: 6; width: min(560px, 62vw); max-height: 72vh; overflow: auto; background: rgba(255,255,255,.97);
+    border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; color: #111827; box-shadow: 0 6px 24px rgba(0,0,0,.18);
+    display: none; touch-action: pan-y; user-select: text; }
+  #enonce.show { display: block; }
+  #enonce h3 { margin: 0 0 6px; font-size: 15px; }
+  #enonce ol { padding-left: 20px; margin: 6px 0; }
+  #hint { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; background: rgba(17,24,39,.88); color: #fff; padding: 7px 14px;
+    border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+  #hint.show { opacity: 1; }
+  #rotate { display: none; position: fixed; inset: auto 0 60px 0; text-align: center; z-index: 7; pointer-events: none; }
+  #rotate span { background: #fde68a; color: #78350f; padding: 6px 12px; border-radius: 99px; font-size: 13px; }
+  @media (orientation: portrait) { #rotate { display: block; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="board"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+<div id="bar">
+  <button class="b" id="toggle" title="Masquer la barre">☰</button>
+  <button class="b on" id="pen" title="Stylo"><span class="dot" id="penDot" style="background:#111827"></span></button>
+  <button class="b" data-color="#111827" title="Noir"><span class="dot" style="background:#111827"></span></button>
+  <button class="b" data-color="#1d4ed8" title="Bleu"><span class="dot" style="background:#1d4ed8"></span></button>
+  <button class="b" data-color="#dc2626" title="Rouge"><span class="dot" style="background:#dc2626"></span></button>
+  <button class="b" data-color="#15803d" title="Vert"><span class="dot" style="background:#15803d"></span></button>
+  <button class="b" id="size" title="Épaisseur">M</button>
+  <button class="b" id="eraser" title="Gomme">⌫</button>
+  <div class="sep"></div>
+  <button class="b" id="undo" title="Annuler">↶</button>
+  <button class="b" id="redo" title="Rétablir">↷</button>
+  <button class="b" id="down" title="Descendre d'un écran">⇣</button>
+  <button class="b" id="fit" title="Recentrer">⤢</button>
+  <button class="b" id="lock" title="Bloquer le défilement au doigt">✋</button>
+  <button class="b" id="doc" title="Énoncé">📄</button>
+  <button class="b" id="full" title="Plein écran">⛶</button>
+</div>
+<div id="status">connexion…</div>
+<div id="enonce"></div>
+<div id="hint"></div>
+<div id="rotate"><span>↻ Tourne le téléphone en paysage pour plus de place</span></div>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="ink.js"></script>
+<script src="padinput.js"></script>
+<script src="pad.js"></script>
+</body>
+</html>

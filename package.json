@@ -1,0 +1,18 @@
+{
+  "name": "maths-premiere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entraînement maths de 1ère spécialité (suites, dérivation, variations) : cours, exercices corrigés automatiquement, exercices illimités, DS blancs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/selftest.js public && node tests/coursetest.js public && node tests/mathverif.js public && node tests/gentest.js public 300",
+    "build": "node tools/build-pages.js",
+    "site": "node tools/build-pages.js && node tools/serve-pages.js"
+  },
+  "dependencies": {
+    "katex": "^0.16.47",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.1"
+  }
+}

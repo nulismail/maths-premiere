@@ -1,0 +1,50 @@
+// Auto-test des banques d'exercices : chaque réponse attendue doit être acceptée par MathCheck,
+// chaque piège refusé, les tableaux bien formés, les identifiants uniques.
+// Usage : node selftest.js <dossier public>
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const PUB = process.argv[2];
+const win = {};
+win.window = win;
+const ctx = vm.createContext(win);
+for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ds.js', 'gen.js']) {
+  const p = path.join(PUB, f);
+  if (!fs.existsSync(p)) { console.log('(absent) ' + f); continue; }
+  vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: f });
+}
+const MC = win.MathCheck, P = win.PROBLEMS, C = win.CATEGORIES, LS = win.LESSONS;
+let errs = 0, n = 0;
+const bad = (m) => { errs++; console.log('✗ ' + m); };
+const ids = new Set(), cids = new Set();
+for (const c of C) { if (cids.has(c.id)) bad('catégorie en double ' + c.id); cids.add(c.id); if (!LS.some((l) => l.id === c.lesson)) bad('leçon inconnue ' + c.lesson); }
+for (const c of C) if (!P.some((p) => p.cat === c.id)) bad('catégorie vide ' + c.id);
+const input = (a) => (a.type === 'point' ? '(' + a.v.join(' ; ') + ')' : a.type === 'set' ? a.v.join(' ; ') : a.v);
+for (const p of P) {
+  if (ids.has(p.id)) bad('id en double ' + p.id); ids.add(p.id);
+  if (!cids.has(p.cat)) bad(p.id + ' : catégorie inconnue ' + p.cat);
+  if (![1, 2, 3].includes(p.level)) bad(p.id + ' : niveau');
+  if (!p.title || !p.qs || !p.qs.length) bad(p.id + ' : titre/questions');
+  p.qs.forEach((q, qi) => (q.ans || []).forEach((a, ai) => {
+    const where = `${p.id} Q${qi + 1}.${ai + 1} (${a.label || a.type})`;
+    n++;
+    if (a.type === 'tab') {
+      if (a.v.length !== a.xs.length - 1) bad(where + ` : ${a.v.length} cases pour ${a.xs.length} valeurs de x`);
+      const ok = a.mode === 'var' ? /^[ud]+$/ : /^[+-]+$/;
+      if (!ok.test(a.v.join(''))) bad(where + ' : symboles ' + a.v.join(''));
+      return;
+    }
+    if (a.type === 'choice') { if (!a.correct.length || a.correct.some((i) => i < 0 || i >= a.options.length)) bad(where + ' : choix'); return; }
+    if (a.type === 'vf') { if (typeof a.v !== 'boolean') bad(where + ' : vf'); return; }
+    if (a.type === 'free') return;
+    for (let k = 0; k < 3; k++) {
+      const r = MC.check(a, input(a));
+      if (r.status !== 'ok') { bad(where + ` : la réponse attendue « ${input(a)} » donne ${r.status} ${r.msg || ''}`); break; }
+    }
+    for (const tr of a.traps || []) {
+      const r = MC.check(a, tr.v);
+      if (r.status === 'ok') bad(where + ` : le piège « ${tr.v} » est accepté`);
+    }
+  }));
+}
+console.log(`${LS.length} leçons, ${C.length} catégories, ${P.length} problèmes, ${n} réponses testées : ${errs ? errs + ' erreur(s)' : 'tout est bon ✓'}`);
+for (const l of LS) console.log(`  ${l.id} : ${C.filter((c) => c.lesson === l.id).length} catégories, ${P.filter((p) => C.find((c) => c.id === p.cat)?.lesson === l.id).length} problèmes`);
+process.exitCode = errs ? 1 : 0;

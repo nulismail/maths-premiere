@@ -1,0 +1,110 @@
+/* Appli téléphone autonome : reprend app.css (énoncés, réponses) et ajoute la mise en page mobile. */
+html, body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+
+/* ---------- en-tête */
+#mtop { flex: 0 0 auto; height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 6px; padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
+.hb { width: 38px; height: 36px; border: 0; border-radius: 10px; background: var(--hover); color: var(--ink2); font-size: 18px; flex: 0 0 auto; }
+.hb:active { background: #e4e7ec; }
+#mTitle { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#score { font-size: 12px; color: var(--muted); white-space: nowrap; }
+#mTimer { font-size: 13px; font-weight: 700; border-radius: 99px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
+.seg { display: flex; background: #eaecf0; border-radius: 11px; padding: 2px; flex: 0 0 auto; }
+.seg button { width: 36px; height: 32px; border: 0; background: transparent; border-radius: 9px; font-size: 16px; }
+.seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, .15); }
+
+/* ---------- zones : exercices / copie */
+#mmain { flex: 1; min-height: 0; display: grid; }
+#prob { overflow: auto; padding: 12px 14px 90px 18px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--bg); }
+#msheet { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #e4e8ee; }
+body.v-exo #mmain { grid-template: 1fr / 1fr; } body.v-exo #msheet { display: none; }
+body.v-copie #mmain { grid-template: 1fr / 1fr; } body.v-copie #prob { display: none; }
+body.v-split #mmain { grid-template: 1fr / minmax(300px, 42%) 1fr; } body.v-split #prob { border-right: 1px solid var(--line2); }
+@media (orientation: portrait) {
+  body.v-split #mmain { grid-template: 46% 1fr / 1fr; }
+  body.v-split #prob { border-right: 0; border-bottom: 1px solid var(--line2); padding-bottom: 20px; }
+}
+#prob h2 { font-size: 19px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.hero { grid-template-columns: 1fr; padding: 18px; gap: 14px; border-radius: 16px; }
+.hero h1 { font-size: 23px; }
+.lgrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.lhero { gap: 12px; } .lhero .licon { width: 46px; height: 46px; font-size: 23px; } .lhero h1 { font-size: 22px; } .lhero p { font-size: 13px; }
+.segtabs { display: flex; } .segtabs button { flex: 1; padding: 9px 8px; }
+.ctitle { font-size: 23px; } .cp { font-size: 15.5px; } .cbox { padding: 11px 13px; font-size: 15px; }
+.gsl { flex-basis: 100%; } .gsl input { height: 28px; }
+.cnav button { padding: 10px 12px; } .cend .cread { width: 100%; }
+.home h2.hh { margin-top: 22px; }
+@media (max-width: 520px) { .hsteps li { padding: 7px 10px; } .hsteps span { display: none; } .hsteps li::before { grid-row: auto; } .hero p { font-size: 14px; } }
+.ans { grid-template-columns: auto minmax(0, 1fr) auto; }
+.ans input { font-size: 16px; padding: 9px 10px; } /* 16px : pas de zoom automatique au focus */
+.ans .chk { padding: 9px 11px; }
+.qact button { padding: 7px 11px; }
+.pnav button { padding: 11px 16px; }
+
+/* ---------- copie */
+#msheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#overlay { pointer-events: none; }
+#emptyHint { position: absolute; left: 55%; top: 40%; transform: translate(-50%, -50%); color: #94a3b8; font-size: 14px; pointer-events: none; background: rgba(255,255,255,.85); padding: 8px 14px; border-radius: 10px; white-space: nowrap; }
+#bar { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 5; display: grid; grid-template-columns: repeat(var(--cols, 1), 42px); grid-auto-rows: 36px; gap: 4px;
+  padding: 5px; background: rgba(31, 41, 55, .92); border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+#bar.hidden { display: grid !important; grid-template-columns: 42px; }
+#bar.hidden > :not(#toggle) { display: none; }
+#toggle { grid-column: 1 / -1; width: auto !important; }
+.b { width: 42px; height: 36px; border: 0; border-radius: 9px; background: #374151; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; touch-action: none; padding: 0; }
+.b.on { background: #2563eb; }
+.b:active { filter: brightness(1.3); }
+.dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; }
+body:not(.v-copie) #doc { display: none; }
+#enonce { position: absolute; right: 8px; top: 8px; z-index: 6; width: min(520px, 70%); max-height: 75%; overflow: auto; background: rgba(255,255,255,.97);
+  border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; color: #111827; box-shadow: 0 6px 24px rgba(0,0,0,.18); display: none; touch-action: pan-y; }
+#enonce.show { display: block; }
+#enonce h3 { margin: 0 0 6px; font-size: 15px; }
+#enonce ol { padding-left: 20px; margin: 6px 0; }
+
+/* ---------- liste des exercices (tiroir) */
+#navWrap { position: fixed; inset: 0; z-index: 25; background: rgba(15,23,42,.45); }
+#navPanel { position: absolute; left: 0; top: 0; bottom: 0; width: min(360px, 88vw); background: var(--panel); display: flex; flex-direction: column; box-shadow: 8px 0 30px rgba(0,0,0,.25); }
+.nphead { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.nphead .logo { width: 30px; height: 30px; font-size: 17px; border-radius: 9px; }
+.nphead .x { margin-left: auto; }
+#nav { flex: 1; overflow: auto; border-right: 0; padding-bottom: 40px; }
+#nav .item { padding: 10px 9px; font-size: 14.5px; }
+#nav .item.on::before { left: -10px; }
+
+/* ---------- menu ⋮ */
+#menu { position: fixed; right: 8px; top: 50px; z-index: 26; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 34px rgba(15,23,42,.25); padding: 6px; min-width: 250px; display: flex; flex-direction: column; }
+#menu button { text-align: left; border: 0; background: transparent; padding: 11px 12px; border-radius: 8px; font-size: 15px; color: var(--ink); }
+#menu button:active { background: #eef2f7; }
+#offState { font-size: 12px; color: var(--muted); padding: 8px 12px 4px; border-top: 1px solid var(--line); margin-top: 4px; line-height: 1.4; }
+
+/* ---------- clavier maths (au-dessus du clavier du téléphone) */
+#mathkeys { position: fixed; left: 0; right: 0; bottom: 0; z-index: 24; display: flex; gap: 5px; padding: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); background: #e2e8f0; border-top: 1px solid #cbd5e1; overflow-x: auto; }
+#mathkeys button { flex: 0 0 auto; min-width: 42px; height: 40px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 0 #94a3b8; font: 600 17px ui-monospace, Consolas, monospace; color: #0f172a; padding: 0 8px; touch-action: manipulation; }
+#mathkeys button.go { background: var(--accent); color: #fff; font-family: system-ui, sans-serif; font-size: 15px; }
+#mathkeys.hidden { display: none; }
+
+/* ---------- boîte de dialogue */
+.mbox { width: min(560px, 94vw); padding: 18px 18px; }
+.acts { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.acts button { border: 1px solid var(--line); background: #f8fafc; border-radius: 10px; padding: 12px 14px; font-size: 15px; text-align: left; }
+.acts button.primary { background: var(--accent); color: #fff; border: 0; }
+.mbox .thumb { max-height: 34vh; object-fit: contain; width: 100%; background: #fff; }
+#toast { bottom: 70px; max-width: 90vw; white-space: normal; text-align: center; }
+
+/* ---------- leçons, chrono, tableaux (téléphone) */
+#mTimer { min-width: 58px; text-align: center; border: 1px solid transparent; }
+#mTimer:not(.ds):not(.over):not(.fin) { background: var(--hover); color: var(--ink2); }
+#nav .ltabs { flex-wrap: nowrap; overflow-x: auto; top: 0; margin: 0 0 8px; padding: 8px 2px; }
+#nav .ltab { padding: 7px 12px; font-size: 13.5px; }
+
+.vt td.vc { min-width: 46px; height: 42px; }
+.vt th, .vt td { padding: 4px 4px; }
+.vt th { padding: 4px 6px; }
+@media (max-width: 440px) {
+  .vt { font-size: 12.5px; }
+  .vt th, .vt td { padding: 3px 2px; min-width: 22px; }
+  .vt th { padding: 3px 5px; }
+  .vt td.vc { min-width: 34px; font-size: 18px; }
+  .vt.var td.vc { font-size: 21px; }
+}
