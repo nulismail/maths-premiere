@@ -6,7 +6,7 @@ const PUB = process.argv[2];
 const katex = require(path.resolve(PUB, '..', 'node_modules', 'katex'));
 const win = {}; win.window = win;
 const ctx = vm.createContext(win);
-for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ds.js', 'gen.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js']) {
+for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js']) {
   vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), ctx, { filename: f });
 }
 const MC = win.MathCheck, P = win.PROBLEMS, LS = win.LESSONS, CO = win.COURSES;
@@ -89,8 +89,20 @@ for (const l of LS) {
     });
   }
 }
-// les exercices aussi : LaTeX des énoncés et corrections
-for (const p of P) { checkTex(p.intro, p.id + ' intro'); p.qs.forEach((q, i) => { checkTex(q.q, `${p.id} Q${i + 1}`); checkTex(q.sol, `${p.id} sol${i + 1}`); }); }
+// les exercices aussi : LaTeX des énoncés, corrections, indices, propositions, tableaux et messages de pièges
+for (const p of P) {
+  checkTex(p.intro, p.id + ' intro');
+  p.qs.forEach((q, i) => {
+    const w = `${p.id} Q${i + 1}`;
+    checkTex(q.q, w); checkTex(q.sol, `${p.id} sol${i + 1}`);
+    (q.hints || []).forEach((t) => checkTex(t, w + ' indice'));
+    (q.ans || []).forEach((a) => {
+      (a.options || []).forEach((t) => checkTex(t, w + ' proposition'));
+      (a.xs || []).forEach((t) => checkTex(`$${t}$`, w + ' tableau'));
+      (a.traps || []).forEach((t) => checkTex(t.m, w + ' piège'));
+    });
+  });
+}
 console.log(`${ns} sections de cours, ${nq} réponses de mini-exercices, ${ng} graphiques, ${nm} formules LaTeX : ${errs ? errs + ' erreur(s)' : 'tout est bon ✓'}`);
 for (const l of LS) console.log(`  ${l.id} : ${(CO[l.id] || []).length} sections, ${(CO[l.id] || []).reduce((n, s) => n + s.blocks.filter((b) => b.t === 'quiz').length, 0)} « À toi »`);
 process.exitCode = errs ? 1 : 0;

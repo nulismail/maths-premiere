@@ -6,7 +6,7 @@ const PUB = process.argv[2];
 const win = {};
 win.window = win;
 const ctx = vm.createContext(win);
-for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ds.js', 'gen.js']) {
+for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js']) {
   const p = path.join(PUB, f);
   if (!fs.existsSync(p)) { console.log('(absent) ' + f); continue; }
   vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: f });

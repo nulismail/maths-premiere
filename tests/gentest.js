@@ -192,6 +192,31 @@ const V = {
     derivOK(A(p, 0, 0), f, w); tableOK(A(p, 1, 0), df, w + ' signes'); tableOK(A(p, 2, 0), df, w + ' variations');
     ok(A(p, 1, 0).bars.includes(1) && +A(p, 1, 0).xs[1] === -p.P.c, w + ' : valeur interdite');
   },
+  'gen-v-param'(p, w) {
+    const { al, c, fa } = p.P, a = fnOf(A(p, 0, 0).v, [])({}), b = fnOf(A(p, 0, 1).v, [])({}), cc = fnOf(A(p, 0, 2).v, [])({});
+    const f = (x) => x ** 3 + a * x * x + b * x + cc, df = (x) => D1(f, x);
+    ok(near(f(0), c), w + ' : f(0)'); ok(near(f(al), fa), w + ' : f(al)'); ok(Math.abs(df(al)) < 1e-4, w + " : f'(al) = 0");
+    tableOK(A(p, 1, 0), df, w + ' variations'); const ch = A(p, 1, 1), max = df(al - 0.01) > 0;
+    ok(/maximum/.test(ch.options[ch.correct[0]]) === max, w + ' : nature'); const be = fnOf(A(p, 1, 2).v, [])({}); ok(be !== al && Math.abs(df(be)) < 1e-4, w + ' : autre extremum');
+  },
+  'gen-v-aux'(p, w) {
+    const f = ((F) => (x) => F({ x }))(fnOf(p.P.f)), g = ((F) => (x) => F({ x }))(fnOf(p.P.g)), { r } = p.P;
+    derivOK(A(p, 0, 0), f, w); ok(/ croissante$/.test(A(p, 0, 1).options[A(p, 0, 1).correct[0]]) && [-5, -1, 0, 2].every((x) => D1(f, x) > 0), w + ' : f croissante'); val(p, 0, 2, f(r), w); tableOK(A(p, 0, 3), f, w + ' signe de f');
+    derivOK(A(p, 1, 0), g, w); tableOK(A(p, 2, 0), (x) => D1(g, x), w + ' variations de g'); val(p, 2, 1, g(r), w); ok(Math.abs(D1(g, r)) < 1e-4, w + " : g'(r) = 0");
+  },
+  'gen-v-pos'(p, w) {
+    const f = ((F) => (x) => F({ x }))(fnOf(p.P.f)), { a, m } = p.P, T = (x) => f(a) + D1(f, a) * (x - a); lineOK(A(p, 0, 0), D1(f, a), f(a) - a * D1(f, a), w);
+    const g = fnOf(A(p, 1, 0).v); [-3.3, -1.1, 0.4, 2.7].forEach((x) => ok(near(g({ x }), f(x) - T(x), 1e-4), w + ' : différence'));
+    ok([m - 5, m - 0.013].every((x) => f(x) - T(x) < 1e-4) && [m + 0.013, m + 5].every((x) => f(x) - T(x) > -1e-4), w + ' : position'); const ch = A(p, 2, 0); ok(ch.options[ch.correct[0]].includes('en dessous de $T$ avant $' + m + '$'), w + ' : choix');
+  },
+  'gen-v-optim'(p, w) {
+    const { t, Lg, Vo, c } = p.P, best = (f, lo, hi, s) => { let x = lo, v = -Infinity; for (let i = 1; i < 4000; i++) { const u = lo + ((hi - lo) * i) / 4000, y = s * f(u); if (y > v) { v = y; x = u; } } return x; };
+    const eqf = (a, f) => { const g = fnOf(a.v), d = a.dom.x; [0.1, 0.4, 0.8].forEach((k) => { const x = d[0] + k * (d[1] - d[0]); ok(near(g({ x }), f(x), 1e-6), w + ' : ' + a.label); }); };
+    const F = { enclos: [(x) => x * (Lg - 2 * x), 0, Lg / 2, 1], boite: [(x) => x * x + (4 * x * Vo) / (x * x), 0, 40, -1], parabole: [(x) => 2 * x * (c - x * x), 0, Math.sqrt(c), 1], feuille: [(x) => x * (c - 2 * x) ** 2, 0, c / 2, 1] }[t], [f, lo, hi, s] = F, x0 = best(f, lo, hi, s);
+    const aX = t === 'boite' ? A(p, 1, 1) : A(p, 1, 0), aV = t === 'boite' ? A(p, 1, 3) : A(p, 1, 1), X = fnOf(aX.v, [])({});
+    ok(Math.abs(X - x0) <= (hi - lo) / 1000, `${w} : x optimal ${X} vs ${x0}`); ok(near(fnOf(aV.v, [])({}), f(X)), w + ' : valeur optimale');
+    if (t === 'boite') { eqf(A(p, 0, 0), (x) => Vo / (x * x)); eqf(A(p, 0, 1), f); derivOK(A(p, 1, 0), f, w); ok(near(fnOf(A(p, 1, 2).v, [])({}), Vo / (X * X)), w + ' : hauteur'); } else { eqf(A(p, 0, 0), f); derivOK(A(p, 0, 1), f, w); }
+  },
 };
 
 for (const p of P) {

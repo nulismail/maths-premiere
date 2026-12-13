@@ -102,7 +102,7 @@
       ],
     },
     {
-      id: 's2-q2', cat: 's2-geo', level: 2, time: 10, title: 'Sommes géométriques', ref: 'type manuel ex. 58, 120, 163',
+      id: 's2-q2', calc: true, cat: 's2-geo', level: 2, time: 10, title: 'Sommes géométriques', ref: 'type manuel ex. 58, 120, 163',
       intro: L`Attention au **nombre de termes** : de $q^0$ à $q^n$, il y en a $n+1$.`,
       qs: [
         { q: L`$w_n=4\left(\dfrac13\right)^{n-1}$ pour $n\geq1$ : calculer $w_1+\dots+w_{10}$ (forme exacte).`, ans: [num('somme =', '6(1-3^(-10))')],
@@ -112,7 +112,7 @@
       ],
     },
     {
-      id: 's2-q3', cat: 's2-geo', level: 2, time: 12, title: 'Pourcentages et échiquier', ref: 'type manuel ex. 128, 133',
+      id: 's2-q3', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'Pourcentages et échiquier', ref: 'type manuel ex. 128, 133',
       intro: L`**a)** Une production de 2000 unités la 1re année augmente de 10 % par an ($u_0=2000$). **b)** On pose 1 grain de riz sur la 1re case d'un échiquier, 2 sur la 2e, 4 sur la 3e… (64 cases).`,
       qs: [
         { q: L`a) $u_1$, $u_2$, $u_3$, puis $u_n$.`, ans: [num('u₁ =', '2200'), num('u₂ =', '2420'), num('u₃ =', '2662'), en('2000*1.1^n', 'uₙ =')],
@@ -140,7 +140,7 @@
 
     // ================================================================== ALGORITHMES
     {
-      id: 's2-al1', cat: 's2-algo', level: 2, time: 10, title: 'Programmes Python et tours de Hanoï', ref: 'type manuel ex. 132, 155',
+      id: 's2-al1', calc: true, cat: 's2-algo', level: 2, time: 10, title: 'Programmes Python et tours de Hanoï', ref: 'type manuel ex. 132, 155',
       intro: L`**Programme 1 :**${py('def suite(n):\n    u = 4\n    for i in range(n):\n        u = 2*u - 3\n    return u')}**Programme 2 :**${py('u = 2000\nn = 0\nwhile u &lt; 5000:\n    u = u * 1.1\n    n = n + 1\nprint(n)')}`,
       qs: [
         { q: L`Que renvoie suite(3) ?`, ans: [num('suite(3) =', '11')], sol: L`$4\to5\to7\to11$.` },
@@ -153,7 +153,7 @@
 
     // ================================================================== PROBLÈMES
     {
-      id: 's2-p1', cat: 's2-pb', level: 3, time: 15, title: 'Médicament : suite arithmético-géométrique', ref: 'type manuel ex. 137, 153',
+      id: 's2-p1', calc: true, cat: 's2-pb', level: 3, time: 15, title: 'Médicament : suite arithmético-géométrique', ref: 'type manuel ex. 137, 153',
       intro: L`Un patient prend 400 mg d'un médicament chaque jour ; chaque jour, 25 % de la quantité présente est éliminée. $a_0=400$ et $a_{n+1}=0{,}75\,a_n+400$.`,
       qs: [
         { q: L`Calculer $a_1$ et $a_2$.`, ans: [num('a₁ =', '700'), num('a₂ =', '925')], sol: L`$a_1=300+400=700$ ; $a_2=525+400=925$.` },
@@ -324,7 +324,7 @@
       ],
     },
     {
-      id: 's2-q6', cat: 's2-geo', level: 2, time: 12, title: 'La voiture qui perd de la valeur', ref: 'type manuel ex. 127, 129',
+      id: 's2-q6', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'La voiture qui perd de la valeur', ref: 'type manuel ex. 127, 129',
       intro: L`Une voiture achetée 24 000 € perd 15 % de sa valeur chaque année. $v_n$ = valeur après $n$ années ($v_0=24000$). Calculatrice autorisée.`,
       qs: [
         { q: L`Calculer $v_1$ et $v_2$, puis exprimer $v_n$ en fonction de $n$.`, ans: [num('v₁ =', '20400'), num('v₂ =', '17340'), en('24000*0.85^n', 'vₙ =', [0.5, 6], [{ v: '24000-3600n', m: L`Baisser de 15 % chaque année, c'est **multiplier** par $0{,}85$ (pas enlever 3600 € à chaque fois) : la suite est géométrique.` }])],
@@ -337,7 +337,7 @@
       ],
     },
     {
-      id: 's2-q7', cat: 's2-geo', level: 2, time: 12, title: 'Intérêts simples ou composés ?', ref: 'type manuel ex. 131',
+      id: 's2-q7', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'Intérêts simples ou composés ?', ref: 'type manuel ex. 131',
       intro: L`On place 1000 €. Placement A : 40 € d'intérêts chaque année (intérêts simples). Placement B : 3 % par an (intérêts composés). $a_n$ et $b_n$ = capital après $n$ années. Calculatrice autorisée.`,
       qs: [
         { q: L`Exprimer $a_n$ et $b_n$ en fonction de $n$.`, ans: [en('1000+40n', 'aₙ ='), en('1000*1.03^n', 'bₙ ='), choice('Nature', ['(aₙ) géométrique et (bₙ) arithmétique', '(aₙ) arithmétique et (bₙ) géométrique', 'les deux sont géométriques'], 1)],
@@ -350,7 +350,7 @@
       ],
     },
     {
-      id: 's2-q8', cat: 's2-geo', level: 3, time: 15, title: 'Les rebonds d\'une balle', ref: 'type manuel ex. 134, 163',
+      id: 's2-q8', calc: true, cat: 's2-geo', level: 3, time: 15, title: 'Les rebonds d\'une balle', ref: 'type manuel ex. 134, 163',
       intro: L`On lâche une balle d'une hauteur de 10 m. À chaque rebond, elle remonte à 60 % de la hauteur précédente. $h_n$ = hauteur atteinte après le $n$-ième rebond ($h_0=10$).`,
       qs: [
         { q: L`Calculer $h_1$, $h_2$, $h_3$ et exprimer $h_n$.`, ans: [num('h₁ =', '6'), num('h₂ =', '3.6'), num('h₃ =', '2.16'), en('10*0.6^n', 'hₙ =')],
@@ -411,7 +411,7 @@
 
     // ================================================================== AJOUTS : ALGORITHMES
     {
-      id: 's2-al2', cat: 's2-algo', level: 2, time: 10, title: 'Compléter un algorithme de seuil', ref: 'type manuel ex. 135',
+      id: 's2-al2', calc: true, cat: 's2-algo', level: 2, time: 10, title: 'Compléter un algorithme de seuil', ref: 'type manuel ex. 135',
       intro: L`On reprend la voiture : $v_0=24000$ et $v_{n+1}=0{,}85\,v_n$. On veut savoir en quelle année elle vaut moins de 6000 €.${py('v = 24000\nn = 0\nwhile ............ :\n    v = 0.85 * v\n    n = n + 1\nprint(n)')}`,
       qs: [
         { q: L`Quelle condition faut-il écrire après while ?`, ans: [choice('Condition', ['v &lt; 6000', 'n &lt; 6000', 'v >= 6000', 'v > 0.85'], 2)],
@@ -454,7 +454,7 @@
 
     // ================================================================== AJOUTS : PROBLÈMES
     {
-      id: 's2-p2', cat: 's2-pb', level: 3, time: 15, title: 'Abonnés : 10 % partent, 300 arrivent', ref: 'type manuel ex. 137',
+      id: 's2-p2', calc: true, cat: 's2-pb', level: 3, time: 15, title: 'Abonnés : 10 % partent, 300 arrivent', ref: 'type manuel ex. 137',
       intro: L`Une chaîne compte 1000 abonnés. Chaque mois, 10 % des abonnés se désabonnent et 300 nouveaux s'abonnent. $a_n$ = nombre d'abonnés après $n$ mois ($a_0=1000$).`,
       qs: [
         { q: L`Calculer $a_1$, $a_2$ et choisir la relation de récurrence.`, ans: [num('a₁ =', '1200'), num('a₂ =', '1380'), choice('Relation', [L`$a_{n+1}=1{,}1\,a_n+300$`, L`$a_{n+1}=a_n-0{,}1+300$`, L`$a_{n+1}=0{,}9\,a_n+300$`], 2)],
@@ -478,7 +478,7 @@
       ],
     },
     {
-      id: 's2-p4', cat: 's2-pb', level: 3, time: 12, title: 'Un lac pollué', ref: 'type manuel ex. 153, 160',
+      id: 's2-p4', calc: true, cat: 's2-pb', level: 3, time: 12, title: 'Un lac pollué', ref: 'type manuel ex. 153, 160',
       intro: L`Un lac contient 200 t de polluant. Chaque année, 20 % du polluant est éliminé naturellement, mais 10 t sont rejetées. $p_0=200$ et $p_{n+1}=0{,}8\,p_n+10$.`,
       qs: [
         { q: L`Calculer $p_1$ et $p_2$.`, ans: [num('p₁ =', '170'), num('p₂ =', '146')], sol: L`$p_1=160+10=170$, $p_2=136+10=146$.` },
@@ -489,7 +489,7 @@
       ],
     },
     {
-      id: 's2-p5', cat: 's2-pb', level: 2, time: 12, title: 'Deux forfaits à comparer', ref: 'type manuel ex. 130',
+      id: 's2-p5', calc: true, cat: 's2-pb', level: 2, time: 12, title: 'Deux forfaits à comparer', ref: 'type manuel ex. 130',
       intro: L`Offre A : 50 € le 1er mois, puis 2 € de plus chaque mois. Offre B : 40 € le 1er mois, puis 4 % de plus chaque mois. $a_n$ et $b_n$ = prix du $n$-ième mois ($n\geq1$). Calculatrice autorisée.`,
       qs: [
         { q: L`Exprimer $a_n$ et $b_n$ en fonction de $n$.`, ans: [en('48+2n', 'aₙ =', [1, 24]), en('40*1.04^(n-1)', 'bₙ =', [1, 24])],
@@ -501,7 +501,7 @@
       ],
     },
     {
-      id: 's2-p6', cat: 's2-pb', level: 3, time: 12, title: 'La suite de Fibonacci', ref: 'aller plus loin',
+      id: 's2-p6', calc: true, cat: 's2-pb', level: 3, time: 12, title: 'La suite de Fibonacci', ref: 'aller plus loin',
       intro: L`$F_1=F_2=1$ et $F_{n+2}=F_{n+1}+F_n$ pour tout $n\geq1$ : chaque terme est la somme des deux précédents.`,
       qs: [
         { q: L`Calculer $F_6$, $F_{10}$ et $F_{12}$.`, ans: [num('F₆ =', '8'), num('F₁₀ =', '55'), num('F₁₂ =', '144')], sol: L`$1,1,2,3,5,8,13,21,34,55,89,144$.` },

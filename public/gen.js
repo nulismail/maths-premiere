@@ -4,7 +4,7 @@
 // P garde les paramètres tirés : tests/gentest.js s'en sert pour tout recalculer indépendamment, sur des centaines de tirages.
 (function (global) {
   'use strict';
-  const { L, num, vf, choice, fx, line, set, tab, TR } = Lecons.h;
+  const { L, num, vf, choice, fx, line, set, tab, TR, TV, D: det } = Lecons.h;
   const en = (v, label, dom = [0.5, 6], traps) => ({ label, type: 'expr', v, vars: ['n'], dom: { n: dom }, traps });
 
   // ------------------------------------------------------------ tirage reproductible (mulberry32)
@@ -137,7 +137,7 @@
       },
     },
     {
-      id: 'gen-s2-pct', cat: 's2-inf', level: 2, time: 10, title: 'Évolutions en pourcentage',
+      id: 'gen-s2-pct', calc: true, cat: 's2-inf', level: 2, time: 10, title: 'Évolutions en pourcentage',
       make(R) {
         const up = R.f() < 0.5, t = R.pick([2, 3, 4, 5, 8, 10, 12, 15, 20, 25]), c = clean(up ? 1 + t / 100 : 1 - t / 100);
         const C = R.pick(up
@@ -178,7 +178,7 @@
       },
     },
     {
-      id: 'gen-s2-ag', cat: 's2-inf', level: 3, time: 15, title: 'Suite arithmético-géométrique',
+      id: 'gen-s2-ag', calc: true, cat: 's2-inf', level: 3, time: 15, title: 'Suite arithmético-géométrique',
       make(R) {
         let a, l, u0, d0, N;
         for (;;) { // évite les cas limites où |v_n| tombe pile sur 1
@@ -428,45 +428,247 @@
   ];
 
   // =================================================================== CH. 4 : VARIATIONS
+  // fraction irréductible en LaTeX
+  const frac = (p, q) => { const g = (a, b) => (b ? g(b, a % b) : Math.abs(a)), d = g(p, q) * (q < 0 ? -1 : 1); p /= d; q /= d; return q === 1 ? String(p) : L`${p < 0 ? '-' : ''}\dfrac{${Math.abs(p)}}{${q}}`; };
   const V4 = [
     {
-      id: 'gen-v-cubic', cat: 'v-inf', level: 3, time: 15, title: 'Étude complète d\'un polynôme de degré 3',
+      id: 'gen-v-cubic', cat: 'v-inf', kind: 'app', level: 3, time: 15, title: 'Étude complète d\'un polynôme de degré 3',
       make(R) {
         let al, be;
         do { al = R.int(-4, 3); be = R.int(al + 1, 4); } while ((al + be) % 2);
         const k = R.pick([1, -1]), s = al + be, P = al * be, dd = R.int(-5, 5);
         const cs = [k, (-3 * k * s) / 2, 3 * k * P, dd], d = dpoly(cs);
         const xs = L`-\infty|${al}|${be}|+\infty`, fa = pval(cs, al), fb = pval(cs, be);
+        const up = k > 0, tri = poly([1, -s, P]), Dl = s * s - 4 * P;
         return {
           P: { f: polyJS(cs), al, be, k },
           intro: L`$f(x)=${poly(cs)}$ sur $\mathbb R$.`,
           qs: [
-            { q: L`Calculer $f'(x)$ et la factoriser.`, ans: [fx(polyJS(d))], sol: L`$f'(x)=${poly(d)}=${3 * k}${fac(al)}${fac(be)}$.` },
-            { q: L`Dresser le tableau de signes de $f'(x)$.`, ans: [tab("Signe de f'(x)", xs, 'sign', k > 0 ? '+-+' : '-+-')], sol: L`Trinôme de racines $${al}$ et $${be}$, du signe de $${3 * k}$ à l'extérieur des racines.` },
-            { q: L`En déduire le tableau de variations de $f$.`, ans: [tab('Variations de f', xs, 'var', k > 0 ? 'udu' : 'dud', 'f')], sol: L`$f$ est ${k > 0 ? 'croissante, puis décroissante, puis croissante' : 'décroissante, puis croissante, puis décroissante'} ($f'$ ${k > 0 ? '+, −, +' : '−, +, −'}).` },
+            { q: L`Calculer $f'(x)$ et la factoriser.`, ans: [fx(polyJS(d))], sol: det(L`
+              # Dériver terme à terme
+              $f'(x)=${poly(d)}$ (la constante disparaît).
+              # Mettre $${3 * k}$ en facteur
+              $f'(x)=${3 * k}(${tri})$.
+              # Trouver les racines
+              $\Delta=${Dl}$, donc $\sqrt\Delta=${be - al}$ et les racines sont $\dfrac{${s}-${be - al}}2=${al}$ et $\dfrac{${s}+${be - al}}2=${be}$.
+              $f'(x)=${3 * k}${fac(al)}${fac(be)}$.`) },
+            { q: L`Dresser le tableau de signes de $f'(x)$.`, ans: [tab("Signe de f'(x)", xs, 'sign', up ? '+-+' : '-+-')], sol: det(L`
+              # Une ligne par facteur
+              ${TV(xs, [[String(3 * k), up ? '+ | + | +' : '- | - | -'], [al === 0 ? 'x' : `x${pm(-al)}`, '- 0 + | +'], [be === 0 ? 'x' : `x${pm(-be)}`, '- | - 0 +'], [L`f'(x)`, up ? '+ 0 - 0 +' : '- 0 + 0 -']])}
+              ? Plus rapide : un trinôme est du signe de $a$ à l'extérieur de ses racines. Ici $a=${3 * k}$.`) },
+            { q: L`En déduire le tableau de variations de $f$.`, ans: [tab('Variations de f', xs, 'var', up ? 'udu' : 'dud', 'f')], sol: det(L`
+              # $+$ donne ↗ et $-$ donne ↘
+              ${TV(xs, [[L`f'(x)`, up ? '+ 0 - 0 +' : '- 0 + 0 -'], ['var', 'f', up ? `~u~${fr(fa)}~d~${fr(fb)}~u~` : `~d~${fr(fa)}~u~${fr(fb)}~d~`]])}`) },
             {
-              q: L`Donner le maximum local et le minimum local de $f$.`, ans: [num('maximum local =', String(k > 0 ? fa : fb)), num('minimum local =', String(k > 0 ? fb : fa))],
-              sol: L`$f(${al})=${fa}$ et $f(${be})=${fb}$ : maximum local $${k > 0 ? fa : fb}$ (en $x=${k > 0 ? al : be}$), minimum local $${k > 0 ? fb : fa}$ (en $x=${k > 0 ? be : al}$).`,
+              q: L`Donner le maximum local et le minimum local de $f$.`, ans: [num('maximum local =', String(up ? fa : fb)), num('minimum local =', String(up ? fb : fa))],
+              sol: det(L`
+              # Calculer les deux images
+              $f(${al})=${fr(fa)}$ et $f(${be})=${fr(fb)}$.
+              # Regarder le changement de signe de $f'$
+              En $x=${up ? al : be}$, $f'$ passe de $+$ à $-$ : **maximum** local $${fr(up ? fa : fb)}$.
+              En $x=${up ? be : al}$, $f'$ passe de $-$ à $+$ : **minimum** local $${fr(up ? fb : fa)}$.
+              ! Garde les parenthèses quand tu remplaces $x$ par un nombre négatif.`),
             },
           ],
         };
       },
     },
     {
-      id: 'gen-v-quot', cat: 'v-inf', level: 2, time: 10, title: 'Variations d\'une fonction quotient',
+      id: 'gen-v-quot', cat: 'v-inf', kind: 'app', level: 2, time: 10, title: 'Variations d\'une fonction quotient',
       make(R) {
-        let a, b, c, D;
-        do { a = R.nz(-4, 4); b = R.int(-6, 6); c = R.nz(-4, 4); D = a * c - b; } while (!D);
-        const xs = L`-\infty|${-c}|+\infty`;
+        let a, b, c, N;
+        do { a = R.nz(-4, 4); b = R.int(-6, 6); c = R.nz(-4, 4); N = a * c - b; } while (!N);
+        const xs = L`-\infty|${-c}|+\infty`, sg = N > 0 ? '+' : '-';
         return {
-          P: { f: `((${a})*x+(${b}))/(x+(${c}))`, c, D },
+          P: { f: `((${a})*x+(${b}))/(x+(${c}))`, c },
           intro: L`$f(x)=\dfrac{${poly([a, b])}}{${poly([1, c])}}$ sur $\mathbb R\setminus\{${-c}\}$.`,
           qs: [
-            { q: L`Calculer $f'(x)$.`, ans: [fx(`(${D})/(x+(${c}))^2`, undefined, [TR.quot(String(a)), TR.inv(`(${-D})/(x+(${c}))^2`)])], sol: L`$f'(x)=\dfrac{${par(a)}(${poly([1, c])})-(${poly([a, b])})}{(${poly([1, c])})^2}=\dfrac{${D}}{(${poly([1, c])})^2}$.` },
-            { q: L`Tableau de signes de $f'(x)$ (la double barre marque la valeur interdite).`, ans: [tab("Signe de f'(x)", xs, 'sign', D > 0 ? '++' : '--', undefined, [1])], sol: L`Le carré est positif : $f'(x)$ a le signe de $${D}$ partout où elle est définie.` },
-            { q: L`Variations de $f$.`, ans: [tab('Variations de f', xs, 'var', D > 0 ? 'uu' : 'dd', 'f', [1])], sol: L`$f$ est ${D > 0 ? 'croissante' : 'décroissante'} sur $]-\infty;${-c}[$ et sur $]${-c};+\infty[$ (pas « sur $\mathbb R\setminus\{${-c}\}$ » d'un seul tenant !).` },
+            { q: L`Calculer $f'(x)$.`, ans: [fx(`(${N})/(x+(${c}))^2`, undefined, [TR.quot(String(a)), TR.inv(`(${-N})/(x+(${c}))^2`)])], sol: det(L`
+              # Poser $u$ et $v$
+              $u=${poly([a, b])}$, $u'=${a}$ ; $v=${poly([1, c])}$, $v'=1$.
+              # Appliquer $\dfrac{u'v-uv'}{v^2}$
+              $f'(x)=\dfrac{${par(a)}(${poly([1, c])})-(${poly([a, b])})}{(${poly([1, c])})^2}=\dfrac{${N}}{(${poly([1, c])})^2}$.
+              ~ Pour $\dfrac{ax+b}{x+c}$, les termes en $x$ du numérateur se simplifient **toujours** : il reste un nombre.`) },
+            { q: L`Tableau de signes de $f'(x)$ (la double barre marque la valeur interdite).`, ans: [tab("Signe de f'(x)", xs, 'sign', sg + sg, undefined, [1])], sol: det(L`
+              # Signe du quotient
+              $(${poly([1, c])})^2>0$ pour $x\neq${-c}$ : $f'(x)$ a le signe de $${N}$, donc ${N > 0 ? 'positif' : 'négatif'} partout où elle existe.
+              ${TV(xs, [[L`f'(x)`, `${sg} B ${sg}`]])}`) },
+            { q: L`Variations de $f$.`, ans: [tab('Variations de f', xs, 'var', N > 0 ? 'uu' : 'dd', 'f', [1])], sol: det(L`
+              # Lire le tableau
+              ${TV(xs, [[L`f'(x)`, `${sg} B ${sg}`], ['var', 'f', N > 0 ? '~u~B~u~' : '~d~B~d~']])}
+              > « $f$ est ${N > 0 ? 'croissante' : 'décroissante'} sur $]-\infty;${-c}[$ et sur $]${-c};+\infty[$. »
+              ! N'écris jamais « sur $\mathbb R\setminus\{${-c}\}$ » : les variations se donnent sur des **intervalles**.`) },
           ],
         };
+      },
+    },
+    {
+      id: 'gen-v-param', cat: 'v-inf', kind: 'pb', level: 3, time: 15, title: 'Retrouver a, b, c avec un extremum',
+      make(R) {
+        let al, be;
+        do { al = R.nz(-3, 3); be = R.int(-5, 5); } while (al === be || (al + be) % 2);
+        const a = (-3 * (al + be)) / 2, b = 3 * al * be, c = R.int(-6, 6), cs = [1, a, b, c], fa = pval(cs, al), mx = al < be;
+        const lo = Math.min(al, be), hi = Math.max(al, be), xs = L`-\infty|${lo}|${hi}|+\infty`, v1 = 2 * al, a3 = al ** 3, a2 = al * al;
+        return {
+          P: { al, c, fa },
+          intro: L`$f(x)=x^3+ax^2+bx+c$ sur $\mathbb R$. Sa courbe coupe l'axe des ordonnées au point $(0;${c})$, et $f$ admet en $x=${al}$ un extremum local égal à $${fa}$.`,
+          qs: [
+            { q: L`Traduire l'énoncé par trois équations et trouver $a$, $b$ et $c$.`, ans: [num('a =', String(a)), num('b =', String(b)), num('c =', String(c))],
+              hints: [L`$f(0)=${c}$, $f(${al})=${fa}$ et $f'(${al})=0$.`, L`$f'(x)=3x^2+2ax+b$.`],
+              sol: det(L`
+              # Le point de l'axe des ordonnées
+              $f(0)=c$, donc $c=${c}$.
+              # L'extremum : la dérivée s'annule
+              $f'(x)=3x^2+2ax+b$ et $f'(${al})=0$ : $${3 * a2}${v1 < 0 ? '' : '+'}${v1}a+b=0$, donc $b=${-3 * a2}${-v1 < 0 ? '' : '+'}${-v1}a$.
+              # La valeur de l'extremum
+              $f(${al})=${fa}$ : $${a3}+${a2 === 1 ? '' : a2}a${al < 0 ? '' : '+'}${cv(al, 'b')}${c ? pm(c) : ''}=${fa}$.
+              # Résoudre
+              On remplace $b$ : $${a3}+${a2 === 1 ? '' : a2}a+${par(al)}\times(${-3 * a2}${-v1 < 0 ? '' : '+'}${-v1}a)${c ? pm(c) : ''}=${fa}$, soit $${-a2 === -1 ? '-' : -a2}a=${fa - c + 2 * a3}$ et $a=${fr(a)}$. Puis $b=${fr(b)}$.
+              $f(x)=${poly(cs)}$.
+              ! « Extremum égal à $${fa}$ en $${al}$ » donne **deux** équations : une sur $f$, une sur $f'$.`) },
+            { q: L`Vérifier avec le tableau de variations : est-ce un maximum ou un minimum local ? En quelle autre abscisse $f$ a-t-elle un extremum ?`, ans: [tab('Variations de f', xs, 'var', 'udu', 'f'), mix(R, L`L'extremum en $${al}$ est un`, mx ? 'maximum local' : 'minimum local', [mx ? 'minimum local' : 'maximum local']), num('autre extremum en x =', String(be))],
+              sol: det(L`
+              # Factoriser $f'$
+              $f'(x)=${poly(dpoly(cs))}=3${fac(al)}${fac(be)}$ : on connaît déjà la racine $${al}$.
+              # Tableau
+              ${TV(xs, [[L`f'(x)`, '+ 0 - 0 +'], ['var', 'f', `~u~${fr(pval(cs, lo))}~d~${fr(pval(cs, hi))}~u~`]])}
+              En $${al}$, $f'$ ${mx ? 'passe de $+$ à $-$ : **maximum**' : 'passe de $-$ à $+$ : **minimum**'} local. L'autre extremum est en $x=${be}$.`) },
+          ],
+        };
+      },
+    },
+    {
+      id: 'gen-v-aux', cat: 'v-inf', kind: 'pb', level: 3, time: 18, title: 'Fonction auxiliaire : le signe de f donne g′',
+      make(R) {
+        let r, p;
+        do { r = R.int(1, 3); p = R.int(1, 7); } while ((r ** 3 + p * r) % 2);
+        const q = -(r ** 3 + p * r), g0 = frac(3 * r * r - p, 2 * r), gn = poly([1, 0, -p, -q / 2]), fT = poly([1, 0, p, q]);
+        return {
+          P: { f: `x^3+${p}x-${-q}`, g: `(x^3-${p}x+${-q / 2})/x^2`, r },
+          intro: L`**A.** $f(x)=${fT}$ sur $\mathbb R$. **B.** $g(x)=\dfrac{${gn}}{x^2}$ sur $]0;+\infty[$.`,
+          qs: [
+            { q: L`A. Calculer $f'(x)$, donner le sens de variation de $f$, puis $f(${r})$ et le signe de $f(x)$.`, ans: [fx(`3x^2+${p}`), mix(R, 'f est', 'strictement croissante', ['strictement décroissante', 'décroissante puis croissante']), num(`f(${r}) =`, '0'), tab('Signe de f(x)', L`-\infty|${r}|+\infty`, 'sign', '-+', 'f(x)')],
+              sol: det(L`
+              # Variations de $f$
+              $f'(x)=3x^2+${p}\geq${p}>0$ : $f$ est strictement croissante sur $\mathbb R$.
+              # Valeur en $${r}$
+              $f(${r})=${r ** 3}+${p * r}-${-q}=0$.
+              # Signe de $f$
+              $f$ est croissante et s'annule en $${r}$ : elle est négative avant, positive après.
+              ${TV(L`-\infty|${r}|+\infty`, [['var', 'f', '~u~0~u~'], ['f(x)', '- 0 +']])}`) },
+            { q: L`B. Montrer que $g'(x)=\dfrac{f(x)}{x^3}$.`, ans: [fx(`(x^3+${p}x-${-q})/x^3`, [0.5, 5], null, "g'(x) =")],
+              hints: [L`Mets $x$ en facteur au numérateur avant de simplifier par $x$.`],
+              sol: det(L`
+              # Dériver le quotient
+              $u=${gn}$, $u'=3x^2-${p}$ ; $v=x^2$, $v'=2x$.
+              $g'(x)=\dfrac{(3x^2-${p})x^2-2x(${gn})}{x^4}$.
+              # Simplifier par $x$
+              $g'(x)=\dfrac{3x^3-${p === 1 ? '' : p}x-2(${gn})}{x^3}=\dfrac{${fT}}{x^3}=\dfrac{f(x)}{x^3}$.`) },
+            { q: L`B. Tableau de variations de $g$ sur $]0;+\infty[$ et valeur exacte du minimum.`, ans: [tab('Variations de g', L`0|${r}|+\infty`, 'var', 'du', 'g', [0]), num('minimum =', `(${3 * r * r - p})/${2 * r}`)],
+              sol: det(L`
+              # Signe de $g'$
+              Pour $x>0$, $x^3>0$ : $g'(x)$ a le signe de $f(x)$, trouvé en partie A.
+              ${TV(L`0|${r}|+\infty`, [['f(x)', '. - 0 + .'], [L`g'(x)`, 'B - 0 + .'], ['var', 'g', `B~d~${g0}~u~`]])}
+              $g(${r})=\dfrac{${r ** 3}-${p * r}+${-q / 2}}{${r * r}}=${g0}$.
+              ? On ne sait pas étudier le signe de $${fT}$ avec $\Delta$ (ce n'est pas un trinôme) : on passe par les variations de $f$.`) },
+          ],
+        };
+      },
+    },
+    {
+      id: 'gen-v-pos', cat: 'v-inf', kind: 'pb', level: 3, time: 15, title: 'Courbe et tangente : position relative',
+      make(R) {
+        const a = R.int(-2, 2); let m; do { m = R.int(-4, 4); } while (m === a);
+        const p = R.int(-5, 5), q = R.int(-4, 4), cs = [1, -(2 * a + m), a * a + 2 * a * m + p, -a * a * m + q];
+        const T = poly([p, q]), df = poly([1, -(2 * a + m), a * a + 2 * a * m, -a * a * m]), lo = Math.min(a, m), hi = Math.max(a, m), sq = a === 0 ? 'x^2' : `${fac(a)}^2`;
+        const good = L`$\mathcal C$ en dessous de $T$ avant $${m}$, au-dessus après`;
+        return {
+          P: { f: polyJS(cs), a, m },
+          intro: L`$f(x)=${poly(cs)}$ sur $\mathbb R$. $\mathcal C$ est sa courbe, $T$ sa tangente au point d'abscisse $${a}$.`,
+          qs: [
+            { q: L`Équation réduite de $T$.`, ans: [line(polyJS([p, q]))], sol: det(L`
+              # Calculer $f(${a})$ et $f'(${a})$
+              $f(${a})=${pval(cs, a)}$. $f'(x)=${poly(dpoly(cs))}$, donc $f'(${a})=${p}$.
+              # Formule
+              $y=f'(${a})(x${a ? pm(-a) : '-0'})+f(${a})$, ce qui donne $y=${T}$.`) },
+            { q: L`Montrer que $f(x)-(${T})=${sq}${fac(m)}$.`, ans: [fx(`(x-(${a}))^2*(x-(${m}))`, undefined, null, 'f(x) − T(x) =')], sol: det(L`
+              # Faire la différence
+              $f(x)-(${T})=${df}$.
+              # Développer la forme proposée
+              $${sq}${fac(m)}=${a === 0 ? '' : `(${poly([1, -2 * a, a * a])})${fac(m)}=`}${df}$ ✓
+              ? $${a}$ est racine **double** : la courbe touche sa tangente en ce point.`) },
+            { q: L`Position relative de $\mathcal C$ et $T$.`, ans: [mix(R, '', good, [L`$\mathcal C$ au-dessus de $T$ avant $${m}$, en dessous après`, L`$\mathcal C$ toujours au-dessus de $T$`, L`$\mathcal C$ en dessous de $T$ avant $${a}$, au-dessus après`])], sol: det(L`
+              # Signe de la différence
+              $${sq}\geq0$ : la différence a le signe de $x${m ? pm(-m) : ''}$.
+              ${TV(L`-\infty|${lo}|${hi}|+\infty`, [[sq, a < m ? '+ 0 + | +' : '+ | + 0 +'], [m ? `x${pm(-m)}` : 'x', a < m ? '- | - 0 +' : '- 0 + | +'], [L`f(x)-(${T})`, a < m ? '- 0 - 0 +' : '- 0 + 0 +']])}
+              > « $\mathcal C$ est en dessous de $T$ avant $${m}$, au-dessus après, et elle touche $T$ en $x=${a}$. »`) },
+          ],
+        };
+      },
+    },
+    {
+      id: 'gen-v-optim', cat: 'v-inf', kind: 'pb', level: 2, time: 15, title: 'Optimisation : problème concret',
+      make(R) {
+        const t = R.pick(['enclos', 'boite', 'parabole', 'feuille']);
+        if (t === 'enclos') {
+          const k = R.int(4, 40), Lg = 4 * k;
+          return { P: { t, Lg }, intro: L`Un terrain rectangulaire est bordé par un mur. On dispose de ${Lg} m de grillage pour les **trois** autres côtés. On note $x$ la longueur (en m) des deux côtés perpendiculaires au mur.`, qs: [
+            { q: L`Exprimer l'aire $A(x)$ et calculer $A'(x)$.`, ans: [fx(`x*(${Lg}-2x)`, [1, 2 * k - 0.5], null, 'A(x) ='), fx(`${Lg}-4x`, null, null, "A'(x) =")], sol: det(L`
+              # Le troisième côté
+              Il reste $${Lg}-2x$ mètres pour le côté parallèle au mur, avec $x\in]0;${2 * k}[$.
+              # L'aire
+              $A(x)=x(${Lg}-2x)=${Lg}x-2x^2$, donc $A'(x)=${Lg}-4x$.`) },
+            { q: L`Pour quelle valeur de $x$ l'aire est-elle maximale ? Quelle est cette aire ?`, ans: [num('x (m) =', String(k)), num('aire max (m²) =', String(2 * k * k))], sol: det(L`
+              # Signe de $A'$
+              $${Lg}-4x=0\iff x=${k}$ ; positif avant, négatif après.
+              ${TV(`0|${k}|${2 * k}`, [[L`A'(x)`, '+ 0 -'], ['var', 'A', `0~u~${2 * k * k}~d~0`]])}
+              $A(${k})=${k}\times${2 * k}=${2 * k * k}$ m².`) }] };
+        }
+        if (t === 'boite') {
+          const x0 = R.pick([2, 4, 6, 8, 10]), Vo = x0 ** 3 / 2;
+          return { P: { t, Vo }, intro: L`Une boîte **sans couvercle** a une base carrée de côté $x$ (en cm) et un volume de ${Vo} cm³. On veut utiliser le moins de carton possible.`, qs: [
+            { q: L`Exprimer la hauteur $h$, puis la surface $S(x)$, en fonction de $x$.`, ans: [fx(`${Vo}/x^2`, [1, 15], null, 'h ='), fx(`x^2+${4 * Vo}/x`, [1, 15], null, 'S(x) =')], sol: det(L`
+              # Hauteur
+              $x^2h=${Vo}$, donc $h=\dfrac{${Vo}}{x^2}$.
+              # Surface : un fond et quatre côtés
+              $S(x)=x^2+4x\times\dfrac{${Vo}}{x^2}=x^2+\dfrac{${4 * Vo}}x$.`) },
+            { q: L`Calculer $S'(x)$, puis donner les dimensions et la surface minimale.`, ans: [fx(`(2x^3-${4 * Vo})/x^2`, [1, 15], null, "S'(x) ="), num('x (cm) =', String(x0)), num('h (cm) =', String(x0 / 2)), num('S min (cm²) =', String(3 * x0 * x0))], sol: det(L`
+              # Dériver
+              $S'(x)=2x-\dfrac{${4 * Vo}}{x^2}=\dfrac{2(x^3-${2 * Vo})}{x^2}$.
+              # Signe
+              $x^3>${2 * Vo}\iff x>${x0}$, car $${x0}^3=${2 * Vo}$ et la fonction cube est croissante.
+              ${TV(L`0|${x0}|+\infty`, [[L`S'(x)`, 'B - 0 + .'], ['var', 'S', `B~d~${3 * x0 * x0}~u~`]])}
+              # Conclure
+              $h=\dfrac{${Vo}}{${x0 * x0}}=${x0 / 2}$ et $S(${x0})=${x0 * x0}+${(4 * Vo) / x0}=${3 * x0 * x0}$ cm².`) }] };
+        }
+        if (t === 'parabole') {
+          const k = R.int(1, 5), c = 3 * k * k, rt = k === 1 ? L`\sqrt3` : L`${k}\sqrt3`;
+          return { P: { t, c }, intro: L`Un rectangle a deux sommets sur l'axe des abscisses, en $(-x;0)$ et $(x;0)$, et les deux autres sur la parabole $y=${c}-x^2$, avec $0<x<${rt}$.`, qs: [
+            { q: L`Exprimer l'aire $A(x)$ du rectangle et calculer $A'(x)$.`, ans: [fx(`2x*(${c}-x^2)`, [0.1, k * 1.7], null, 'A(x) ='), fx(`${2 * c}-6x^2`, null, null, "A'(x) =")], sol: det(L`
+              # Largeur et hauteur
+              Largeur : de $-x$ à $x$, donc $2x$. Hauteur : l'ordonnée du point de la parabole, $${c}-x^2$.
+              $A(x)=2x(${c}-x^2)=${2 * c}x-2x^3$ et $A'(x)=${2 * c}-6x^2$.
+              ! La largeur est $2x$, pas $x$.`) },
+            { q: L`Valeur de $x$ qui rend l'aire maximale, et aire maximale.`, ans: [num('x =', String(k)), num('aire max =', String(4 * k ** 3))], sol: det(L`
+              # Signe de $A'$
+              $A'(x)=6(${k * k}-x^2)=6(${k}-x)(${k}+x)$, du signe de $${k}-x$ car $x>0$.
+              ${TV(L`0|${k}|${rt}`, [[L`A'(x)`, '+ 0 -'], ['var', 'A', `0~u~${4 * k ** 3}~d~0`]])}
+              $A(${k})=${2 * k}\times(${c}-${k * k})=${2 * k}\times${2 * k * k}=${4 * k ** 3}$.`) }] };
+        }
+        const k = R.int(1, 6), c = 6 * k;
+        return { P: { t, c }, intro: L`Dans une feuille carrée de ${c} cm de côté, on découpe un carré de côté $x$ à chaque coin, puis on plie pour obtenir une boîte sans couvercle.`, qs: [
+          { q: L`Exprimer le volume $V(x)$ de la boîte et factoriser $V'(x)$.`, ans: [fx(`x*(${c}-2x)^2`, [0.1, 3 * k - 0.1], null, 'V(x) ='), fx(`12(x-${k})(x-${3 * k})`, null, null, "V'(x) =")], sol: det(L`
+            # Dimensions
+            Fond carré de côté $${c}-2x$, hauteur $x$, avec $x\in]0;${3 * k}[$.
+            $V(x)=x(${c}-2x)^2=4x^3-${4 * c}x^2+${c * c}x$.
+            # Dériver et factoriser
+            $V'(x)=12x^2-${8 * c}x+${c * c}=12(x^2-${4 * k}x+${3 * k * k})=12(x-${k})(x-${3 * k})$.`) },
+          { q: L`Côté des carrés à découper et volume maximal.`, ans: [num('x (cm) =', String(k)), num('V max (cm³) =', String(16 * k ** 3))], sol: det(L`
+            # Signe sur $]0;${3 * k}[$
+            $x-${3 * k}<0$ sur cet intervalle : $V'(x)$ a le signe contraire de $x-${k}$, donc $+$ puis $-$.
+            ${TV(`0|${k}|${3 * k}`, [[L`V'(x)`, '+ 0 -'], ['var', 'V', `0~u~${16 * k ** 3}~d~0`]])}
+            $V(${k})=${k}\times${4 * k}^2=${16 * k ** 3}$ cm³.
+            ~ Pour une feuille carrée, il faut toujours découper un sixième du côté : $\dfrac{${c}}6=${k}$ ✓`) }] };
       },
     },
   ];

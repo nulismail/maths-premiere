@@ -17,12 +17,25 @@
   const autoAns = (a) => a.type !== 'free';
   const SYM = { '+': '+', '-': '−', u: '↗', d: '↘' };
 
+  // Badges : calculatrice (chaque exercice) et type d'exercice (application / problème guidé ou non)
+  const calcBadge = (p) => (p.calc ? '<button class="badge calc yes" data-calc title="Ouvrir la calculatrice">🧮 Calculatrice autorisée</button>' : '<span class="badge calc no" title="Comme au DS : à faire sans calculatrice">🚫 Calculatrice interdite</span>');
+  const KINDS = { app: ['✏️ Application', 'app'], pb: ['🧩 Problème guidé', 'pb'], open: ['🔥 Problème non guidé', 'open'] };
+  const kindBadge = (p) => (KINDS[p.kind] ? `<span class="badge kind ${KINDS[p.kind][1]}">${KINDS[p.kind][0]}</span>` : '');
+  const KICON = { app: '', pb: '🧩 ', open: '🔥 ' };
+  // Les propositions d'un QCM sont mélangées (toujours dans le même ordre pour un même exercice) : la place ne donne aucun indice.
+  function order(n, key) {
+    let h = 2166136261; for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { h = (Math.imul(h ^ (h >>> 15), 2246822519) + i) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
   // Textes d'un problème pour la copie / la correction.
   function texts(p) {
     if (!p) return { title: 'Brouillon libre', statement: 'Brouillon libre (exercice du manuel, énoncé non fourni : corrige les calculs visibles).', solution: '', html: '<p>Feuille libre : entraîne-toi sur les exercices du manuel.</p>' };
     return {
       title: p.title,
-      statement: `${plain(p.intro)}\n` + p.qs.map((q, i) => `Q${i + 1}. ${plain(q.q)}`).join('\n'),
+      statement: `(${p.calc ? 'Calculatrice autorisée' : 'Calculatrice interdite'})\n${plain(p.intro)}\n` + p.qs.map((q, i) => `Q${i + 1}. ${plain(q.q)}`).join('\n'),
       solution: p.qs.map((q, i) => `Q${i + 1} : ${plain(q.sol)}`).join('\n'),
       html: `<div>${md(p.intro)}</div><ol>${p.qs.map((q) => `<li>${md(q.q)}</li>`).join('')}</ol>`,
     };
@@ -120,11 +133,11 @@
           }
         }, 1000);
         toast(`⏱ DS blanc lancé : ${min} min. Calculatrice interdite, rédige comme le jour J.`, 3500);
-        this.render(); if (o.onDS) o.onDS(true);
+        rule(); this.render(); if (o.onDS) o.onDS(true);
       },
       stopDS(silent) {
         if (!this.ds) return;
-        clearInterval(this.ds.timer); this.ds = null;
+        clearInterval(this.ds.timer); this.ds = null; rule();
         if (!silent) { toast('Mode DS arrêté'); this.render(); if (o.onDS) o.onDS(false); }
       },
       toggleDS(defMin) {
@@ -143,6 +156,7 @@
       if (document.visibilityState === 'hidden') { if (chrono.running) { chrono.pause(); chrono.autoPaused = true; } }
       else if (chrono.autoPaused) { chrono.autoPaused = false; chrono.resume(); }
     });
+    const rule = () => { if (global.Calc) global.Calc.setRule(cur, !!chrono.ds); }; // calculatrice autorisée ou non
     function timeBadge(p) {
       const r = times[p.id], tg = Math.round(target(p) / 60000);
       return `⏱ objectif ${tg} min${r && r.best ? ` · record ${fmt(r.best)}` : ''}`;
@@ -236,7 +250,7 @@
           const s = stats(p);
           const b = document.createElement('button');
           b.className = 'item' + (view === 'prob' && cur && cur.id === p.id ? ' on' : '');
-          b.innerHTML = `<span class="tt">${esc(p.title)}</span><span class="lv">${'★'.repeat(p.level)}</span><span class="pg ${s.ok === s.tot && s.tot ? 'full' : ''}">${s.ok}/${s.tot}</span>`;
+          b.innerHTML = `<span class="tt">${KICON[p.kind] || ''}${esc(p.title)}${p.calc ? ' <i class="ncalc" title="Calculatrice autorisée">🧮</i>' : ''}</span><span class="lv">${'★'.repeat(p.level)}</span><span class="pg ${s.ok === s.tot && s.tot ? 'full' : ''}">${s.ok}/${s.tot}</span>`;
           b.onclick = () => open(p.id);
           sec.appendChild(b);
         }
@@ -248,6 +262,7 @@
       if (o.score) { o.score.textContent = o.scoreText ? o.scoreText(st.ok, st.tot) : `${st.ok}/${st.tot} réponses justes`; o.score.title = `Réponses justes — ${L.name}`; }
     }
     function done(kind, title, opt) {
+      rule();
       o.prob.scrollTop = 0;
       renderNav();
       if (o.onOpen) o.onOpen(null, Object.assign({ kind, title }, opt || {}));
@@ -305,6 +320,15 @@
 
     // ---------------------------------------------------------- sommaire d'une leçon : onglets Cours / Exercices
     const tabPref = {};
+    // catégories rangées par groupe (grp: 'app' | 'pb') avec la part d'exercices de chaque groupe
+    function groups(cats) {
+      if (!cats.some((c) => c.grp)) return [{ k: '', cats }];
+      const nb = (k) => P.filter((p) => cats.some((c) => c.id === p.cat && c.grp === k)).length, a = nb('app'), b = nb('pb');
+      const pct = (n) => Math.round((100 * n) / (a + b));
+      const top = cats.filter((c) => !c.grp); // ex. entraînement illimité
+      return [...(top.length ? [{ k: '', cats: top }] : []), { k: 'app', title: `✏️ Application directe <small>${a} exercices · ${pct(a)} %</small>`, cats: cats.filter((c) => c.grp === 'app') },
+        { k: 'pb', title: `🧩 Problèmes guidés et non guidés <small>${b} exercices · ${pct(b)} %</small>`, cats: cats.filter((c) => c.grp === 'pb') }];
+    }
     function lessonHome(lid, tab, opt) {
       if (lid) setLesson(lid);
       const L = curLesson(), secs = secsOf(lesson), cats = catsOf(lesson), st = lessonStats(lesson);
@@ -325,14 +349,14 @@
             ${s.sum ? `<p>${md(s.sum)}</p>` : ''}</div></li>`;
         }).join('')}</ol>`;
       const exosTab = () => `<p class="tip">⏱ Un chrono démarre à l'ouverture de chaque exercice (clique dessus pour le mettre en pause) : vise le temps indiqué, c'est le rythme du DS. Tableaux : touche les cases pour mettre + / − ou ↗ / ↘.</p>
-        <div class="cards">${cats.map((c) => {
+        ${groups(cats).map((g) => `${g.title ? `<h3 class="ghead ${g.k}">${g.title}</h3>` : ''}<div class="cards">${g.cats.map((c) => {
           const list = P.filter((p) => p.cat === c.id); let ok = 0, tot = 0, fin = 0;
           list.forEach((p) => { const s = stats(p); ok += s.ok; tot += s.tot; if (s.tot && s.ok === s.tot) fin++; });
           const pe = tot ? Math.round((100 * ok) / tot) : 0;
           return `<div class="card" data-cat="${c.id}"><b>${c.icon} ${c.name}</b><span class="tip">${c.desc}</span>
             <div class="meter"><i><u style="width:${pe}%"></u></i><em>${fin}/${list.length}</em></div>
             <span class="cprog">${list.length} exercice${list.length > 1 ? 's' : ''} · ${ok}/${tot} réponses justes</span>${c.ds ? `<button class="dsgo" data-cat="${c.id}">⏱ Le faire en DS blanc (${c.ds} min)</button>` : ''}</div>`;
-        }).join('') || '<p class="tip">Pas encore d\'exercices ici.</p>'}</div>`;
+        }).join('') || '<p class="tip">Pas encore d\'exercices ici.</p>'}</div>`).join('')}`;
       o.prob.innerHTML = `<div class="lhome">
         <div class="crumbs"><button data-go="">🏠 Accueil</button><span>›</span><b>${L.icon} ${esc(L.short || L.name)}</b></div>
         <header class="lhero"><span class="licon">${L.icon}</span><div><h1>${esc(L.name)}</h1><p>${esc(L.desc || '')}</p></div></header>
@@ -382,7 +406,7 @@
       const el = o.prob;
       el.innerHTML = `
         <div class="crumbs"><button data-go="">🏠</button><span>›</span><button data-go="L-${L.id}-exos">${L.icon} ${esc(L.short || L.name)}</button><span>›</span><span>${cat.icon} ${esc(cat.name)}</span></div>
-        <div class="phead"><span class="badge lv">${'★'.repeat(p.level)}${'☆'.repeat(3 - p.level)}</span><span class="badge ref">${esc(p.ref || '')}</span><span class="badge time">${timeBadge(p)}</span>${ks ? `<button class="badge kref" data-go="${ks.id}" title="Revoir la partie du cours utile pour cet exercice">📖 Cours : ${esc(ks.title)}</button>` : ''}<button class="redo" title="Effacer tes réponses à cet exercice et relancer le chrono">↺ Refaire</button>${p.gen ? `<button class="regen" title="Un nouvel exercice du même type, avec d'autres nombres">🎲 Nouveaux nombres</button>${global.Gen.wins(p) ? `<span class="badge wins" title="Versions de cet exercice entièrement réussies">🏅 ${global.Gen.wins(p)} réussi${global.Gen.wins(p) > 1 ? 's' : ''}</span>` : ''}` : ''}</div>
+        <div class="phead"><span class="badge lv">${'★'.repeat(p.level)}${'☆'.repeat(3 - p.level)}</span>${kindBadge(p)}${calcBadge(p)}<span class="badge ref">${esc(p.ref || '')}</span><span class="badge time">${timeBadge(p)}</span>${ks ? `<button class="badge kref" data-go="${ks.id}" title="Revoir la partie du cours utile pour cet exercice">📖 Cours : ${esc(ks.title)}</button>` : ''}<button class="redo" title="Effacer tes réponses à cet exercice et relancer le chrono">↺ Refaire</button>${p.gen ? `<button class="regen" title="Un nouvel exercice du même type, avec d'autres nombres">🎲 Nouveaux nombres</button>${global.Gen.wins(p) ? `<span class="badge wins" title="Versions de cet exercice entièrement réussies">🏅 ${global.Gen.wins(p)} réussi${global.Gen.wins(p) > 1 ? 's' : ''}</span>` : ''}` : ''}</div>
         <h2>${esc(p.title)}</h2>
         <div class="intro">${md(p.intro)}</div>
         <div class="tip">Rédige sur la copie (S Pen), puis tape tes résultats. Saisie : <code>3x^2-2/x</code> · <code>sqrt(x)</code> · <code>y=-3x+7</code> · <code>-1 ; 3</code> · <code>(2 ; 8)</code></div>
@@ -404,6 +428,7 @@
       renderNav();
       const st = stats(p);
       chrono.start(p);
+      rule();
       if (st.tot && st.ok === st.tot) { chrono.pause(); chrono.done = true; chrono.render(); }
       if (o.onOpen) o.onOpen(p, Object.assign({ kind: 'prob', title: p.title }, opt || {}));
     }
@@ -423,7 +448,7 @@
           return `<div class="ans tabans ${st ? st.s : ''}" data-k="${key}"><label>${esc(a.label || '')}</label><div class="vtwrap">${tabHtml(a, st)}</div><button class="chk">Vérifier</button><div class="fb"></div></div>`;
         }
         if (a.type === 'choice') {
-          return `<div class="ans" data-k="${key}"><label>${esc(a.label || '')}</label><div class="choices">${a.options.map((opt, oi) => `<button class="choice" data-oi="${oi}">${md(opt)}</button>`).join('')}</div><div class="fb"></div></div>`;
+          return `<div class="ans" data-k="${key}"><label>${esc(a.label || '')}</label><div class="choices">${order(a.options.length, p.id + key + (p.seed || '')).map((oi) => `<button class="choice" data-oi="${oi}">${md(a.options[oi])}</button>`).join('')}</div><div class="fb"></div></div>`;
         }
         if (a.type === 'vf') {
           return `<div class="ans" data-k="${key}"><div class="vf"><button data-v="1">Vrai</button><button data-v="0">Faux</button></div><div class="fb"></div></div>`;
@@ -490,7 +515,7 @@
           return;
         }
         if (a.type === 'choice') {
-          const btns = $$('.choice', box);
+          const btns = $$('.choice', box).sort((x, y) => x.dataset.oi - y.dataset.oi);
           const show = (oi) => {
             const good = a.correct.includes(oi);
             btns.forEach((b, j) => { b.classList.toggle('good', j === oi && good); b.classList.toggle('bad', j === oi && !good); });

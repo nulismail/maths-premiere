@@ -3,10 +3,10 @@
 // Chemins RELATIFS : marche en local (http://PC:8770/appli.html) comme sur GitHub Pages (…/maths-premiere/appli.html).
 // ⚠️ Change VERSION à chaque mise à jour du site : c'est ce qui fait recharger la copie gardée sur le téléphone.
 'use strict';
-const VERSION = 'maths-appli-v4';
+const VERSION = 'maths-appli-v5';
 const FILES = [
   'appli.html', 'appli.css', 'app.css', 'appli.js', 'exos.js', 'ink.js', 'padinput.js', 'localhub.js',
-  'mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ds.js', 'gen.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js', 'graph.js', 'cours.js',
+  'mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'calc.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js', 'graph.js', 'cours.js',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'appli.webmanifest',
   'katex/katex.min.css', 'katex/katex.min.js', 'katex/contrib/auto-render.min.js',
   ...['AMS-Regular', 'Caligraphic-Bold', 'Caligraphic-Regular', 'Fraktur-Bold', 'Fraktur-Regular', 'Main-Bold', 'Main-BoldItalic', 'Main-Italic', 'Main-Regular',

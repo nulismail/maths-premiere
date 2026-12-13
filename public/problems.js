@@ -362,7 +362,7 @@
       ],
     },
     {
-      id: 'm137', cat: 'manuel', level: 2, title: 'Ex. 137 p. 133 — Tangentes parallèles', ref: 'manuel p. 133',
+      id: 'm137', calc: true, cat: 'manuel', level: 2, title: 'Ex. 137 p. 133 — Tangentes parallèles', ref: 'manuel p. 133',
       intro: L`$f(x)=x^2$ et $g(x)=\dfrac1x$ sur $]-\infty;0[\cup]0;+\infty[$.`,
       qs: [
         { q: L`Q1. $f'(x)$ et $g'(x)$.`, ans: [fx('2x'), fx('-1/x^2', [0.3, 4], null, "g'(x) =")], sol: L`$f'(x)=2x$, $g'(x)=-\dfrac1{x^2}$.` },

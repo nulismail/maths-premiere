@@ -109,7 +109,7 @@
   $('#menu').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     $('#menu').classList.add('hidden');
-    ({ home: () => ex.home(), correct: correction, timer: toggleTimer, draft: () => { openSheet('brouillon'); $('#mTitle').textContent = 'Brouillon libre'; setView('copie', false); }, full: fullscreen, install: install, pad: () => { location.href = 'pad'; }, help: help })[b.dataset.act]();
+    ({ home: () => ex.home(), calc: () => Calc.toggle(true), correct: correction, timer: toggleTimer, draft: () => { openSheet('brouillon'); $('#mTitle').textContent = 'Brouillon libre'; setView('copie', false); }, full: fullscreen, install: install, pad: () => { location.href = 'pad'; }, help: help })[b.dataset.act]();
   });
 
   // ------------------------------------------------------------ clavier maths au-dessus du clavier du téléphone
@@ -205,9 +205,10 @@
         <li>✍️ <b>S Pen</b> : écrire (la pression change l'épaisseur). <b>Bouton du S Pen enfoncé</b> = gomme.</li>
         <li>☝️ 1 doigt : se déplacer sur la copie · ✌️ 2 doigts : zoomer · <b>tap à 2 doigts</b> : annuler · tap à 3 doigts : rétablir.</li>
         <li>📄 (en mode copie seule) affiche l'énoncé par-dessus la copie · ✋ bloque le défilement au doigt.</li>
+        <li>🧮 <b>Calculatrice</b> scientifique (calcul, tableau de valeurs, graphique). Le badge de chaque exercice dit si elle est <b>autorisée ou interdite</b>.</li>
         <li>Pour taper les réponses : la barre de touches <code>x ^ ² √ ( ) /</code> apparaît au-dessus du clavier.</li>
         <li>Chaque exercice a sa propre copie, enregistrée sur le téléphone. Ta progression aussi.</li>
-        <li><b>Hors connexion</b> : ouvre l'appli une fois avec le câble USB branché (PC allumé, serveur lancé), puis ⋮ → 📲 Installer. Ensuite elle marche partout, sans PC ni internet.</li>
+        <li><b>Hors connexion</b> : ouvre le site une fois avec internet, puis ⋮ → 📲 Installer l'appli. Ensuite elle marche partout, même sans internet.</li>
       </ul>`;
     $('#modal').classList.remove('hidden');
   }

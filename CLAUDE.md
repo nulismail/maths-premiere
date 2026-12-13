@@ -34,14 +34,16 @@ Essai local de la version en ligne : `npm run site` → http://localhost:8774/ma
 | `public/lecons.js` | API de contenu : `Lecons.add(lecon, catégories, problèmes)`, aides `Lecons.h`, blocs de cours |
 | `public/ch2.js` | Ch. 2 **Suites** (exercices) |
 | `public/problems.js` | Ch. 3 **Dérivation** (exercices) |
-| `public/ch4.js` | Ch. 4 **Variations** (exercices) |
+| `public/ch4.js` | Ch. 4 **Variations** : catégories et exercices d'application |
+| `public/ch4-pb.js` | Ch. 4 : **problèmes** guidés / non guidés et DS blanc n° 2 |
+| `public/calc.js` | 🧮 **Calculatrice scientifique** (calcul, tableau de valeurs, graphique). Moteur testable `CalcCore`, interface `Calc` |
 | `public/ds.js` | Onglet 📝 **Mes DS** (DS réels corrigés, versions « même type », prédictions) |
 | `public/gen.js` | 🎲 **Entraînement illimité** : générateurs `make(R)` à nombres aléatoires (graine reproductible) |
 | `public/cours-*.js` | Cours interactifs (sections, encadrés, « À toi », graphiques, `go([...ids])` vers les exercices) |
 | `public/mathcheck.js` | Vérification des réponses (comparaison numérique d'expressions) |
 | `public/sw.js` | Service worker (hors ligne). Tout nouveau fichier .js chargé par `appli.html` doit être ajouté à `FILES` |
 | `banque-ds/` | **À lire avant tout exercice « type DS »** : format et habitudes du prof (`README.md`) |
-| `tests/` | `selftest` (réponses/pièges), `coursetest` (cours + LaTeX KaTeX strict), `mathverif` (recalcul indépendant), `gentest` (générateurs sur des centaines de graines) |
+| `tests/` | `selftest` (réponses/pièges), `coursetest` (cours + LaTeX KaTeX strict), `mathverif` (recalcul indépendant), `gentest` (générateurs sur des centaines de graines), `soltest` (refait tous les calculs écrits dans les corrigés, vérifie les tableaux et les badges), `calctest` (calculatrice) |
 | `tools/` | `build-pages.js` (prépare `_site/`), `serve-pages.js` (essai local) |
 
 ## Écrire un exercice
@@ -56,6 +58,14 @@ const { L, num, fx, set, vf, choice, tab, line, pt, TR } = Lecons.h;   // L = St
 - Réponses : `num(label, 'valeur', tol)` (tolérance relative, défaut 1e-6 ; pour un arrondi à l'unité de V : `0.5 / V`),
   `fx('expr', [a,b], pièges)` (expression en x), en ch2 `en('expr', label)` (expression en n), `set` (plusieurs valeurs),
   `line` (équation de droite), `pt`, `vf(true|false)`, `choice(label, options, indiceBon)`, `tab(...)` (tableaux de signes/variations).
+- **Badges** (affichés sur chaque exercice) : `calc: true` si la calculatrice est autorisée (sinon rien : elle est **interdite** par défaut) ;
+  `kind: 'app'` application, `'pb'` problème guidé, `'open'` problème non guidé (obligatoire au ch. 4). Une réponse avec tolérance impose `calc: true`.
+- L'élève veut **30 % d'applications et 70 % de problèmes**, et des corrections **très détaillées**. `soltest` surveille cette répartition au ch. 4.
+- **Corrigé détaillé** : `sol: D(L\`…\`)`, une ligne par bloc. `# ` étape numérotée · `? ` pourquoi · `! ` piège · `~ ` vérification ·
+  `> ` phrase à écrire sur la copie · `• ` liste. Tableau complet : `${TV(L\`-\infty|2|+\infty\`, [['x-2', '- 0 +'], ['var', 'f', '~d~4~u~']])}` ;
+  courbe fixe : `FIG({ v: [xmin, xmax, ymin, ymax], f: [{ e: 'x^2' }] })` ; figure de géométrie : `GEO(largeur, hauteur, svg)` (détails dans `lecons.js`).
+- **Ne recopie pas les énoncés du manuel** (site public, droits d'auteur) : écris un exercice original du même type et mets le numéro en `ref`.
+- La bonne réponse d'un `choice` peut rester en premier : l'affichage mélange les propositions.
 - Pièges : `traps: [{ v: 'mauvaise réponse classique', m: L`explication` }]`.
 - Décimaux en LaTeX : `0{,}8`. Dans une option de `choice`, écrire `&lt;` au lieu de `<`.
 - **Calculatrice interdite** dans les exercices type DS : nombres qui tombent juste.

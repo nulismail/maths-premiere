@@ -108,3 +108,8 @@ body:not(.v-copie) #doc { display: none; }
   .vt td.vc { min-width: 34px; font-size: 18px; }
   .vt.var td.vc { font-size: 21px; }
 }
+
+/* ---------- petit écran : la calculatrice prend la place du score dans la barre */
+@media (max-width: 520px) { #mtop #score { display: none; } #mtop { gap: 5px; } .seg button { width: 32px; } }
+.sol { font-size: 15px; } .sol:has(.dsol) { padding: 12px 11px; } .st { grid-template-columns: 24px minmax(0, 1fr); gap: 7px; }
+@media (max-width: 440px) { .tv { font-size: 13.5px; } .tv th { padding: 5px 6px; } .tv .sg { min-width: 30px; } .tv .ar { min-width: 32px; font-size: 22px; } .tv .tvar td { height: 58px; } }

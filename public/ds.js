@@ -1,7 +1,7 @@
 // Onglet « Mes DS » : les vrais DS corrigés, un exercice du même type pour chacun, et un DS prédit.
 // Fiches détaillées (profil du prof, types d'exercices, barèmes) : maths-derivation/banque-ds/.
 (function () {
-  const { L, line, lines, num, fx, set, vf, choice, tab } = Lecons.h;
+  const { L, line, lines, num, fx, set, vf, choice, tab, D: det, TV } = Lecons.h;
   const th = (v, label = L`τ(h) =`, dom = [0.05, 2]) => ({ label, type: 'expr', v, vars: ['h'], dom: { h: dom } });
   const ex = (v, vars, label, dom) => ({ label, type: 'expr', v, vars, dom });
   const D = (lab) => L`Ensemble de dérivabilité de $${lab}$`;
@@ -256,62 +256,143 @@
 
     // ================================================================== DS PRÉDIT — CH. 4 VARIATIONS
     {
-      id: 'ds-p4-1', cat: 'ds-p4', level: 1, time: 15, title: 'DS prédit — Ex. 1 : étude complète d\'un polynôme', ref: '≈ 4 points',
+      id: 'ds-p4-1', cat: 'ds-p4', kind: 'pb', level: 1, time: 15, title: 'DS prédit — Ex. 1 : étude complète d\'un polynôme', ref: '≈ 4 points',
       intro: L`$f(x)=x^3-3x^2-9x+5$ sur $\mathbb R$.`,
       qs: [
-        { q: L`Calculer $f'(x)$ et le factoriser.`, ans: [fx('3(x-3)(x+1)')], sol: L`$f'(x)=3x^2-6x-9=3(x^2-2x-3)=3(x-3)(x+1)$.` },
+        { q: L`Calculer $f'(x)$ et le factoriser.`, ans: [fx('3(x-3)(x+1)')], sol: det(L`
+          # Dériver
+          $f'(x)=3x^2-6x-9=3(x^2-2x-3)$.
+          # Factoriser
+          $\Delta=4+12=16=4^2$ ; racines $\dfrac{2-4}2=-1$ et $\dfrac{2+4}2=3$ : $f'(x)=3(x-3)(x+1)$.
+          ~ Somme des racines : $-1+3=2$ ✓ ; produit : $-1\times3=-3$ ✓`) },
         { q: L`Tableau de signes de $f'$ et tableau de variations de $f$.`,
           ans: [tab("Signe de f'(x)", L`-\infty|-1|3|+\infty`, 'sign', '+-+'), tab('Variations de f', L`-\infty|-1|3|+\infty`, 'var', 'udu')],
-          sol: L`Trinôme de racines $-1$ et $3$, positif à l'extérieur : $f'>0$ sur $]-\infty;-1[$ et $]3;+\infty[$, $f'<0$ sur $]-1;3[$. Donc $f$ croît, décroît, croît.` },
+          sol: det(L`
+          # Signe : trinôme avec $a=3>0$, positif à l'extérieur des racines
+          ${TV(L`-\infty|-1|3|+\infty`, [['x-3', '- | - 0 +'], ['x+1', '- 0 + | +'], [L`f'(x)`, '+ 0 - 0 +'], ['var', 'f', '~u~10~d~-22~u~']])}
+          > « $f$ est croissante sur $]-\infty;-1]$ et sur $[3;+\infty[$, décroissante sur $[-1;3]$. »`) },
         { q: L`Extremums locaux : valeurs du maximum et du minimum locaux.`, ans: [num('max local =', '10'), num('min local =', '-22')],
-          sol: L`$f(-1)=-1-3+9+5=10$ (max local) ; $f(3)=27-27-27+5=-22$ (min local).` },
+          sol: det(L`
+          # Calculer les images
+          $f(-1)=(-1)^3-3\times(-1)^2-9\times(-1)+5=-1-3+9+5=10$ : maximum local.
+          $f(3)=27-27-27+5=-22$ : minimum local.
+          ! $(-1)^3=-1$ mais $(-1)^2=+1$.`) },
         { q: L`Tangente au point d'abscisse 0, puis minimum et maximum de $f$ sur $[0\,;5]$.`, ans: [line('-9x+5'), num('min sur [0;5] =', '-22'), num('max sur [0;5] =', '10')],
-          sol: L`$y=-9x+5$. Sur $[0;5]$ : $f(0)=5$, $f(3)=-22$, $f(5)=10$ : min $-22$, max $10$.` },
+          sol: det(L`
+          # Tangente en 0
+          $f(0)=5$ et $f'(0)=-9$ : $y=-9(x-0)+5=-9x+5$.
+          # Extremums sur $[0;5]$ : comparer aussi les bornes
+          $f(0)=5$ ; $f(3)=-22$ ; $f(5)=125-75-45+5=10$. Minimum $-22$ (en 3), maximum $10$ (en 5).
+          ! Le maximum local en $-1$ n'est pas dans $[0;5]$ : il ne compte pas, même si la valeur est la même par hasard.`) },
       ],
     },
     {
-      id: 'ds-p4-2', cat: 'ds-p4', level: 2, time: 22, title: 'DS prédit — Ex. 2 : variations de 5 fonctions', ref: '≈ 6 points',
+      id: 'ds-p4-2', cat: 'ds-p4', kind: 'pb', level: 2, time: 22, title: 'DS prédit — Ex. 2 : variations de 5 fonctions', ref: '≈ 6 points',
       intro: L`Pour chaque fonction : dérivée, signe, variations.`,
       qs: [
         { q: L`a) $f(x)=\dfrac{2x-1}{x+3}$ sur $]-3;+\infty[$`, ans: [fx('7/(x+3)^2', [-2.5, 4]), choice('Variations', ['croissante', 'décroissante', 'décroissante puis croissante'], 0)],
-          sol: L`$f'(x)=\dfrac{2(x+3)-(2x-1)}{(x+3)^2}=\dfrac{7}{(x+3)^2}>0$ : $f$ croissante.` },
+          sol: det(L`
+          # Poser $u$ et $v$
+          $u=2x-1$, $u'=2$ ; $v=x+3$, $v'=1$. Sur $]-3;+\infty[$, $x+3\neq0$ : $f$ est dérivable.
+          # Appliquer $\dfrac{u'v-uv'}{v^2}$
+          $f'(x)=\dfrac{2(x+3)-(2x-1)}{(x+3)^2}=\dfrac{2x+6-2x+1}{(x+3)^2}=\dfrac{7}{(x+3)^2}$.
+          # Signe
+          $7>0$ et $(x+3)^2>0$ : $f'(x)>0$, $f$ est strictement croissante.
+          ! $-(2x-1)=-2x+1$ : la parenthèse change les deux signes.`) },
         { q: L`b) $f(x)=\dfrac{x^2+5}{x-2}$ sur $]2;+\infty[$`, ans: [fx('(x-5)(x+1)/(x-2)^2', [2.3, 8]), tab('Variations', L`2|5|+\infty`, 'var', 'du', 'f', [0]), num('minimum =', '10')],
-          sol: L`$f'(x)=\dfrac{2x(x-2)-(x^2+5)}{(x-2)^2}=\dfrac{x^2-4x-5}{(x-2)^2}=\dfrac{(x-5)(x+1)}{(x-2)^2}$, du signe de $x-5$ sur $]2;+\infty[$. Min $f(5)=\dfrac{30}{3}=10$.` },
+          sol: det(L`
+          # Dériver
+          $f'(x)=\dfrac{2x(x-2)-(x^2+5)}{(x-2)^2}=\dfrac{2x^2-4x-x^2-5}{(x-2)^2}=\dfrac{x^2-4x-5}{(x-2)^2}$.
+          # Factoriser le numérateur
+          $\Delta=16+20=36$ ; racines $\dfrac{4-6}2=-1$ et $\dfrac{4+6}2=5$ : $f'(x)=\dfrac{(x-5)(x+1)}{(x-2)^2}$.
+          # Signe sur $]2;+\infty[$
+          $x+1>0$ et $(x-2)^2>0$ : signe de $x-5$.
+          ${TV(L`2|5|+\infty`, [['x-5', '. - 0 + .'], [L`f'(x)`, 'B - 0 + .'], ['var', 'f', 'B~d~10~u~']])}
+          $f(5)=\dfrac{25+5}{3}=\dfrac{30}3=10$.`) },
         { q: L`c) $f(x)=x-2\sqrt x$ sur $[0;+\infty[$`, ans: [fx('(sqrt(x)-1)/sqrt(x)', [0.2, 5]), num('minimum =', '-1')],
-          sol: L`$f'(x)=1-\dfrac1{\sqrt x}=\dfrac{\sqrt x-1}{\sqrt x}$ sur $]0;+\infty[$ : négatif sur $]0;1[$, positif après. Min $f(1)=-1$.` },
+          sol: det(L`
+          # Ensemble de dérivabilité
+          $\sqrt x$ n'est pas dérivable en 0 : $f$ est dérivable sur $]0;+\infty[$.
+          # Dériver
+          $f'(x)=1-2\times\dfrac1{2\sqrt x}=1-\dfrac1{\sqrt x}=\dfrac{\sqrt x-1}{\sqrt x}$.
+          # Signe
+          $\sqrt x-1>0\iff\sqrt x>1\iff x>1$.
+          ${TV(L`0|1|+\infty`, [[L`f'(x)`, 'B - 0 + .'], ['var', 'f', '0~d~-1~u~']])}
+          $f(1)=1-2=-1$.`) },
         { q: L`d) $f(x)=x^4-2x^2+3$ sur $\mathbb R$`, ans: [fx('4x(x-1)(x+1)'), tab("Signe de f'(x)", L`-\infty|-1|0|1|+\infty`, 'sign', '-+-+'), num('minimum =', '2')],
-          sol: L`$f'(x)=4x^3-4x=4x(x-1)(x+1)$. Signe : $-,+,-,+$. Min $f(\pm1)=2$, max local $f(0)=3$.` },
+          sol: det(L`
+          # Dériver et factoriser
+          $f'(x)=4x^3-4x=4x(x^2-1)=4x(x-1)(x+1)$.
+          ${TV(L`-\infty|-1|0|1|+\infty`, [['4x', '- | - 0 + | +'], ['x-1', '- | - | - 0 +'], ['x+1', '- 0 + | + | +'], [L`f'(x)`, '- 0 + 0 - 0 +'], ['var', 'f', '~d~2~u~3~d~2~u~']])}
+          # Valeurs
+          $f(1)=f(-1)=1-2+3=2$ : minimum. $f(0)=3$ : maximum **local** seulement.`) },
         { q: L`e) $f(x)=x+1+\dfrac4{x-1}$ sur $]1;+\infty[$`, ans: [fx('(x-3)(x+1)/(x-1)^2', [1.3, 6]), num('minimum =', '6')],
-          sol: L`$f'(x)=1-\dfrac4{(x-1)^2}=\dfrac{(x-1)^2-4}{(x-1)^2}=\dfrac{(x-3)(x+1)}{(x-1)^2}$. Min $f(3)=6$.` },
+          sol: det(L`
+          # Dériver
+          $\left(\dfrac4{x-1}\right)'=-\dfrac4{(x-1)^2}$, donc $f'(x)=1-\dfrac4{(x-1)^2}=\dfrac{(x-1)^2-4}{(x-1)^2}$.
+          # Factoriser avec $a^2-b^2$
+          $(x-1)^2-2^2=(x-1-2)(x-1+2)=(x-3)(x+1)$, donc $f'(x)=\dfrac{(x-3)(x+1)}{(x-1)^2}$.
+          # Signe sur $]1;+\infty[$ : celui de $x-3$
+          ${TV(L`1|3|+\infty`, [['x-3', '. - 0 + .'], [L`f'(x)`, 'B - 0 + .'], ['var', 'f', 'B~d~6~u~']])}
+          $f(3)=3+1+\dfrac42=6$.
+          ? Ne développe pas $(x-1)^2-4$ : l'identité $a^2-b^2=(a-b)(a+b)$ donne la factorisation tout de suite.`) },
       ],
     },
     {
-      id: 'ds-p4-3', cat: 'ds-p4', level: 2, time: 10, title: 'DS prédit — Ex. 3 : démontrer une inégalité', ref: '≈ 2,5 points',
+      id: 'ds-p4-3', cat: 'ds-p4', kind: 'pb', level: 2, time: 10, title: 'DS prédit — Ex. 3 : démontrer une inégalité', ref: '≈ 2,5 points',
       intro: L`On veut montrer que pour tout $x\geq0$ : $x^3\geq3x-2$. On pose $h(x)=x^3-3x+2$.`,
       qs: [
         { q: L`Étudier les variations de $h$ sur $[0;+\infty[$ et donner son minimum.`, ans: [fx('3x^2-3', null, null, "h'(x) ="), tab('Variations de h', L`0|1|+\infty`, 'var', 'du', 'h'), num('min =', '0')],
-          sol: L`$h'(x)=3(x-1)(x+1)$, du signe de $x-1$ sur $[0;+\infty[$ : $h$ décroît puis croît, min $h(1)=0$.` },
+          sol: det(L`
+          # Dériver
+          $h'(x)=3x^2-3=3(x-1)(x+1)$. Sur $[0;+\infty[$, $x+1>0$ : signe de $x-1$.
+          ${TV(L`0|1|+\infty`, [['x-1', '- 0 +'], ['x+1', '+ | +'], [L`h'(x)`, '- 0 +'], ['var', 'h', '2~d~0~u~']])}
+          $h(1)=1-3+2=0$.`) },
         { q: L`Conclure. Interprétation : la courbe de $x\mapsto x^3$ est au-dessus de sa tangente au point d'abscisse…`, ans: [num('abscisse', '1')],
-          sol: L`$h\geq h(1)=0$ donc $x^3\geq3x-2$. Or $y=3x-2$ est la tangente à $y=x^3$ en 1. (Autre méthode : $h(x)=(x-1)^2(x+2)\geq0$.)` },
+          sol: det(L`
+          # Utiliser le minimum
+          Pour tout $x\geq0$ : $h(x)\geq h(1)=0$, donc $x^3-3x+2\geq0$, soit $x^3\geq3x-2$.
+          # Interpréter
+          Pour $x\mapsto x^3$, la tangente en 1 a pour pente $3$ et passe par $(1;1)$ : $y=3(x-1)+1=3x-2$. La courbe est donc au-dessus de sa tangente en 1.
+          ? Autre méthode : $h(x)=(x-1)^2(x+2)$, qui est positif pour $x\geq0$.`) },
       ],
     },
     {
-      id: 'ds-p4-4', cat: 'ds-p4', level: 3, time: 12, title: 'DS prédit — Ex. 4 : optimisation (rectangle sous une parabole)', ref: '≈ 2,5 points',
+      id: 'ds-p4-4', cat: 'ds-p4', kind: 'pb', level: 3, time: 12, title: 'DS prédit — Ex. 4 : optimisation (rectangle sous une parabole)', ref: '≈ 2,5 points',
       intro: L`Un rectangle a deux sommets sur l'axe des abscisses en $(-x;0)$ et $(x;0)$, et deux sur la parabole $y=12-x^2$, avec $0<x<2\sqrt3$.`,
       qs: [
-        { q: L`Exprimer l'aire $A(x)$.`, ans: [fx('24x-2x^3', [0.2, 3.4], null, 'A(x) =')], sol: L`$A(x)=2x(12-x^2)=24x-2x^3$.` },
+        { q: L`Exprimer l'aire $A(x)$.`, ans: [fx('24x-2x^3', [0.2, 3.4], null, 'A(x) =')], sol: det(L`
+          # Largeur et hauteur
+          Largeur : de $-x$ à $x$, donc $2x$. Hauteur : l'ordonnée du point de la parabole, $12-x^2$.
+          $A(x)=2x(12-x^2)=24x-2x^3$.
+          ! La largeur est $2x$, pas $x$ : l'oubli du 2 est l'erreur classique.`) },
         { q: L`Aire maximale et dimensions du rectangle.`, ans: [num('x =', '2'), num('aire max =', '32'), num('largeur =', '4'), num('hauteur =', '8')],
-          sol: L`$A'(x)=24-6x^2=6(2-x)(2+x)$ : positif sur $]0;2[$, négatif après. Max $A(2)=32$ ; rectangle $4\times8$.` },
+          sol: det(L`
+          # Dériver
+          $A'(x)=24-6x^2=6(4-x^2)=6(2-x)(2+x)$, du signe de $2-x$ car $x>0$.
+          ${TV(L`0|2|2\sqrt3`, [['2-x', '+ 0 -'], [L`A'(x)`, '+ 0 -'], ['var', 'A', '0~u~32~d~0']])}
+          # Dimensions
+          $A(2)=48-16=32$. Largeur $2\times2=4$, hauteur $12-4=8$ ; on vérifie : $4\times8=32$ ✓`) },
       ],
     },
     {
-      id: 'ds-p4-5', cat: 'ds-p4', level: 3, time: 12, title: 'DS prédit — Ex. 5 : paramètres et extremum', ref: '≈ 3 points',
+      id: 'ds-p4-5', cat: 'ds-p4', kind: 'pb', level: 3, time: 12, title: 'DS prédit — Ex. 5 : paramètres et extremum', ref: '≈ 3 points',
       intro: L`$f(x)=\dfrac{ax+b}{x^2+1}$. On sait que $f$ admet un extremum en $x=1$, égal à $2$.`,
       qs: [
         { q: L`Calculer $f'(x)$ en fonction de $a$ et $b$.`, ans: [ex('(-a x^2-2b x+a)/(x^2+1)^2', ['x', 'a', 'b'], "f'(x) =")],
-          sol: L`$f'(x)=\dfrac{a(x^2+1)-2x(ax+b)}{(x^2+1)^2}=\dfrac{-ax^2-2bx+a}{(x^2+1)^2}$.` },
+          sol: det(L`
+          # Quotient, avec $a$ et $b$ constants
+          $u=ax+b$, $u'=a$ ; $v=x^2+1$, $v'=2x$.
+          $f'(x)=\dfrac{a(x^2+1)-2x(ax+b)}{(x^2+1)^2}=\dfrac{ax^2+a-2ax^2-2bx}{(x^2+1)^2}=\dfrac{-ax^2-2bx+a}{(x^2+1)^2}$.`) },
         { q: L`Traduire les conditions et trouver $a$ et $b$. Est-ce un maximum ?`, ans: [num('a =', '4'), num('b =', '0'), choice('Nature', ['maximum', 'minimum'], 0)],
-          sol: L`$f'(1)=0\iff-2b=0\iff b=0$ ; $f(1)=\dfrac a2=2\iff a=4$. $f'(x)=\dfrac{4(1-x^2)}{(x^2+1)^2}$ : $+$ puis $-$ autour de 1 : **maximum**.` },
+          sol: det(L`
+          # Extremum en 1 : la dérivée s'annule
+          $f'(1)=0\iff-a-2b+a=0\iff-2b=0\iff b=0$.
+          # Valeur 2
+          $f(1)=\dfrac{a+b}2=\dfrac a2=2\iff a=4$, donc $f(x)=\dfrac{4x}{x^2+1}$.
+          # Nature
+          $f'(x)=\dfrac{4(1-x^2)}{(x^2+1)^2}$ : positif juste avant 1, négatif juste après. C'est un **maximum**.
+          ! Vérifier le changement de signe est obligatoire : $f'(1)=0$ ne suffit pas.`) },
       ],
     },
   ];
