@@ -438,7 +438,7 @@
       const row = a.row || (a.mode === 'var' ? 'f' : "f'(x)");
       const cells = a.xs.map((x, i) => `<td class="vx">${a.bars.includes(i) ? '<span class="bar">‖</span>' : ''}</td>` +
         (i < a.xs.length - 1 ? `<td class="vc" data-i="${i}">${SYM[vals[i]] || ''}</td>` : '')).join('');
-      return `<table class="vt ${a.mode}"><tr><th>$x$</th>${a.xs.map((x, i) => `<td class="vx">$${x}$</td>` + (i < a.xs.length - 1 ? '<td></td>' : '')).join('')}</tr><tr><th>$${row}$</th>${cells}</tr></table>`;
+      return `<table class="vt ${a.mode}"><tr><th>$${a.head || 'x'}$</th>${a.xs.map((x, i) => `<td class="vx">$${x}$</td>` + (i < a.xs.length - 1 ? '<td></td>' : '')).join('')}</tr><tr><th>$${row}$</th>${cells}</tr></table>`;
     }
 
     function qHtml(p, q, qi) {

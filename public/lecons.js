@@ -30,7 +30,8 @@
     choice: (label, options, correct) => ({ label, type: 'choice', options, correct: [].concat(correct) }),
     // Tableau de signes ('sign', v = '+-+') ou de variations ('var', v = 'udu' : u = croissante ↗, d = décroissante ↘).
     // xs = valeurs de x en LaTeX séparées par |, ex. L`-\infty|-1|3|+\infty`. bars = indices des valeurs interdites (double barre).
-    tab: (label, xs, mode, v, row, bars) => ({ label, type: 'tab', xs: xs.split('|'), mode, v: [...v], row, bars: bars || [] }),
+    // head : nom de la variable si ce n'est pas x.
+    tab: (label, xs, mode, v, row, bars, head) => ({ label, type: 'tab', xs: xs.split('|'), mode, v: [...v], row, bars: bars || [], head }),
     TR: {
       quot: (v) => ({ v, m: L`Tu as dérivé le numérateur et le dénominateur séparément : $\left(\frac uv\right)' \neq \frac{u'}{v'}$.` }),
       inv: (v) => ({ v, m: L`Signe : la formule est $\dfrac{u'v-uv'}{v^2}$ (c'est $u'v$ qui vient en premier).` }),
@@ -72,7 +73,9 @@
   h.TV = (xs, rows) => {
     const X = xs.split('|'), n = X.length, N = 2 * n - 1;
     TVLOG.push({ xs: X, rows });
-    let t = '<div class="tvw"><table class="tv"><tr><th>$x$</th>' + X.map((x, i) => '<td class="tx">$' + x + '$</td>' + (i < n - 1 ? '<td></td>' : '')).join('') + '</tr>';
+    // la variable de l'en-tête est celle de la dérivée : V'(h) → h
+    const vr = rows.map((r) => /'\((\w)\)/.exec(r[0])).find(Boolean);
+    let t = '<div class="tvw"><table class="tv"><tr><th>$' + (vr ? vr[1] : 'x') + '$</th>' + X.map((x, i) => '<td class="tx">$' + x + '$</td>' + (i < n - 1 ? '<td></td>' : '')).join('') + '</tr>';
     rows.forEach((r) => {
       if (r[0] === 'var') {
         const c = r[2].split('~');

@@ -1049,7 +1049,7 @@
           # Surface
           Deux disques : $2\pi r^2$. Le côté, déroulé, est un rectangle $2\pi r\times h$ : $2\pi r\times\dfrac{16}{r^2}=\dfrac{32\pi}r$.
           $S(r)=2\pi r^2+\dfrac{32\pi}r$.`) },
-        { q: L`Montrer que $S'(r)=\dfrac{4\pi(r^3-8)}{r^2}$ et dresser le tableau de $S$ sur $]0;+\infty[$.`, ans: [ex('4pi(r^3-8)/r^2', "S'(r) =", { r: [0.5, 6] }), tab('Variations de S', L`0|2|+\infty`, 'var', 'du', 'S', [0])],
+        { q: L`Montrer que $S'(r)=\dfrac{4\pi(r^3-8)}{r^2}$ et dresser le tableau de $S$ sur $]0;+\infty[$.`, ans: [ex('4pi(r^3-8)/r^2', "S'(r) =", { r: [0.5, 6] }), tab('Variations de S', L`0|2|+\infty`, 'var', 'du', 'S', [0], 'r')],
           sol: D(L`
           # Dériver
           $S'(r)=4\pi r-\dfrac{32\pi}{r^2}=\dfrac{4\pi r^3-32\pi}{r^2}=\dfrac{4\pi(r^3-8)}{r^2}$.
