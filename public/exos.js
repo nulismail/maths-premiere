@@ -295,7 +295,7 @@
       o.prob.innerHTML = `<div class="home">
         <section class="hero">
           <div class="htxt">
-            <div class="kicker">Maths · 1ère spécialité</div>
+            <div class="ktop1"><span class="kicker">Maths · 1ère spécialité</span><button class="thbtn" data-theme-pick>🎨 Thème</button></div>
             <h1>Comprendre, s'entraîner, réussir le DS</h1>
             <p>Des cours interactifs pour comprendre, des exercices corrigés instantanément pour s'entraîner, et des DS blancs au format de ton prof.</p>
             ${resume}

@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/selftest.js public && node tests/coursetest.js public && node tests/mathverif.js public && node tests/gentest.js public 300 && node tests/soltest.js public && node tests/calctest.js public",
+    "test": "node tests/selftest.js public && node tests/coursetest.js public && node tests/mathverif.js public && node tests/gentest.js public 300 && node tests/soltest.js public && node tests/calctest.js public && node tests/themetest.js public",
     "build": "node tools/build-pages.js",
     "site": "node tools/build-pages.js && node tools/serve-pages.js"
   },

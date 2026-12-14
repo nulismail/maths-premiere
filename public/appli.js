@@ -109,7 +109,7 @@
   $('#menu').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     $('#menu').classList.add('hidden');
-    ({ home: () => ex.home(), calc: () => Calc.toggle(true), correct: correction, timer: toggleTimer, draft: () => { openSheet('brouillon'); $('#mTitle').textContent = 'Brouillon libre'; setView('copie', false); }, full: fullscreen, install: install, pad: () => { location.href = 'pad'; }, help: help })[b.dataset.act]();
+    ({ home: () => ex.home(), calc: () => Calc.toggle(true), theme: () => Theme.pick(), correct: correction, timer: toggleTimer, draft: () => { openSheet('brouillon'); $('#mTitle').textContent = 'Brouillon libre'; setView('copie', false); }, full: fullscreen, install: install, pad: () => { location.href = 'pad'; }, help: help })[b.dataset.act]();
   });
 
   // ------------------------------------------------------------ clavier maths au-dessus du clavier du téléphone

@@ -1,0 +1,169 @@
+/* Thèmes. Le thème « Classique » est celui de app.css ; chaque autre thème redéfinit les variables sous [data-theme="…"]. */
+
+/* ---------- choix du thème (tous les thèmes) */
+.thbtn { border: 1px solid var(--line2); background: var(--surf); color: var(--ink2); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.thbtn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.ktop1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.thdlg { width: min(560px, 94vw); max-height: 90dvh; overflow: auto; border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 60px rgba(16, 24, 40, .3); }
+.thdlg::backdrop { background: rgba(16, 24, 40, .5); }
+.thdlg h2 { margin: 0 34px 14px 0; font-size: 20px; } .thdlg > .x { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; }
+.thlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.thopt { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 2px solid var(--line); background: var(--surf); border-radius: 14px; padding: 10px; }
+.thopt[aria-pressed="true"] { border-color: var(--accent); } .thopt[aria-pressed="true"] b::after { content: ' ✓'; color: var(--accent-ink); }
+.thopt small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.thprev { display: block; position: relative; height: 104px; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.p-clair { background: linear-gradient(#fff 22px, #f5f7fb 0); border: 1px solid #e4e7ec; } .p-clair i { position: absolute; left: 12px; right: 12px; top: 34px; height: 24px; border-radius: 6px; background: #fff; border: 1px solid #e4e7ec; border-left: 4px solid #2563eb; } .p-clair i + i { top: 66px; }
+.p-philo { background: url(theme/philo-papyrus.webp) 0 0 / 260px; } .p-philo i { position: absolute; inset: 0 0 26px; background: url(theme/philo-augustin.webp) 50% 22% / cover; } .p-philo i + i { inset: auto 0 0; height: 3px; bottom: 23px; background: #b88a34; }
+.thcred { margin-top: 14px; font-size: 12.5px; color: var(--muted); } .thcred:empty { display: none; } .thcred ul { margin: 4px 0 0; padding-left: 18px; } .thcred li { margin: 2px 0; }
+
+/* =====================================================================================================
+   Philosophe médiéval — couleurs prises dans les tableaux : vert du rideau, or de la chasuble, vermillon du cœur,
+   lapis, pourpre ; pages en papyrus, encre brune. Titres en rouge (la « rubrique » des manuscrits).
+   ===================================================================================================== */
+[data-theme="philo"] {
+  --or: #b88a34; --vermillon: #8a2516; --lapis: #274a78; --pourpre: #6b2a4f; --vert: #1f5a43;
+  --bg: #e5cfa1; --panel: #f7ecd1; --ink: #2a1c0f; --ink2: #49331d; --ink3: #5c452a; --muted: #5e482b; --line: #d8bf8d; --line2: #b3935b; --hover: #eddcb4;
+  --surf: #fbf3de; --surf2: #f2e4c2; --surf2b: #f7ecd1; --field: #fdf7e7; --track: #d6bd8a; --top: #14261e; --on: #fdf3d9; --dark: #1f140a;
+  --faint: #86693c; --good: #3c7048; --bad: #a93524; --star: #8f570a; --ds: #8a2516;
+  --ok: #285433; --ok-soft: #e4e9c6; --ko: #8f2618; --ko-soft: #f7dcc5; --warn: #6f410a; --warn-soft: #f7e5b6;
+  --accent: var(--lapis); --accent-ink: #21416b; --accent-soft: #e2e0cf;
+  --sh: 0 1px 2px rgba(66, 40, 12, .18); --sh2: 0 5px 16px rgba(66, 40, 12, .24);
+  --papyrus: url(theme/philo-papyrus.webp); --signes: url(theme/philo-signes.webp);
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif", Georgia, serif; --goth: KaTeX_Fraktur, "UnifrakturMaguntia", serif;
+}
+[data-theme="philo"][data-lesson="ch2"] { --accent: var(--pourpre); --accent-ink: #5f2445; --accent-soft: #f0dccb; }
+[data-theme="philo"][data-lesson="ch3"] { --accent: var(--lapis); --accent-ink: #21416b; --accent-soft: #e2e0cf; }
+[data-theme="philo"][data-lesson="ch4"] { --accent: var(--vert); --accent-ink: #1a4c39; --accent-soft: #e0e6c6; }
+[data-theme="philo"][data-lesson="ds"] { --accent: var(--vermillon); --accent-ink: #842515; --accent-soft: #f6dcc2; }
+[data-theme="philo"] .c-violet { --lc: var(--pourpre); --lcs: #f0dccb; } [data-theme="philo"] .c-blue { --lc: var(--lapis); --lcs: #e2e0cf; }
+[data-theme="philo"] .c-teal { --lc: var(--vert); --lcs: #e0e6c6; } [data-theme="philo"] .c-orange { --lc: var(--vermillon); --lcs: #f6dcc2; }
+
+[data-theme="philo"], [data-theme="philo"] body { background: #14261e; font-family: var(--serif); }
+[data-theme="philo"] body { font-size: 16px; }
+[data-theme="philo"] * { scrollbar-color: #a5803f transparent; }
+
+/* le rideau vert du tableau : barre du haut et menus */
+[data-theme="philo"] :is(#mtop, #top, #nav, #navPanel, #menu) {
+  --panel: #14261e; --surf: #1f382d; --ink: #f6e9c8; --ink2: #ecdcb2; --muted: #c9b47f; --line: #38533f; --line2: #55735c; --hover: #21392e; --track: #0d1a14; --faint: #b5a06c;
+  --accent: #dcae4e; --accent-ink: #f1cb72; --accent-soft: #2b4637; --on: #1f140a; --ok: #c3dd9f; --ok-soft: #2b4a30; --star: #e0a63f; --good: #7fae6a; color: var(--ink);
+}
+[data-theme="philo"] :is(#mtop, #top, #navPanel, #nav) { background: repeating-linear-gradient(90deg, transparent 0 12px, rgba(0, 0, 0, .2) 30px, rgba(150, 190, 160, .05) 46px, transparent 62px), linear-gradient(#1b3328, #12221b); }
+[data-theme="philo"] :is(#mtop, #top) { border-bottom: 2px solid var(--or); backdrop-filter: none; }
+[data-theme="philo"] #navPanel #nav, [data-theme="philo"] #nav .ltabs { background: transparent; }
+[data-theme="philo"] #nav .ltabs { background: #16291f; }
+[data-theme="philo"] #nav .item.on { color: var(--accent-ink); }
+[data-theme="philo"] .seg button.on { background: #46604f; }
+[data-theme="philo"] .hb:active { background: #33503f; } [data-theme="philo"] #menu button:active { background: var(--hover); }
+[data-theme="philo"] #menu { border: 1px solid var(--or); border-radius: 6px; background: #16291f; }
+[data-theme="philo"] .logo { background: var(--vermillon); color: #f7e3b5; border-radius: 50%; font-family: var(--serif); box-shadow: inset 0 0 0 2px rgba(247, 227, 181, .4), 0 1px 3px rgba(0, 0, 0, .4); }
+
+/* la page : une feuille de papyrus */
+[data-theme="philo"] #prob { background: var(--bg) var(--papyrus) 0 0 / 420px local; }
+[data-theme="philo"] :is(.ctitle, h3.ch, .ghead, .home h2.hh, .lhero h1, .hero h1, #prob h2, .thdlg h2) { color: var(--vermillon); font-family: var(--serif); letter-spacing: 0; }
+[data-theme="philo"] h3.ch { border-left: 0; padding-left: 0; } [data-theme="philo"] h3.ch::before { content: '¶ '; color: var(--or); }
+[data-theme="philo"] .kicker { color: var(--ink3); letter-spacing: .04em; text-transform: none; font-variant-caps: small-caps; font-size: 15px; }
+[data-theme="philo"] .hero h1 { font-size: clamp(25px, 6.6vw, 34px); line-height: 1.2; }
+[data-theme="philo"] :is(.hero h1, .ctitle + .cp)::first-letter { font: 700 2.5em/.8 var(--goth); color: var(--vermillon); float: left; padding: .1em .1em 0 0; }
+[data-theme="philo"] .cp { color: var(--ink); font-size: 16.5px; }
+
+/* accueil : saint Augustin éclairé par « Veritas », bord du bas déchiré */
+[data-theme="philo"] .hero { padding: 0; background: none; border: 0; border-radius: 0; gap: 18px 26px; isolation: isolate; }
+[data-theme="philo"] .hero::before, [data-theme="philo"][data-lesson="ds"] .lhome::before {
+  content: ''; display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 1200 / 574; max-height: 58vh; background: #14261e url(theme/philo-augustin.webp) 50% 38% / cover;
+  -webkit-mask: url(theme/philo-dechire.svg) 0 100% / 100% 20px no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 19px) no-repeat; mask: url(theme/philo-dechire.svg) 0 100% / 100% 20px no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 19px) no-repeat;
+}
+[data-theme="philo"][data-lesson="ds"] .lhome::before { aspect-ratio: 728 / 350; max-height: 46vh; background: #170f0b url(theme/philo-dispute.webp) 50% 10% / cover; margin-bottom: 12px; }
+[data-theme="philo"] #mmain .hero::before, [data-theme="philo"][data-lesson="ds"] #mmain .lhome::before { width: calc(100% + 32px); margin: -12px -14px 0 -18px; }
+[data-theme="philo"][data-lesson="ds"] #mmain .lhome::before { margin-bottom: 12px; }
+[data-theme="philo"] .htxt { position: relative; }
+[data-theme="philo"] .htxt::before, [data-theme="philo"] .lhero::before { content: ''; position: absolute; z-index: -1; inset: -16px -14px -8px 30%; background: var(--signes) 100% 0 / 460px no-repeat; opacity: .13; pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+[data-theme="philo"] .lhero { position: relative; isolation: isolate; }
+[data-theme="philo"] .hsteps li { background: rgba(251, 243, 222, .72); border: 1px solid var(--line2); border-radius: 3px; }
+[data-theme="philo"] .hsteps li::before { content: counter(st, upper-roman); }
+[data-theme="philo"] .home h2.hh { margin-top: 30px; font-size: 22px; }
+[data-theme="philo"] .resume { border: 1px solid var(--line2); border-left: 5px solid var(--vermillon); border-radius: 3px; }
+
+/* sceaux de cire : numéros des questions et des étapes */
+[data-theme="philo"] .q::before, [data-theme="philo"] .hsteps li::before { width: 27px; height: 27px; font: 700 10.5px var(--serif); color: #fdeccb; background: radial-gradient(circle at 34% 28%, #c4523b, #962b1a 55%, #681a0e); box-shadow: inset 0 0 0 2px rgba(255, 224, 190, .22), 0 1px 3px rgba(60, 20, 5, .5); }
+[data-theme="philo"] .q::before { content: counter(q, upper-roman); left: -17px; top: 12px; }
+[data-theme="philo"] .q.done::before { content: '✓'; font-size: 14px; background: radial-gradient(circle at 34% 28%, #5c9560, #2f6540 55%, #1d442a); }
+
+/* médaillons des chapitres, en forme de niche */
+[data-theme="philo"] .licon { width: 60px; height: 74px; font-size: 0; border-radius: 99px 99px 4px 4px; border: 2px solid var(--or); box-shadow: 0 0 0 2px #f7ecd1, 0 0 0 3px #8d6a2a, var(--sh2); background: #2b1b10 url(theme/philo-livre.webp) center / cover; }
+[data-theme="philo"] .lhero .licon { width: 82px; height: 100px; border-radius: 99px 99px 5px 5px; margin: 3px; }
+[data-theme="philo"] .lcard[data-l="ch2"] .licon, [data-theme="philo"][data-lesson="ch2"] .lhero .licon { background-image: url(theme/philo-thomas.webp); }
+[data-theme="philo"] .lcard[data-l="ch3"] .licon, [data-theme="philo"][data-lesson="ch3"] .lhero .licon { background-image: url(theme/philo-plume.webp); }
+[data-theme="philo"] .lcard[data-l="ch4"] .licon, [data-theme="philo"][data-lesson="ch4"] .lhero .licon { background-image: url(theme/philo-coeur.webp); }
+
+/* feuilles de vélin */
+[data-theme="philo"] :is(.lcard, .card, .pbody, .q, .howto, .gwrap, .ctable, .cgo, .cgob, .cbox, .sol, .hint, .cnav button, .pnav button, .choice, .tools, .mbox, .thdlg, .thopt, #drawer, #enonce) { border-radius: 4px; }
+[data-theme="philo"] .lcard { border: 1px solid var(--line2); box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--line), var(--sh); padding: 18px; }
+[data-theme="philo"] .lcard:hover { box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--lc), var(--sh2); }
+[data-theme="philo"] #nav .item .pg { background: rgba(0, 0, 0, .25); }
+[data-theme="philo"] .q { border-color: #cdb07a; } [data-theme="philo"] .q.done { border-color: #8fae7c; }
+[data-theme="philo"] :is(.primary, .ghost, .chk, .dsgo, .qact button, .cbtn, .segtabs, .segtabs button, .ans input, .vf button, .thbtn) { border-radius: 4px; }
+[data-theme="philo"] :is(.badge, .ctag, .ntag, .phead .redo, .phead .regen) { border-radius: 3px; }
+[data-theme="philo"] :is(.primary, .ans .chk, .dsgo, .phead .regen) { box-shadow: inset 0 0 0 1px rgba(255, 226, 160, .38), 0 1px 2px rgba(50, 30, 10, .35); }
+[data-theme="philo"] .segtabs button.on { box-shadow: var(--sh); }
+[data-theme="philo"] .pstep.next .pnum { box-shadow: 0 0 0 4px rgba(251, 243, 222, .8); }
+[data-theme="philo"] ol.path::before { background: var(--line2); }
+
+/* l'énoncé : un fragment de papyrus plus sombre, aux bords déchirés */
+[data-theme="philo"] .intro { position: relative; isolation: isolate; background: none; border: 0; box-shadow: none; padding: 18px 20px; margin: 0 0 18px; }
+[data-theme="philo"] .intro::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(168, 106, 38, .17) 0 0), var(--bg) var(--papyrus) -90px -40px / 420px; box-shadow: inset 0 0 22px rgba(110, 66, 20, .28); filter: url(#dechire) drop-shadow(0 2px 3px rgba(60, 35, 10, .42)); }
+
+/* encadrés du cours : cadre fin, titre à l'encre de couleur */
+[data-theme="philo"] .cbox { border: 1px solid color-mix(in srgb, var(--bc) 42%, #d8bf8d); border-left-width: 5px; }
+[data-theme="philo"] .cbt > span:first-child { font-variant-caps: small-caps; font-size: 1.12em; letter-spacing: .02em; }
+[data-theme="philo"] .cbox.def { --bc: var(--lapis); --bs: #eeeada; } [data-theme="philo"] .cbox.thm { --bc: var(--pourpre); --bs: #f6e6d6; }
+[data-theme="philo"] .cbox.ex { --bc: #6b4d2a; } [data-theme="philo"] .cbox.method { --bc: var(--vert); --bs: #edeed6; }
+[data-theme="philo"] .cbox.warn { --bc: var(--vermillon); --bs: #f9e3cd; } [data-theme="philo"] .cbox.tip { --bc: #84520c; --bs: #f9ebc5; }
+[data-theme="philo"] .cbox.recap { --bc: #2f6540; --bs: #ebeed2; } [data-theme="philo"] details.cbox.plus { --bc: #8a3a12; --bs: #f9e8d0; }
+
+/* corrections */
+[data-theme="philo"] :is(.sol, .csol) { background: #f3e6c6; border-left-color: var(--lapis); }
+[data-theme="philo"] .sol:has(.dsol) { background: #fbf3de; border: 1px solid #cbae78; border-left: 5px solid var(--lapis); }
+[data-theme="philo"] .sn { background: var(--lapis); font-family: var(--serif); } [data-theme="philo"] .sh { color: #21416b; }
+[data-theme="philo"] :is(.why, .trap, .verif, .copy) { border-radius: 3px; }
+[data-theme="philo"] .why { background: #f1dfd3; color: #45203a; } [data-theme="philo"] .why b:first-child { color: var(--pourpre); }
+[data-theme="philo"] .trap { background: #f8dbc0; color: #5a2111; } [data-theme="philo"] .trap b:first-child { color: #8f2618; }
+[data-theme="philo"] .verif { background: #eddeb8; color: #49331d; } [data-theme="philo"] .verif b:first-child { color: #5c452a; }
+[data-theme="philo"] .copy { background: #e4e9c6; color: #21422b; border-color: #7d9c64; } [data-theme="philo"] .copy b:first-child { color: #285433; }
+[data-theme="philo"] .tv .tb { color: #8f2618; }
+
+/* étiquettes */
+[data-theme="philo"] :is(.t-start, .badge.calc.yes) { background: #dfe6bd; color: #285433; } [data-theme="philo"] .badge.calc.yes:hover { background: #d2dca8; }
+[data-theme="philo"] :is(.t-core, .badge.kind) { background: #dcdccb; color: #21416b; } [data-theme="philo"] :is(.t-method, .badge.kind.pb) { background: #efd8ca; color: #5f2445; }
+[data-theme="philo"] :is(.t-plus, .badge.kind.open) { background: #f6d8b4; color: #7c2d0e; } [data-theme="philo"] .t-sum { background: #e7d6ab; color: #49331d; }
+[data-theme="philo"] .badge.calc.no { background: #f6d5c0; color: #8f2618; } [data-theme="philo"] :is(.badge.lv, .badge.wins) { background: #f3dc9c; color: #6f410a; }
+[data-theme="philo"] .tip code { background: var(--surf2); color: var(--ink2); }
+[data-theme="philo"] #chrono.over, [data-theme="philo"] #mTimer.over { background: #5a2a17; border-color: #a35a35; color: #ffdcb8; }
+[data-theme="philo"] :is(#chrono, #mTimer, #timerBtn):is(.ds, .run) { background: #a8321f; border-color: #d9745c; color: #fff3de; }
+
+/* dessins (courbes, figures) : les traits gris deviennent bruns, les courbes prennent des pigments */
+[data-theme="philo"] svg :is([stroke="#eef1f6"], [stroke="#e4e7ec"], [stroke="#e8ecf2"]) { stroke: #e3d0a4; }
+[data-theme="philo"] svg :is([stroke="#98a2b3"], [stroke="#475467"], [stroke="#667085"], [stroke="#c7d7fe"]) { stroke: #7a5d36; }
+[data-theme="philo"] svg [stroke="#2563eb"] { stroke: #21518f; } [data-theme="philo"] svg [fill="#2563eb"] { fill: #21518f; }
+[data-theme="philo"] svg :is([fill="#101828"], [fill="#475467"], [fill="#98a2b3"]) { fill: #2a1c0f; }
+[data-theme="philo"] svg [fill="#fff"] { fill: #fbf3de; } [data-theme="philo"] svg [stroke="#fff"] { stroke: #fbf3de; }
+[data-theme="philo"] :is(.fig .ft, .kgraph .ft) { fill: #5e482b; }
+
+/* copie au stylet */
+[data-theme="philo"] #msheet { background: #3a2a18; } [data-theme="philo"] #emptyHint { background: rgba(251, 243, 222, .9); color: #5e482b; }
+[data-theme="philo"] #bar { background: rgba(24, 43, 34, .95); border: 1px solid var(--or); } [data-theme="philo"] .b { background: #2e4a3c; } [data-theme="philo"] .b.on { background: #9a7021; }
+[data-theme="philo"] #enonce { background: #fbf3de; border-color: var(--line2); color: var(--ink); }
+[data-theme="philo"] #mathkeys { background: #c9ab72; border-color: #a5803f; } [data-theme="philo"] #mathkeys button:not(.go) { color: var(--ink); box-shadow: 0 1px 0 #8d6a2a; }
+
+/* calculatrice : boîte en noyer */
+[data-theme="philo"] #kalc { background: repeating-linear-gradient(92deg, rgba(0, 0, 0, .13) 0 2px, transparent 5px 13px), linear-gradient(#4a301b, #2e1c0f); border: 1px solid var(--or); }
+[data-theme="philo"] .ktabs { background: #1f130a; } [data-theme="philo"] .ktabs button { color: #dcc79b; } [data-theme="philo"] .ktabs button.on { background: #6d4a26; color: #fff3d8; }
+[data-theme="philo"] .kang { border-color: #8d6a2a; } [data-theme="philo"] .kx { color: #dcc79b; }
+[data-theme="philo"] .kpane { background: #f7ecd1; color: var(--ink); border-radius: 5px; } [data-theme="philo"] .kin { color: var(--ink); }
+[data-theme="philo"] :is(.khist button, .kread, .ktrace) { color: #5e482b; } [data-theme="philo"] .khist .hr { color: #49331d; }
+[data-theme="philo"] :is(.kout, .kfx, .ktable td, .ktable th) { border-color: #d8bf8d; } [data-theme="philo"] .ktable th { background: #e9d8ad; }
+[data-theme="philo"] :is(.kacts button, .krow .kin) { background: #fdf7e7; border-color: #b3935b; color: #49331d; } [data-theme="philo"] .kacts .kput { background: #e0e6c6; border-color: #7d9c64; color: #1a4c39; }
+[data-theme="philo"] .kk { background: #5a3b20; color: #fbecca; border-radius: 5px; } [data-theme="philo"] .kk.kn { background: #7a5631; } [data-theme="philo"] .kk.ko { background: #2c5443; } [data-theme="philo"] .kk.kd { background: #8f2a1a; }
+[data-theme="philo"] .kk.ke { background: #d3a449; color: #2a1c0f; } [data-theme="philo"] .kgo { background: var(--vert); } [data-theme="philo"] .kk.on { background: #f0cd80; color: #2a1c0f; }
+
+@media print { [data-theme="philo"] #prob { background: none; } }

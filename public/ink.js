@@ -105,9 +105,10 @@
   function drawPaper(ctx, view, w, h, opts = {}) {
     // w, h en pixels CSS ; ctx déjà en transform "monde"
     const x0 = view.x, y0 = view.y, x1 = view.x + w / view.s, y1 = view.y + h / view.s;
-    ctx.fillStyle = '#e4e8ee';
+    const th = (!opts.plain && global.Theme && global.Theme.paper) || {}; // couleurs du thème (jamais pour l'image exportée)
+    ctx.fillStyle = th.desk || '#e4e8ee';
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = th.sheet || '#ffffff';
     ctx.fillRect(0, Math.max(y0, -60), SHEET_W, y1 - Math.max(y0, -60));
     if (GRID * view.s >= 5) {
       ctx.beginPath();
@@ -115,11 +116,11 @@
       for (let x = gx0; x <= gx1; x += GRID) { ctx.moveTo(x, Math.max(y0, -60)); ctx.lineTo(x, y1); }
       for (let y = Math.max(0, Math.floor(y0 / GRID) * GRID); y <= y1; y += GRID) { ctx.moveTo(0, y); ctx.lineTo(SHEET_W, y); }
       ctx.lineWidth = 1 / view.s;
-      ctx.strokeStyle = opts.gridColor || '#d5e2f3';
+      ctx.strokeStyle = opts.gridColor || th.grid || '#d5e2f3';
       ctx.stroke();
     }
     ctx.beginPath(); ctx.moveTo(MARGIN_X, Math.max(y0, -60)); ctx.lineTo(MARGIN_X, y1);
-    ctx.lineWidth = 1.4 / view.s; ctx.strokeStyle = '#f2a0a8'; ctx.stroke();
+    ctx.lineWidth = 1.4 / view.s; ctx.strokeStyle = th.margin || '#f2a0a8'; ctx.stroke();
   }
 
   class Board {
@@ -140,6 +141,7 @@
       this.raf = 0;
       this.w = 0; this.h = 0; this.dpr = 1;
       new ResizeObserver(() => this.resize()).observe(canvas);
+      window.addEventListener('themechange', () => this.render());
       this.resize(true);
     }
     resize(silent) {
@@ -284,7 +286,7 @@
       const ctx = c.getContext('2d');
       ctx.setTransform(scale, 0, 0, scale, 0, -y0 * scale);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      drawPaper(ctx, view, W, H, { gridColor: '#e3ebf6' });
+      drawPaper(ctx, view, W, H, { gridColor: '#e3ebf6', plain: true });
       for (const s of this.strokes.values()) drawStroke(ctx, s);
       return c.toDataURL('image/png');
     }

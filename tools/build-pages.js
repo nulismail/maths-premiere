@@ -18,6 +18,7 @@ for (const f of fs.readdirSync(PUB)) {
   if (SKIP.has(f) || fs.statSync(path.join(PUB, f)).isDirectory()) continue;
   fs.copyFileSync(path.join(PUB, f), path.join(OUT, f));
 }
+fs.cpSync(path.join(PUB, 'theme'), path.join(OUT, 'theme'), { recursive: true }); // images des thèmes
 for (const f of ['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js']) fs.copyFileSync(path.join(KATEX, f), path.join(OUT, 'katex', f));
 for (const f of fs.readdirSync(path.join(KATEX, 'fonts'))) if (f.endsWith('.woff2')) fs.copyFileSync(path.join(KATEX, 'fonts', f), path.join(OUT, 'katex', 'fonts', f));
 
@@ -25,7 +26,8 @@ for (const f of fs.readdirSync(path.join(KATEX, 'fonts'))) if (f.endsWith('.woff
 const sw = fs.readFileSync(path.join(OUT, 'sw.js'), 'utf8');
 const files = [...sw.matchAll(/'([\w./-]+\.(?:html|css|js|svg|png|webmanifest))'/g)].map((m) => m[1]).filter((f) => f !== 'sw.js');
 const fonts = [...sw.match(/\[('AMS-Regular'[\s\S]*?)\]\.map/)[1].matchAll(/'([\w-]+)'/g)].map((m) => `katex/fonts/KaTeX_${m[1]}.woff2`);
-const missing = [...files, ...fonts].filter((f) => !fs.existsSync(path.join(OUT, f)));
+const imgs = [...sw.match(/\[('augustin'[\s\S]*?)\]\.map/)[1].matchAll(/'([\w-]+)'/g)].map((m) => `theme/philo-${m[1]}.webp`);
+const missing = [...files, ...fonts, ...imgs].filter((f) => !fs.existsSync(path.join(OUT, f)));
 if (missing.length) { console.error('Fichiers manquants pour le mode hors ligne : ' + missing.join(', ')); process.exit(1); }
 
 // version du service worker = commit (sinon la date) : le téléphone recharge sa copie à chaque mise en ligne

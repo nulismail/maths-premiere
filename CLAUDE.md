@@ -37,14 +37,24 @@ Essai local de la version en ligne : `npm run site` → http://localhost:8774/ma
 | `public/ch4.js` | Ch. 4 **Variations** : catégories et exercices d'application |
 | `public/ch4-pb.js` | Ch. 4 : **problèmes** guidés / non guidés et DS blanc n° 2 |
 | `public/calc.js` | 🧮 **Calculatrice scientifique** (calcul, tableau de valeurs, graphique). Moteur testable `CalcCore`, interface `Calc` |
+| `public/theme.js` + `theme.css` + `theme/` | 🎨 **Thèmes** : « Classique » et « Philosophe médiéval » (papyrus, peintures anciennes) |
 | `public/ds.js` | Onglet 📝 **Mes DS** (DS réels corrigés, versions « même type », prédictions) |
 | `public/gen.js` | 🎲 **Entraînement illimité** : générateurs `make(R)` à nombres aléatoires (graine reproductible) |
 | `public/cours-*.js` | Cours interactifs (sections, encadrés, « À toi », graphiques, `go([...ids])` vers les exercices) |
 | `public/mathcheck.js` | Vérification des réponses (comparaison numérique d'expressions) |
 | `public/sw.js` | Service worker (hors ligne). Tout nouveau fichier .js chargé par `appli.html` doit être ajouté à `FILES` |
 | `banque-ds/` | **À lire avant tout exercice « type DS »** : format et habitudes du prof (`README.md`) |
-| `tests/` | `selftest` (réponses/pièges), `coursetest` (cours + LaTeX KaTeX strict), `mathverif` (recalcul indépendant), `gentest` (générateurs sur des centaines de graines), `soltest` (refait tous les calculs écrits dans les corrigés, vérifie les tableaux et les badges), `calctest` (calculatrice) |
+| `tests/` | `selftest` (réponses/pièges), `coursetest` (cours + LaTeX KaTeX strict), `mathverif` (recalcul indépendant), `gentest` (générateurs sur des centaines de graines), `soltest` (refait tous les calculs écrits dans les corrigés, vérifie les tableaux et les badges), `calctest` (calculatrice), `themetest` (contrastes et images des thèmes) |
 | `tools/` | `build-pages.js` (prépare `_site/`), `serve-pages.js` (essai local) |
+
+## Thèmes
+
+- `theme.js` (chargé avant les styles) pose `data-theme` sur `<html>` ; le choix est gardé sur l'appareil. Bouton 🎨 à l'accueil et dans le menu ⋮.
+- Dans `app.css` et `appli.css`, **pas de couleur écrite en dur** pour les fonds, textes et bordures : utilise les variables
+  (`--surf`, `--field`, `--ink`, `--muted`, `--line`…), sinon l'élément restera blanc dans les autres thèmes.
+- Nouveau thème : une entrée dans `LIST` (`theme.js`), un bloc `[data-theme="id"]` (`theme.css`), ses images dans `public/theme/` et dans `FILES` (`sw.js`).
+  Images libres de droits seulement, avec leur crédit dans `credits`.
+- Essaie toujours un nouvel élément dans les deux thèmes.
 
 ## Écrire un exercice
 
