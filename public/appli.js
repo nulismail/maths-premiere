@@ -113,27 +113,7 @@
   });
 
   // ------------------------------------------------------------ clavier maths au-dessus du clavier du téléphone
-  const KEYS = [['x', 'x'], ['^', '^'], ['²', '^2'], ['√', 'sqrt(', ')'], ['(', '('], [')', ')'], ['/', '/'], ['×', '*'], ['+', '+'], ['−', '-'], [';', ' ; '], ['=', '='], ['e^', 'e^('], ['ln', 'ln(', ')']];
-  const mk = $('#mathkeys');
-  mk.innerHTML = KEYS.map(([l], i) => `<button data-i="${i}">${l}</button>`).join('') + '<button class="go" data-go="1">Vérifier ↵</button>';
-  let activeInput = null, hideT = 0;
-  mk.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('button'); e.preventDefault(); if (!b || !activeInput) return;
-    const inp = activeInput;
-    if (b.dataset.go) { inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); return; }
-    const [, ins, close] = KEYS[Number(b.dataset.i)];
-    const s0 = inp.selectionStart ?? inp.value.length, s1 = inp.selectionEnd ?? s0;
-    inp.setRangeText(ins + (close || ''), s0, s1, 'end');
-    if (close) inp.setSelectionRange(s0 + ins.length, s0 + ins.length);
-    inp.dispatchEvent(new Event('input', { bubbles: true }));
-    inp.focus();
-  });
-  $('#prob').addEventListener('focusin', (e) => {
-    if (!e.target.matches('.ans input')) return;
-    activeInput = e.target; clearTimeout(hideT); mk.classList.remove('hidden');
-    setTimeout(() => activeInput && activeInput.scrollIntoView({ block: 'center', behavior: 'smooth' }), 350);
-  });
-  $('#prob').addEventListener('focusout', () => { hideT = setTimeout(() => { if (!document.activeElement?.matches('.ans input')) { mk.classList.add('hidden'); activeInput = null; } }, 200); });
+  Exos.mathKeys($('#mathkeys'), $('#prob'));
 
   // ------------------------------------------------------------ correction : partager la copie vers l'appli Claude, le PC, ou l'enregistrer
   let pcOk = false;

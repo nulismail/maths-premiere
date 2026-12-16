@@ -21,6 +21,10 @@
     },
   });
 
+  // touches maths sous la case où l'on tape
+  const mathbar = document.createElement('div'); mathbar.className = 'mathbar';
+  Exos.mathKeys(mathbar, $('#prob'), { inline: true });
+
   // ------------------------------------------------------------ copie (board + WebSocket)
   let ws = null, pads = 0, sheetId = 'brouillon', sheetLoaded = false, sheetMeta = { title: 'Brouillon', question: '' };
   const tool = { color: '#1d4ed8', size: 3.2, eraser: false };

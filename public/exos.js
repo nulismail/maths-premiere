@@ -30,6 +30,34 @@
     return a;
   }
 
+  // Barre de touches maths (x ^ ² √ …), commune à l'appli et au PC. opt.inline : placée sous la case active (PC) ; sinon en bas de l'écran (téléphone).
+  const KEYS = [['x', 'x'], ['^', '^'], ['²', '^2'], ['√', 'sqrt(', ')'], ['(', '('], [')', ')'], ['/', '/'], ['×', '*'], ['+', '+'], ['−', '-'], [';', ' ; '], ['=', '='], ['e^', 'e^('], ['ln', 'ln(', ')']];
+  const TIPS = { '²': 'Au carré (^2)', '^': 'Puissance', '√': 'Racine carrée : sélectionne un morceau pour le mettre sous la racine', '/': 'Fraction : mets des parenthèses, (2x+1)/(x-3)', ';': 'Séparer plusieurs valeurs' };
+  function mathKeys(mk, prob, opt) {
+    const inline = !!(opt && opt.inline);
+    mk.innerHTML = KEYS.map(([l], i) => `<button type="button" tabindex="-1" data-i="${i}"${TIPS[l] ? ` title="${TIPS[l]}"` : ''}>${l}</button>`).join('') + '<button type="button" tabindex="-1" class="go" data-go="1">Vérifier ↵</button>';
+    let active = null, hideT = 0;
+    mk.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('button'); e.preventDefault(); if (!b || !active) return;
+      const inp = active;
+      if (b.dataset.go) { inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); return; }
+      const [, ins, close] = KEYS[Number(b.dataset.i)];
+      const s0 = inp.selectionStart ?? inp.value.length, s1 = inp.selectionEnd ?? s0, sel = close ? inp.value.slice(s0, s1) : '';
+      inp.setRangeText(ins + sel + (close || ''), s0, s1, 'end');
+      if (close && !sel) inp.setSelectionRange(s0 + ins.length, s0 + ins.length);
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.focus();
+    });
+    mk.addEventListener('mousedown', (e) => e.preventDefault()); // la case garde le curseur
+    prob.addEventListener('focusin', (e) => {
+      if (!e.target.matches('.ans input')) return;
+      active = e.target; clearTimeout(hideT); mk.classList.remove('hidden');
+      if (inline) { const box = active.closest('.ans'); if (mk.parentNode !== box) box.insertBefore(mk, $('.preview', box)); } // avant l'aperçu : la barre ne bouge pas pendant la saisie
+      else setTimeout(() => active && active.scrollIntoView({ block: 'center', behavior: 'smooth' }), 350);
+    });
+    if (!inline) prob.addEventListener('focusout', () => { hideT = setTimeout(() => { if (!document.activeElement?.matches('.ans input')) { mk.classList.add('hidden'); active = null; } }, 200); });
+  }
+
   // Textes d'un problème pour la copie / la correction.
   function texts(p) {
     if (!p) return { title: 'Brouillon libre', statement: 'Brouillon libre (exercice du manuel, énoncé non fourni : corrige les calculs visibles).', solution: '', html: '<p>Feuille libre : entraîne-toi sur les exercices du manuel.</p>' };
@@ -592,5 +620,5 @@
     return { open, openCours, lessonHome, home, route, welcome, renderNav, byId, secById, chrono, setLesson, get lesson() { return curLesson(); }, get current() { return cur; }, get section() { return curSec; }, get view() { return view; } };
   }
 
-  global.Exos = { create, texts, md, esc, math, plain, fmt };
+  global.Exos = { mathKeys, create, texts, md, esc, math, plain, fmt };
 })(window);
