@@ -941,6 +941,222 @@
       ],
     },
 
+    // ================================================================== TYPES REPÉRÉS DANS DES DS ET SUJETS DE BAC (déc. 2026)
+    {
+      id: 'v4-e8', cat: 'v4-etude', kind: 'app', level: 2, time: 14, title: 'Quotient et tangente impossible', ref: 'type épreuve anticipée du bac 2026',
+      intro: L`$f(x)=\dfrac{x^2+3x+16}{x}$ sur $]0;+\infty[$.`,
+      qs: [
+        { q: L`Montrer que $f'(x)=\dfrac{(x-4)(x+4)}{x^2}$.`, ans: [fn('(x-4)(x+4)/x^2', "f'(x) =", [0.5, 8])],
+          hints: [L`Utilise la formule du quotient, ou écris d'abord $f(x)=x+3+\dfrac{16}x$.`],
+          sol: D(L`
+          # Formule du quotient
+          $u=x^2+3x+16$, $u'=2x+3$ ; $v=x$, $v'=1$.
+          $f'(x)=\dfrac{(2x+3)x-(x^2+3x+16)}{x^2}=\dfrac{2x^2+3x-x^2-3x-16}{x^2}=\dfrac{x^2-16}{x^2}$.
+          # Factoriser
+          $x^2-16=x^2-4^2=(x-4)(x+4)$, d'où le résultat.
+          ! Garde les parenthèses autour de $x^2+3x+16$ : le signe moins change **tous** les signes.`) },
+        { q: L`Variations et minimum de $f$ sur $]0;+\infty[$.`, ans: [tab('Variations de f', L`0|4|+\infty`, 'var', 'du'), num('minimum =', '11'), num('atteint en x =', '4')],
+          sol: D(L`
+          # Signe de $f'(x)$
+          Sur $]0;+\infty[$, $x^2>0$ et $x+4>0$ : $f'(x)$ a le signe de $x-4$.
+          ${TV(L`0|4|+\infty`, [[L`f'(x)`, 'B - 0 + .'], ['var', 'f', 'B~d~11~u~']])}
+          $f(4)=\dfrac{16+12+16}4=\dfrac{44}4=11$.
+          > « $f$ admet un minimum égal à 11, atteint en $x=4$. »`) },
+        { q: L`Existe-t-il une tangente à la courbe parallèle à la droite $y=2x+1$ ?`, ans: [choice('', ['Non, aucune', 'Oui, une seule', 'Oui, deux'], 0)],
+          hints: [L`Parallèle = même pente : résous $f'(x)=2$.`],
+          sol: D(L`
+          # Traduire
+          On cherche $x>0$ tel que $f'(x)=2$.
+          # Résoudre
+          $\dfrac{x^2-16}{x^2}=2\iff x^2-16=2x^2\iff x^2=-16$ : impossible, un carré n'est jamais négatif.
+          > « L'équation $f'(x)=2$ n'a pas de solution, donc il n'existe aucune tangente parallèle à cette droite. »`) },
+        { q: L`Et une tangente parallèle à la droite $y=-3x$ ? Donner le point de contact.`, ans: [num('abscisse =', '2'), num('ordonnée =', '13')],
+          sol: D(L`
+          # Résoudre $f'(x)=-3$
+          $\dfrac{x^2-16}{x^2}=-3\iff x^2-16=-3x^2\iff 4x^2=16\iff x^2=4$.
+          Comme $x>0$, on garde seulement $x=2$.
+          # Ordonnée
+          $f(2)=\dfrac{4+6+16}2=\dfrac{26}2=13$.
+          ! La solution $-2$ est **à rejeter** : elle n'est pas dans $]0;+\infty[$.`) },
+      ],
+    },
+    {
+      id: 'v4-s8', cat: 'v4-synth', kind: 'pb', level: 2, time: 18, title: 'Étudier une fonction impaire', ref: 'type DS classique : parité et variations',
+      intro: L`$f(x)=\dfrac{6x}{x^2+9}$ sur $\mathbb R$, de courbe $\mathcal C$.<br>Rappel : $f$ est **paire** si $f(-x)=f(x)$ pour tout $x$ (symétrie par rapport à l'axe des ordonnées), **impaire** si $f(-x)=-f(x)$ (symétrie par rapport à l'origine).`,
+      qs: [
+        { q: L`$f$ est-elle paire ou impaire ?`, ans: [choice('f est', ['impaire', 'paire', 'ni paire ni impaire'], 0)],
+          sol: D(L`
+          # Remplacer $x$ par $-x$
+          $\mathbb R$ est symétrique par rapport à 0, et $(-x)^2=x^2$, donc :
+          $f(-x)=\dfrac{6\times(-x)}{(-x)^2+9}=-\dfrac{6x}{x^2+9}=-f(x)$.
+          > « Pour tout réel $x$, $f(-x)=-f(x)$, donc $f$ est impaire et $\mathcal C$ est symétrique par rapport à l'origine. »
+          ! Tester une seule valeur ne suffit pas pour démontrer : il faut le calcul avec $x$.`) },
+        { q: L`Calculer $f'(x)$ et dresser le tableau de variations.`, ans: [fn('6(9-x^2)/(x^2+9)^2', "f'(x) ="), tab('Variations de f', L`-\infty|-3|3|+\infty`, 'var', 'dud')],
+          sol: D(L`
+          # Quotient
+          $f'(x)=\dfrac{6(x^2+9)-6x\times2x}{(x^2+9)^2}=\dfrac{54-6x^2}{(x^2+9)^2}=\dfrac{6(9-x^2)}{(x^2+9)^2}$.
+          # Signe
+          Le dénominateur est strictement positif. $9-x^2$ est un trinôme avec $a=-1<0$ et de racines $-3$ et $3$ : positif **entre** les racines.
+          ${TV(L`-\infty|-3|3|+\infty`, [[L`f'(x)`, '- 0 + 0 -'], ['var', 'f', '~d~-1~u~1~d~']])}
+          $f(3)=\dfrac{18}{18}=1$, et $f(-3)=-1$ sans calcul, car $f$ est impaire.
+          ~ Le tableau est bien symétrique : même sens de variation de chaque côté de 0.`) },
+        { q: L`Équation de la tangente $T$ à $\mathcal C$ à l'origine.`, ans: [line('2x/3')],
+          sol: D(L`
+          # Deux nombres
+          $f(0)=0$ et $f'(0)=\dfrac{54}{81}=\dfrac23$.
+          $T$ a pour équation $y=\dfrac23x$.`) },
+        { q: L`Position de $\mathcal C$ par rapport à $T$.`, ans: [choice('', [L`$\mathcal C$ au-dessus de $T$ pour $x<0$, en dessous pour $x>0$`, L`$\mathcal C$ en dessous de $T$ pour $x<0$, au-dessus pour $x>0$`, L`$\mathcal C$ toujours en dessous de $T$`], 0)],
+          hints: [L`Mets $\dfrac{6x}{x^2+9}-\dfrac{2x}3$ au même dénominateur $3(x^2+9)$.`],
+          sol: D(L`
+          # Calculer la différence
+          $\dfrac{6x}{x^2+9}-\dfrac{2x}3=\dfrac{18x-2x(x^2+9)}{3(x^2+9)}=\dfrac{-2x^3}{3(x^2+9)}$.
+          # Signe
+          Le dénominateur est positif et $x^3$ a le signe de $x$ : la différence est positive si $x<0$, négative si $x>0$.
+          > « $\mathcal C$ est au-dessus de $T$ sur $]-\infty;0[$ et en dessous sur $]0;+\infty[$. Elle **traverse** sa tangente à l'origine. »`) },
+      ],
+    },
+    {
+      id: 'v4-s9', cat: 'v4-synth', kind: 'pb', level: 2, time: 15, title: 'Deux courbes : laquelle est la dérivée ?', ref: 'type épreuve anticipée du bac 2026',
+      intro: L`On a tracé une fonction $f$ et sa dérivée $f'$, mais on a oublié de dire laquelle est laquelle.` +
+        FIG({ v: [-3, 3, -4, 5], f: [{ e: '3x^2-3', c: '#ea580c' }, { e: 'x^3-3x+1', c: '#2563eb' }], p: [[-1, 3], [1, -1], [0, 1], [0, -3]], t: [[-2.2, 4.2, 'Γ₁', '#ea580c'], [-1.9, -2.6, 'Γ₂', '#2563eb']], alt: 'Courbe Γ₁ : parabole coupant l\'axe des abscisses en -1 et 1. Courbe Γ₂ : monte jusqu\'à 3 en -1, descend jusqu\'à -1 en 1, puis remonte.' }),
+      qs: [
+        { q: L`Quelle courbe représente $f'$ ?`, ans: [choice('', [L`$\Gamma_1$ (la parabole)`, L`$\Gamma_2$`], 0)],
+          hints: [L`Regarde où $\Gamma_2$ a ses sommets : que vaut l'autre courbe à ces endroits ?`],
+          sol: D(L`
+          # Tester une hypothèse
+          $\Gamma_2$ monte, descend entre $-1$ et $1$, puis remonte. Sa dérivée doit donc être positive, négative entre $-1$ et $1$, puis positive.
+          C'est exactement le signe de $\Gamma_1$, qui coupe l'axe en $-1$ et $1$.
+          # Éliminer l'autre cas
+          Si $\Gamma_2$ était la dérivée, $\Gamma_1$ devrait monter là où $\Gamma_2$ est positive, par exemple autour de $-1$. Or $\Gamma_1$ descend à cet endroit.
+          > « $\Gamma_1$ est négative exactement là où $\Gamma_2$ descend, donc $\Gamma_1$ représente $f'$ et $\Gamma_2$ représente $f$. »
+          ! On compare le **signe** d'une courbe avec le **sens de variation** de l'autre.`) },
+        { q: L`Lire $f(0)$ et $f'(0)$, puis donner la tangente à la courbe de $f$ au point d'abscisse 0.`, ans: [num('f(0) =', '1'), num("f'(0) =", '-3'), line('-3x+1')],
+          sol: D(L`
+          # Bien choisir la courbe
+          $f(0)$ se lit sur $\Gamma_2$ : $f(0)=1$. $f'(0)$ se lit sur $\Gamma_1$ : $f'(0)=-3$.
+          # Tangente
+          $y=-3(x-0)+1=-3x+1$.`) },
+        { q: L`On donne $f(x)=x^3+ax+b$. Retrouver $a$ et $b$ avec la question précédente.`, ans: [num('a =', '-3'), num('b =', '1')],
+          sol: D(L`
+          # Utiliser $f(0)$
+          $f(0)=b$, donc $b=1$.
+          # Utiliser $f'(0)$
+          $f'(x)=3x^2+a$, donc $f'(0)=a$ et $a=-3$.
+          ~ $f'(x)=3x^2-3$ s'annule bien en $-1$ et $1$, comme sur le graphique.`) },
+        { q: L`En quels points la courbe de $f$ a-t-elle une tangente de pente 9 ?`, ans: [set('x ∈', ['-2', '2'])],
+          sol: D(L`
+          # Résoudre $f'(x)=9$
+          $3x^2-3=9\iff3x^2=12\iff x^2=4\iff x=-2$ ou $x=2$.
+          ! Ne perds pas la solution négative.`) },
+      ],
+    },
+    {
+      id: 'v4-s10', cat: 'v4-synth', kind: 'pb', level: 3, time: 22, title: 'Les tangentes qui passent par l\'origine', ref: 'type DS de fin de chapitre',
+      intro: L`On cherche les tangentes qui passent par $O(0;0)$. Attention : $O$ n'est **pas** sur les courbes étudiées.<br>Partie A : $f(x)=x^2-2x+4$. Partie B : $g(x)=x^3+3x^2+5$.`,
+      qs: [
+        { q: L`A. Donner l'équation réduite de la tangente $T_a$ à la courbe de $f$ au point d'abscisse $a$.`, ans: [ex('(2a-2)x-a^2+4', 'y =', { x: [-3, 3], a: [-3, 3] })],
+          sol: D(L`
+          # Formule avec la lettre $a$
+          $f'(x)=2x-2$, donc $y=(2a-2)(x-a)+a^2-2a+4$.
+          # Développer
+          $y=(2a-2)x-2a^2+2a+a^2-2a+4=(2a-2)x-a^2+4$.
+          ? $a$ est un nombre fixé, $x$ est la variable de la droite : on ne les mélange pas.`) },
+        { q: L`A. Pour quelles valeurs de $a$ la tangente $T_a$ passe-t-elle par $O$ ?`, ans: [set('a ∈', ['-2', '2'])],
+          hints: [L`Une droite passe par $O$ quand son ordonnée à l'origine est nulle.`],
+          sol: D(L`
+          # Traduire
+          $O(0;0)\in T_a$ signifie que l'équation est vraie pour $x=0$ et $y=0$ : $-a^2+4=0$.
+          $a^2=4\iff a=-2$ ou $a=2$. Il y a **deux** tangentes : $y=-6x$ et $y=2x$.
+          ! Erreur classique : calculer la tangente **au point** d'abscisse 0. Ici, on veut qu'elle **passe par** $O$, en touchant la courbe ailleurs.`) },
+        { q: L`B. Montrer que la tangente à la courbe de $g$ au point d'abscisse $a$ passe par $O$ si et seulement si $\varphi(a)=0$, avec $\varphi(a)=g(a)-a\,g'(a)$. Exprimer $\varphi(a)$.`, ans: [ex('-2a^3-3a^2+5', 'φ(a) =', { a: [-3, 3] })],
+          sol: D(L`
+          # Remplacer par les coordonnées de $O$
+          Tangente : $y=g'(a)(x-a)+g(a)$. Pour $x=0$ et $y=0$ : $0=-a\,g'(a)+g(a)$.
+          # Calculer
+          $g'(a)=3a^2+6a$, donc $a\,g'(a)=3a^3+6a^2$.
+          $a^3+3a^2+5-(3a^3+6a^2)=-2a^3-3a^2+5$.`) },
+        { q: L`B. Dresser le tableau de variations de $\varphi$ sur $\mathbb R$ et donner ses extremums locaux.`, ans: [tab('Variations de φ', L`-\infty|-1|0|+\infty`, 'var', 'dud', 'φ'), num('minimum local =', '4'), num('maximum local =', '5')],
+          sol: D(L`
+          # Dériver
+          $\varphi'(a)=-6a^2-6a=-6a(a+1)$ : trinôme de racines $-1$ et $0$, avec un coefficient $-6<0$. Il est positif entre les racines.
+          ${TV(L`-\infty|-1|0|+\infty`, [[L`\varphi'(a)`, '- 0 + 0 -'], ['var', L`\varphi`, '~d~4~u~5~d~']])}
+          $\varphi(-1)=2-3+5=4$ et $\varphi(0)=5$.`) },
+        { q: L`B. Calculer $\varphi(1)$, puis conclure : combien de tangentes à la courbe de $g$ passent par $O$ ? Donner l'équation.`, ans: [num('φ(1) =', '0'), num('nombre de tangentes =', '1'), line('9x')],
+          sol: D(L`
+          # Une solution visible
+          $\varphi(1)=-2-3+5=0$ : $a=1$ convient.
+          # Il n'y en a pas d'autre
+          • Sur $]-\infty;0]$, le minimum de $\varphi$ est 4 : $\varphi(a)\geq4>0$, donc aucune solution.
+          • Sur $[0;+\infty[$, $\varphi$ est strictement décroissante : elle ne prend la valeur 0 qu'une seule fois, en $a=1$.
+          # Équation
+          $g(1)=9$ et $g'(1)=3+6=9$ : $y=9(x-1)+9=9x$.
+          > « Une seule tangente à la courbe de $g$ passe par l'origine : la droite d'équation $y=9x$. »`) },
+      ],
+    },
+    {
+      id: 'v4-p4', cat: 'v4-param', kind: 'pb', level: 3, time: 18, title: 'Pour quelles valeurs de m est-elle croissante ?', ref: 'type DS classique, famille de fonctions',
+      intro: L`Pour tout réel $m$, on pose $f_m(x)=x^3+3x^2+mx+1$ sur $\mathbb R$.`,
+      qs: [
+        { q: L`Calculer $f_m'(x)$ et le discriminant $\Delta$ de ce trinôme en fonction de $m$.`, ans: [ex('3x^2+6x+m', "f'ₘ(x) =", { x: [-3, 3], m: [-3, 3] }), ex('36-12m', 'Δ =', { m: [-3, 6] })],
+          sol: D(L`
+          # Dériver ($m$ est un nombre fixé)
+          La dérivée de $mx$ est $m$, donc on obtient $3x^2+6x+m$.
+          # Discriminant
+          $\Delta=6^2-4\times3\times m=36-12m$.`) },
+        { q: L`Pour quelles valeurs de $m$ la fonction $f_m$ est-elle croissante sur $\mathbb R$ ?`, ans: [choice('', [L`$m\geq3$`, L`$m\leq3$`, L`$m\geq0$`, L`$m=3$ seulement`], 0)],
+          hints: [L`Il faut que la dérivée soit positive ou nulle **partout**. Qu'est-ce que cela impose à $\Delta$ ?`],
+          sol: D(L`
+          # Traduire
+          $f_m$ est croissante sur $\mathbb R$ si et seulement si $3x^2+6x+m\geq0$ pour tout $x$.
+          # Trinôme de signe constant
+          Le coefficient $3$ est positif : le trinôme reste positif ou nul quand $\Delta\leq0$.
+          $36-12m\leq0\iff36\leq12m\iff m\geq3$.
+          ! Pour $m=3$, la dérivée vaut $3(x+1)^2$ : elle s'annule une seule fois sans changer de signe, donc la fonction est bien croissante.`) },
+        { q: L`On prend $m=-9$. Donner le maximum local et le minimum local.`, ans: [num('maximum local =', '28'), num('atteint en x =', '-3'), num('minimum local =', '-4'), num('atteint en x =', '1')],
+          sol: D(L`
+          # Factoriser la dérivée
+          $3x^2+6x-9=3(x^2+2x-3)=3(x-1)(x+3)$.
+          ${TV(L`-\infty|-3|1|+\infty`, [['x-1', '- | - 0 +'], ['x+3', '- 0 + | +'], [L`f'(x)`, '+ 0 - 0 +'], ['var', 'f', '~u~28~d~-4~u~']])}
+          En $-3$ : $-27+27+27+1=28$. En $1$ : $1+3-9+1=-4$.`) },
+        { q: L`Pour quelle valeur de $m$ la fonction a-t-elle un extremum local en $-2$ ? En quelle autre valeur y a-t-il alors un extremum ?`, ans: [num('m =', '0'), num('autre extremum en x =', '0')],
+          sol: D(L`
+          # Condition nécessaire
+          La dérivée doit s'annuler en $-2$ : $3\times4+6\times(-2)+m=0\iff m=0$.
+          # Vérifier le changement de signe
+          Pour $m=0$, la dérivée vaut $3x^2+6x=3x(x+2)$ : elle change de signe en $-2$ **et** en $0$.
+          ! La vérification est obligatoire : une dérivée nulle ne suffit pas pour avoir un extremum.`) },
+        { q: L`Montrer que toutes les courbes passent par un même point. Lequel ?`, ans: [num('abscisse =', '0'), num('ordonnée =', '1')],
+          hints: [L`Pour quelle valeur de $x$ le terme $mx$ disparaît-il ?`],
+          sol: D(L`
+          # Faire disparaître $m$
+          Pour $x=0$, le terme $mx$ vaut 0 quel que soit $m$, et l'image est 1.
+          Pour un autre $x$, l'image change quand $m$ change : il n'y a pas d'autre point commun.
+          > « Toutes les courbes passent par le point de coordonnées $(0;1)$. »`) },
+      ],
+    },
+    {
+      id: 'v4-n6', cat: 'v4-open', kind: 'open', level: 2, time: 15, title: 'Le plus grand rectangle sous une parabole', ref: 'type DS classique, optimisation',
+      intro: L`On place un rectangle sous la parabole d'équation $y=12-x^2$ : deux sommets sont sur l'axe des abscisses, les deux autres sur la parabole, au-dessus de l'axe. La figure est symétrique par rapport à l'axe des ordonnées.` +
+        FIG({ v: [-4, 4, -2, 13], gy: 2, w: 300, h: 300, f: [{ e: '12-x^2' }], l: [[-1.5, 0, -1.5, 9.75], [-1.5, 9.75, 1.5, 9.75], [1.5, 9.75, 1.5, 0]], alt: 'Rectangle symétrique inscrit sous la parabole y = 12 - x²' }),
+      qs: [
+        { q: L`Quelle est l'aire maximale de ce rectangle, et quelles sont alors ses dimensions ?`, ans: [num('aire maximale =', '32'), num('largeur =', '4'), num('hauteur =', '8')],
+          hints: [L`Appelle $x$ l'abscisse du sommet de droite. Quelle est la largeur ? la hauteur ?`, L`$\mathcal A(x)=2x(12-x^2)$. Dérive et factorise.`],
+          sol: D(L`
+          # Choisir la variable
+          Soit $x$ l'abscisse du sommet de droite. La largeur est $2x$ et la hauteur $12-x^2$. Il faut $x>0$ et $12-x^2>0$, donc $x\in]0;2\sqrt3[$.
+          # Fonction à maximiser
+          $A(x)=2x(12-x^2)=24x-2x^3$.
+          # Dériver
+          $A'(x)=24-6x^2=6(4-x^2)=6(2-x)(2+x)$. Sur l'intervalle, $2+x>0$ : signe de $2-x$.
+          ${TV(L`0|2|2\sqrt3`, [[L`A'(x)`, '+ 0 -'], ['var', 'A', '0~u~32~d~0']])}
+          # Conclure
+          $A(2)=48-16=32$ ; largeur $2\times2=4$ ; hauteur $12-4=8$.
+          > « L'aire est maximale pour un rectangle de largeur 4 et de hauteur 8 : elle vaut 32 unités d'aire. »
+          ! La largeur est $2x$, pas $x$ : c'est le piège de cet exercice.
+          ~ $4\times8=32$ ✓`) },
+      ],
+    },
+
     // ================================================================== DS BLANC N° 2
     {
       id: 'v4-ds-1', cat: 'v4-ds', kind: 'pb', level: 1, time: 14, title: 'DS blanc — Ex. 1 : étude d\'un polynôme', ref: '≈ 4 points',
