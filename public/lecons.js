@@ -166,4 +166,41 @@
       global.COURSES[lesson] = (global.COURSES[lesson] || []).concat(sections);
     },
   };
+
+  // ---------------------------------------------------------- recherche par numéro du manuel, page ou mot
+  // « type manuel ex. 74 à 76, 81 » → ex [[74, 76], [81, 81]] ; « n° 137 p. 163 » → ex [[137, 137]], pages [[163, 163]]
+  const spans = (t) => [...t.matchAll(/(\d+)(?:\s*(?:à|-)\s*(\d+))?/g)].map((m) => [+m[1], +(m[2] || m[1])]);
+  function refNums(ref) {
+    let s = String(ref || '').replace(/TP\s*\d+/g, ''); const pages = [];
+    s = s.replace(/p\.\s*(\d+(?:\s*(?:à|-)\s*\d+)?)/g, (_, r) => { pages.push(...spans(r)); return ''; });
+    const m = /DS|formative/.test(s) ? null : /(?:ex\.|n°)\s*(.*)/.exec(s);
+    return { ex: m ? spans(m[1]) : [], pages };
+  }
+  const flat = (t) => String(t).toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'").normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // Résultat : { num, page, near, list } ; near = aucun numéro exact, on propose les numéros les plus proches.
+  global.Lecons.search = (query, only) => {
+    let s = flat(query).trim(), les = only || null;
+    s = s.replace(/\bch(?:ap(?:itre)?)?\.?\s*(\d)\b/, (_, d) => { les = 'ch' + d; return ''; }).trim();
+    const catOf = (p) => global.CATEGORIES.find((c) => c.id === p.cat);
+    const all = global.PROBLEMS.filter((p) => !les || catOf(p).lesson === les);
+    const m = /^(p(?:age|\.)?|n[°o]?\.?|ex(?:ercice|o)?s?\.?|numero)?\s*(?:n°\s*)?(\d+)(?:\s*p(?:age|\.)?\s*\d+)?$/.exec(s);
+    if (m) {
+      const num = +m[2], page = /^p/.test(m[1] || ''), gap = (r) => (num < r[0] ? r[0] - num : num > r[1] ? num - r[1] : 0);
+      const rows = all.map((p) => {
+        const a = refNums(p.ref)[page ? 'pages' : 'ex'].map((r) => [gap(r), r[1] - r[0]]).sort((x, y) => x[0] - y[0] || x[1] - y[1])[0];
+        return a && { p, d: a[0], w: a[1] };
+      }).filter(Boolean).sort((x, y) => x.d - y.d || x.w - y.w);
+      const exact = rows.filter((r) => !r.d);
+      return { num, page, near: !exact.length, list: (exact.length ? exact : rows.filter((r) => r.d <= 5).slice(0, 5)).map((r) => r.p) };
+    }
+    const w = s.split(/\s+/).filter(Boolean);
+    if (!w.length) return { list: les && !only ? all : [] };
+    const score = (p) => {
+      const t = flat(p.title), c = flat(catOf(p).name + ' ' + (p.ref || '')), b = flat(p.intro + ' ' + p.qs.map((q) => q.q).join(' '));
+      let n = 0;
+      for (const x of w) { if (t.includes(x)) n += 4; else if (c.includes(x)) n += 2; else if (b.includes(x)) n += 1; else return 0; }
+      return n;
+    };
+    return { list: all.map((p) => ({ p, n: score(p) })).filter((r) => r.n).sort((a, b) => b.n - a.n).map((r) => r.p) };
+  };
 })(window);

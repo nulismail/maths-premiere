@@ -14,6 +14,12 @@ for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js',
 const MC = win.MathCheck, P = win.PROBLEMS, C = win.CATEGORIES, LS = win.LESSONS;
 let errs = 0, n = 0;
 const bad = (m) => { errs++; console.log('✗ ' + m); };
+// Recherche par numéro, page et mot
+const find = (q, l) => { const r = win.Lecons.search(q, l); return (r.near ? '~' : '') + r.list.map((p) => p.id).join(' '); };
+const a137 = find('137', 'ch4');
+[[/^v4-/.test(a137) && a137.includes('v4-i3') && a137.includes('v4-s1'), 'n° 137'], [['n° 137', 'ex 137', 'n°137 p. 163'].every((q) => find(q, 'ch4') === a137) && find('ch4 137') === a137, 'façons d\'écrire'],
+  [/\bv4-vf1\b/.test(find('75', 'ch4')), 'intervalle « 74 à 76 »'], [find('p. 163', 'ch4').includes('v4-p1'), 'page'], [find('143', 'ch4') === 'v4-n1', 'n° 143'], [find('9999', 'ch4') === '~', 'numéro absent'],
+  [find('Lorenz') === 'v4-c1', 'mot'], [find('1', 'ds').startsWith('~'), 'numéros de DS ignorés'], [find('', 'ch4') === '', 'vide']].forEach((t) => { if (!t[0]) bad('recherche : ' + t[1]); });
 const ids = new Set(), cids = new Set();
 for (const c of C) { if (cids.has(c.id)) bad('catégorie en double ' + c.id); cids.add(c.id); if (!LS.some((l) => l.id === c.lesson)) bad('leçon inconnue ' + c.lesson); }
 for (const c of C) if (!P.some((p) => p.cat === c.id)) bad('catégorie vide ' + c.id);

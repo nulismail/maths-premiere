@@ -436,3 +436,11 @@ pre.py { background: var(--dark); color: var(--line); border-radius: 10px; paddi
 .kk { height: clamp(28px, 5.2dvh, 42px); border: 0; border-radius: 9px; font-size: 15px; font-weight: 600; color: #f2f4f7; background: #2c364a; padding: 0; user-select: none; -webkit-user-select: none; }
 .kk.kn { background: #45526c; font-size: 18px; } .kk.ko { background: #57688a; font-size: 17px; } .kk.kd { background: #7a3b22; } .kk.ke { background: #0f9d8a; font-size: 20px; } .kk.on { background: #ffb454; color: #1b2230; } .kk:hover { filter: brightness(1.12); } .kk.hit { filter: brightness(1.45); }
 @media (max-width: 700px) { #kalc { left: 0; right: 0; bottom: 0; width: auto; border-radius: 18px 18px 0 0; max-height: 82dvh; } .ktop { cursor: default; } body.kalc-on #prob { padding-bottom: 62dvh; } }
+
+/* recherche d'exercices */
+.sbox { margin: 14px 0; }
+.sq { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--field); color: var(--ink); }
+.sq::placeholder { color: var(--muted); opacity: 1; }
+.sres .item { background: var(--surf); border: 1px solid var(--line); margin-top: 6px; padding: 10px 12px; font-size: 14.5px; }
+.sres .item small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.sres > .tip { margin: 9px 2px 0; }

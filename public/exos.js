@@ -282,6 +282,27 @@
         <div class="lbtns">${go}<button class="ghost" data-go="L-${L.id}-exos">✏️ Exercices</button></div>
       </article>`;
     }
+    // recherche : numéro du manuel, page ou mot (Lecons.search) ; only = leçon affichée, ou null pour tout le site
+    let lastQ = '';
+    const searchBox = (where) => `<div class="sbox"><input type="search" class="sq" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un exercice" placeholder="🔎 N° du manuel, page ou mot${where}" value="${esc(lastQ).replace(/"/g, '&quot;')}"><div class="sres" aria-live="polite"></div></div>`;
+    function bindSearch(only) {
+      const q = $('.sq', o.prob), res = $('.sres', o.prob); if (!q) return;
+      const show = () => {
+        lastQ = q.value;
+        if (!q.value.trim()) { res.innerHTML = ''; return; }
+        const r = global.Lecons.search(q.value, only), list = r.list.slice(0, 30), n = r.list.length;
+        const what = r.num == null ? '' : ` pour ${r.page ? 'la page' : 'le n°'} ${r.num}`;
+        const head = !n ? `Aucun exercice trouvé${what}.` : r.near ? `Rien${what}. Les plus proches :` : `${n} exercice${n > 1 ? 's' : ''}${what}`;
+        res.innerHTML = `<p class="tip">${head}</p>` + list.map((p) => {
+          const s = stats(p), L = LESSONS.find((l) => l.id === lessonOf(p));
+          return `<button class="item" data-go="${p.id}"><span class="tt">${KICON[p.kind] || ''}${esc(p.title)}<small>${esc(L.short || L.name)} · ${esc(p.ref || '')}</small></span><span class="pg ${s.tot && s.ok === s.tot ? 'full' : ''}">${s.ok}/${s.tot}</span></button>`;
+        }).join('');
+        bindGo(res);
+      };
+      q.oninput = show;
+      q.onkeydown = (e) => { if (e.key === 'Enter') q.blur(); };
+      show();
+    }
     function home(opt) {
       cur = null; curSec = null; view = 'home';
       chrono.start(null);
@@ -306,6 +327,7 @@
             <li><b>📝 Se tester</b><span>DS blanc chronométré, rédigé au S Pen, puis correction de ta copie.</span></li>
           </ol>
         </section>
+        ${searchBox('')}
         <h2 class="hh">Tes chapitres</h2>
         <div class="lgrid">${LESSONS.map(lessonCard).join('')}</div>
         ${o.welcomeText ? `<p class="hnote">${o.welcomeText}</p>` : ''}
@@ -314,6 +336,7 @@
         </details>
       </div>`;
       bindGo(o.prob);
+      bindSearch(null);
       $$('.lcard', o.prob).forEach((c) => (c.onclick = () => lessonHome(c.dataset.l)));
       done('home', 'Accueil', opt);
     }
@@ -348,7 +371,7 @@
             <small><span class="ctag ${tagCls(s)}">${esc(s.tag || 'Essentiel')}</span>${s.time ? `<span>⏱ ${s.time} min</span>` : ''}${q.tot ? `<span>🎯 ${q.ok}/${q.tot}</span>` : ''}</small>
             ${s.sum ? `<p>${md(s.sum)}</p>` : ''}</div></li>`;
         }).join('')}</ol>`;
-      const exosTab = () => `<p class="tip">⏱ Un chrono démarre à l'ouverture de chaque exercice (clique dessus pour le mettre en pause) : vise le temps indiqué, c'est le rythme du DS. Tableaux : touche les cases pour mettre + / − ou ↗ / ↘.</p>
+      const exosTab = () => `${searchBox(' (ce chapitre)')}<p class="tip">⏱ Un chrono démarre à l'ouverture de chaque exercice (clique dessus pour le mettre en pause) : vise le temps indiqué, c'est le rythme du DS. Tableaux : touche les cases pour mettre + / − ou ↗ / ↘.</p>
         ${groups(cats).map((g) => `${g.title ? `<h3 class="ghead ${g.k}">${g.title}</h3>` : ''}<div class="cards">${g.cats.map((c) => {
           const list = P.filter((p) => p.cat === c.id); let ok = 0, tot = 0, fin = 0;
           list.forEach((p) => { const s = stats(p); ok += s.ok; tot += s.tot; if (s.tot && s.ok === s.tot) fin++; });
@@ -365,6 +388,7 @@
       </div>`;
       math(o.prob);
       bindGo(o.prob);
+      bindSearch(lesson);
       $$('.segtabs button', o.prob).forEach((b) => (b.onclick = () => lessonHome(lesson, b.dataset.t, { replace: true, keepNav: true })));
       $$('.card', o.prob).forEach((c) => (c.onclick = (e) => {
         if (e.target.closest('.dsgo')) return;
