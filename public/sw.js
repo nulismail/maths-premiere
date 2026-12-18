@@ -6,7 +6,7 @@
 const VERSION = 'maths-appli-v5';
 const FILES = [
   'appli.html', 'appli.css', 'app.css', 'appli.js', 'exos.js', 'ink.js', 'padinput.js', 'localhub.js',
-  'mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'calc.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js', 'graph.js', 'cours.js',
+  'mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch2-pb.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'calc.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js', 'graph.js', 'cours.js',
   'theme.js', 'theme.css', ...['augustin', 'dispute', 'thomas', 'plume', 'coeur', 'livre', 'papyrus', 'signes'].map((f) => `theme/philo-${f}.webp`), 'theme/philo-dechire.svg',
   'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'appli.webmanifest',
   'katex/katex.min.css', 'katex/katex.min.js', 'katex/contrib/auto-render.min.js',

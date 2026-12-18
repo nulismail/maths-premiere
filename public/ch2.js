@@ -7,13 +7,17 @@
   const py = (code) => `<pre class="py">${code}</pre>`;
 
   const CATS = [
+    { id: 's2-rev', name: 'Réactiver ses acquis', icon: '🔧', desc: 'Les calculs dont tout le chapitre a besoin : f(n + 1), puissances, fractions, pourcentages.' },
     { id: 's2-gen', name: 'Modes de génération', icon: '🔢', desc: 'Formule explicite ou relation de récurrence : calculer des termes, ne pas confondre uₙ₊₁ et uₙ + 1.' },
     { id: 's2-arith', name: 'Suites arithmétiques', icon: '➕', desc: 'uₙ = u₀ + nr, sommes 1 + 2 + … + n, problèmes.' },
     { id: 's2-geo', name: 'Suites géométriques', icon: '✖️', desc: 'uₙ = u₀ × qⁿ, sommes 1 + q + … + qⁿ, pourcentages.' },
     { id: 's2-var', name: 'Sens de variation', icon: '📈', desc: 'Signe de uₙ₊₁ − uₙ, cas des suites arithmétiques et géométriques.' },
+    { id: 's2-lim', name: 'Conjecturer une limite', icon: '♾️', desc: 'Tableaux de valeurs, programmes : vers quoi la suite se rapproche-t-elle ?' },
     { id: 's2-algo', name: 'Algorithmes et Python', icon: '🐍', desc: 'Boucles, seuils, lire un programme.' },
     { id: 's2-pb', name: 'Problèmes et modélisation', icon: '🧭', desc: 'Suite auxiliaire, modèle arithmético-géométrique.' },
+    { id: 's2-ouv', name: 'Aller plus loin et recherche', icon: '🚀', desc: 'Les plus durs du manuel (p. 102-103) : sommes télescopiques, récurrence double, questions ouvertes.' },
     { id: 's2-vf', name: 'Vrai / Faux du cours', icon: '✅', desc: 'Les pièges classiques sur les suites.' },
+    { id: 's2-bac', name: 'Automatismes du bac', icon: '🎓', desc: 'QCM sans calculatrice, comme la première partie de l’épreuve.' },
     { id: 's2-ds', name: 'DS blanc : Suites (format de ton prof)', icon: '📝', ds: 75,
       desc: 'Sujet complet en 5 exercices sans calculatrice, du plus mécanique au plus « problème », comme les DS de ton prof. Rédige : phrases de conclusion et justifications comptent.' },
   ];
@@ -21,7 +25,7 @@
   const PROBS = [
     // ================================================================== MODES DE GÉNÉRATION
     {
-      id: 's2-g1', cat: 's2-gen', level: 1, time: 8, title: 'Explicite ou récurrence ?', ref: 'type manuel ex. 75',
+      id: 's2-g1', cat: 's2-gen', kind: 'app', level: 1, time: 8, title: 'Explicite ou récurrence ?', ref: 'type manuel ex. 75 p. 91',
       intro: L`$u_n=3n-2$ pour tout $n\in\mathbb N$, et $(v_n)$ définie par $v_0=-2$ et $v_{n+1}=3v_n-2$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$ et $u_4$.`, ans: [num('u₁ =', '1'), num('u₂ =', '4'), num('u₄ =', '10')], sol: L`$u_1=1$, $u_2=4$, $u_4=10$ (on remplace $n$ directement).` },
@@ -32,7 +36,7 @@
       ],
     },
     {
-      id: 's2-g2', cat: 's2-gen', level: 2, time: 10, title: 'Le piège uₙ₊₁ ≠ uₙ + 1', ref: 'type manuel ex. 76, 80, 139, 141',
+      id: 's2-g2', cat: 's2-gen', kind: 'app', level: 2, time: 10, title: 'Le piège uₙ₊₁ ≠ uₙ + 1', ref: 'type manuel ex. 76, 80, 139 p. 91 et p. 99',
       intro: L`$u_n=2n^2-1$ ; $v_0=2$ et $v_{n+1}=2v_n^2-1$ ; $w_0=3$ et $w_{n+1}=0{,}5\,w_n-7$.`,
       qs: [
         { q: L`Exprimer $u_{n+1}$ en fonction de $n$ (forme développée).`, ans: [en('2n^2+4n+1', 'uₙ₊₁ =', [0.5, 6], [{ v: '2n^2', m: L`Ça, c'est $u_n+1$ ! Il faut remplacer $n$ par $n+1$ : $2(n+1)^2-1$.` }])],
@@ -44,7 +48,7 @@
       ],
     },
     {
-      id: 's2-g3', cat: 's2-gen', level: 2, time: 12, title: 'Conjecturer une formule, suite périodique', ref: 'type manuel ex. 140, 156',
+      id: 's2-g3', cat: 's2-gen', kind: 'pb', level: 2, time: 12, title: 'Conjecturer une formule, suite périodique', ref: 'type manuel ex. 140, 156 p. 99 et p. 102',
       intro: L`$(u_n)$ : $u_0=4$ et $u_{n+1}=2u_n-3$. $(a_n)$ : $a_0=2$ et $a_{n+1}=\dfrac{1}{1-a_n}$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$, $u_3$.`, ans: [num('u₁ =', '5'), num('u₂ =', '7'), num('u₃ =', '11')], sol: L`$5$, $7$, $11$.` },
@@ -58,7 +62,7 @@
 
     // ================================================================== ARITHMÉTIQUES
     {
-      id: 's2-a1', cat: 's2-arith', level: 1, time: 10, title: 'Formule explicite et somme', ref: 'type manuel ex. 100, 101, 109',
+      id: 's2-a1', cat: 's2-arith', kind: 'app', level: 1, time: 10, title: 'Formule explicite et somme', ref: 'type manuel ex. 100, 101, 109 p. 93 et p. 94',
       intro: L`Trois suites arithmétiques.`,
       qs: [
         { q: L`a) $u_0=3$, raison $2$ : $u_n$, $u_6$ et $S=u_0+u_1+\dots+u_{10}$.`, ans: [en('3+2n', 'uₙ ='), num('u₆ =', '15'), num('S =', '143')],
@@ -69,7 +73,7 @@
       ],
     },
     {
-      id: 's2-a2', cat: 's2-arith', level: 2, time: 8, title: 'Sommes de termes consécutifs', ref: 'type manuel ex. 50, 55, 145',
+      id: 's2-a2', cat: 's2-arith', kind: 'app', level: 2, time: 8, title: 'Sommes de termes consécutifs', ref: 'type manuel ex. 50, 55, 145 p. 89 et p. 99',
       intro: L`Rappel : $1+2+\dots+n=\dfrac{n(n+1)}2$ ; somme de termes arithmétiques $=\text{nombre de termes}\times\dfrac{\text{premier}+\text{dernier}}2$.`,
       qs: [
         { q: L`Calculer $1+2+\dots+10$ et $1+2+\dots+99$.`, ans: [num('1+…+10 =', '55'), num('1+…+99 =', '4950')], sol: L`$\dfrac{10\times11}2=55$ ; $\dfrac{99\times100}2=4950$.` },
@@ -79,7 +83,7 @@
       ],
     },
     {
-      id: 's2-a3', cat: 's2-arith', level: 2, time: 8, title: 'Abonnement qui augmente chaque mois', ref: 'type manuel ex. 110, 111',
+      id: 's2-a3', cat: 's2-arith', kind: 'pb', level: 2, time: 8, title: 'Abonnement qui augmente chaque mois', ref: 'type manuel ex. 110 p. 94',
       intro: L`Un abonnement coûte 30 € le 1er mois, puis augmente de 1,50 € chaque mois. $u_n$ = prix du $n$-ième mois ($u_1=30$).`,
       qs: [
         { q: L`Nature de la suite, $u_n$ en fonction de $n$, prix du 12e mois.`, ans: [choice('Suite', ['arithmétique de raison 1,5', 'géométrique de raison 1,5', 'ni l\'un ni l\'autre'], 0), en('30+1.5(n-1)', 'uₙ =', [1, 30]), num('u₁₂ =', '46.5')],
@@ -90,7 +94,7 @@
 
     // ================================================================== GÉOMÉTRIQUES
     {
-      id: 's2-q1', cat: 's2-geo', level: 1, time: 10, title: 'Formule explicite et somme', ref: 'type manuel ex. 59, 60, 63, 117',
+      id: 's2-q1', cat: 's2-geo', kind: 'app', level: 1, time: 10, title: 'Formule explicite et somme', ref: 'type manuel ex. 59, 63, 117 p. 89 et p. 95',
       intro: L`Rappel : $1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}$ ($q\neq1$).`,
       qs: [
         { q: L`a) $w_0=3$, raison 4 : $w_1$, $w_2$, $w_3$ et $w_n$.`, ans: [num('w₁ =', '12'), num('w₂ =', '48'), num('w₃ =', '192'), en('3*4^n', 'wₙ =')],
@@ -102,7 +106,7 @@
       ],
     },
     {
-      id: 's2-q2', calc: true, cat: 's2-geo', level: 2, time: 10, title: 'Sommes géométriques', ref: 'type manuel ex. 58, 120, 163',
+      id: 's2-q2', calc: true, cat: 's2-geo', kind: 'app', level: 2, time: 10, title: 'Sommes géométriques', ref: 'type manuel ex. 58, 120 p. 89 et p. 95',
       intro: L`Attention au **nombre de termes** : de $q^0$ à $q^n$, il y en a $n+1$.`,
       qs: [
         { q: L`$w_n=4\left(\dfrac13\right)^{n-1}$ pour $n\geq1$ : calculer $w_1+\dots+w_{10}$ (forme exacte).`, ans: [num('somme =', '6(1-3^(-10))')],
@@ -112,7 +116,7 @@
       ],
     },
     {
-      id: 's2-q3', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'Pourcentages et échiquier', ref: 'type manuel ex. 128, 133',
+      id: 's2-q3', calc: true, cat: 's2-geo', kind: 'pb', level: 2, time: 12, title: 'Pourcentages et échiquier', ref: 'type manuel ex. 128, 133 p. 96 et p. 97',
       intro: L`**a)** Une production de 2000 unités la 1re année augmente de 10 % par an ($u_0=2000$). **b)** On pose 1 grain de riz sur la 1re case d'un échiquier, 2 sur la 2e, 4 sur la 3e… (64 cases).`,
       qs: [
         { q: L`a) $u_1$, $u_2$, $u_3$, puis $u_n$.`, ans: [num('u₁ =', '2200'), num('u₂ =', '2420'), num('u₃ =', '2662'), en('2000*1.1^n', 'uₙ =')],
@@ -126,7 +130,7 @@
 
     // ================================================================== SENS DE VARIATION
     {
-      id: 's2-v1', cat: 's2-var', level: 2, time: 10, title: 'Étudier le signe de uₙ₊₁ − uₙ', ref: 'type manuel ex. 78, 152',
+      id: 's2-v1', cat: 's2-var', kind: 'app', level: 2, time: 10, title: 'Étudier le signe de uₙ₊₁ − uₙ', ref: 'type manuel ex. 78, 152 p. 91 et p. 101',
       intro: L`$u_n=\dfrac{n+2}{n+1}$, $v_n=n^2-5n$, $w_n=3\times0{,}8^n$.`,
       qs: [
         { q: L`$u_0$, $u_{99}$ et $u_{n+1}-u_n$ (réduit au même dénominateur).`, ans: [num('u₀ =', '2'), num('u₉₉ =', '101/100'), en('-1/((n+1)(n+2))', 'uₙ₊₁ − uₙ =')],
@@ -140,7 +144,7 @@
 
     // ================================================================== ALGORITHMES
     {
-      id: 's2-al1', calc: true, cat: 's2-algo', level: 2, time: 10, title: 'Programmes Python et tours de Hanoï', ref: 'type manuel ex. 132, 155',
+      id: 's2-al1', calc: true, cat: 's2-algo', kind: 'pb', level: 2, time: 10, title: 'Programmes Python et tours de Hanoï', ref: 'type manuel ex. 132, 155 p. 97 et p. 102',
       intro: L`**Programme 1 :**${py('def suite(n):\n    u = 4\n    for i in range(n):\n        u = 2*u - 3\n    return u')}**Programme 2 :**${py('u = 2000\nn = 0\nwhile u &lt; 5000:\n    u = u * 1.1\n    n = n + 1\nprint(n)')}`,
       qs: [
         { q: L`Que renvoie suite(3) ?`, ans: [num('suite(3) =', '11')], sol: L`$4\to5\to7\to11$.` },
@@ -153,7 +157,7 @@
 
     // ================================================================== PROBLÈMES
     {
-      id: 's2-p1', calc: true, cat: 's2-pb', level: 3, time: 15, title: 'Médicament : suite arithmético-géométrique', ref: 'type manuel ex. 137, 153',
+      id: 's2-p1', calc: true, cat: 's2-pb', kind: 'pb', level: 3, time: 15, title: 'Médicament : suite arithmético-géométrique', ref: 'type manuel ex. 137, 153 p. 98 et p. 101',
       intro: L`Un patient prend 400 mg d'un médicament chaque jour ; chaque jour, 25 % de la quantité présente est éliminée. $a_0=400$ et $a_{n+1}=0{,}75\,a_n+400$.`,
       qs: [
         { q: L`Calculer $a_1$ et $a_2$.`, ans: [num('a₁ =', '700'), num('a₂ =', '925')], sol: L`$a_1=300+400=700$ ; $a_2=525+400=925$.` },
@@ -166,7 +170,7 @@
 
     // ================================================================== VRAI / FAUX
     {
-      id: 's2-vf1', cat: 's2-vf', level: 1, time: 6, title: 'Vrai / Faux : suites', ref: 'type manuel ex. 53, 98, 107, 123',
+      id: 's2-vf1', cat: 's2-vf', kind: 'app', level: 1, time: 6, title: 'Vrai / Faux : suites', ref: 'type manuel ex. 53, 62, 107 p. 89 et p. 94',
       intro: L`Justifier chaque réponse.`,
       qs: [
         { q: L`La suite $u_n=n^2$ est arithmétique.`, ans: [vf(false)], sol: L`**Faux** : $u_1-u_0=1$, $u_2-u_1=3$ : la différence n'est pas constante.` },
@@ -179,7 +183,7 @@
 
     // ================================================================== AJOUTS : MODES DE GÉNÉRATION
     {
-      id: 's2-g4', cat: 's2-gen', level: 1, time: 8, title: 'Suite définie par une fonction', ref: 'type manuel ex. 74, 77',
+      id: 's2-g4', cat: 's2-gen', kind: 'app', level: 1, time: 8, title: 'Suite définie par une fonction', ref: 'type manuel ex. 76, 81 p. 91',
       intro: L`$u_n=f(n)$ pour tout $n\in\mathbb N$, avec $f(x)=\dfrac{2x+1}{x+3}$.`,
       qs: [
         { q: L`Calculer $u_0$, $u_1$ et $u_5$ (valeurs exactes).`, ans: [num('u₀ =', '1/3'), num('u₁ =', '3/4'), num('u₅ =', '11/8')],
@@ -194,7 +198,7 @@
       ],
     },
     {
-      id: 's2-g5', cat: 's2-gen', level: 2, time: 10, title: 'Conjecturer, puis vérifier une formule', ref: 'type manuel ex. 82, 140',
+      id: 's2-g5', cat: 's2-gen', kind: 'pb', level: 2, time: 10, title: 'Conjecturer, puis vérifier une formule', ref: 'type manuel ex. 78, 140 p. 91 et p. 99',
       intro: L`$u_0=1$ et $u_{n+1}=u_n+2n+3$ pour tout $n\in\mathbb N$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$, $u_3$ et $u_4$.`, ans: [num('u₁ =', '4'), num('u₂ =', '9'), num('u₃ =', '16'), num('u₄ =', '25')],
@@ -205,7 +209,7 @@
       ],
     },
     {
-      id: 's2-g6', cat: 's2-gen', level: 1, time: 8, title: 'Un motif en allumettes', ref: 'type manuel ex. 84',
+      id: 's2-g6', cat: 's2-gen', kind: 'pb', level: 1, time: 8, title: 'Un motif en allumettes', ref: 'type manuel ex. 70, 138 p. 90 et p. 98',
       intro: L`On aligne des carrés faits d'allumettes : 1 carré utilise 4 allumettes, 2 carrés accolés en utilisent 7, 3 carrés en utilisent 10… On note $a_n$ le nombre d'allumettes pour $n$ carrés ($n\geq1$).`,
       qs: [
         { q: L`Combien faut-il d'allumettes pour 4 carrés ? pour 10 carrés ?`, ans: [num('a₄ =', '13'), num('a₁₀ =', '31')],
@@ -217,7 +221,7 @@
       ],
     },
     {
-      id: 's2-g7', cat: 's2-gen', level: 2, time: 10, title: 'Indices décalés : uₙ₋₁, uₙ₊₁, u₂ₙ', ref: 'type manuel ex. 79, 81',
+      id: 's2-g7', cat: 's2-gen', kind: 'app', level: 2, time: 10, title: 'Indices décalés : uₙ₋₁, uₙ₊₁, u₂ₙ', ref: 'type manuel ex. 16, 76 p. 73 et p. 91',
       intro: L`$u_n=n^2-4n+1$ pour tout $n\in\mathbb N$.`,
       qs: [
         { q: L`Exprimer $u_{n-1}$ et $u_{n+1}$ en fonction de $n$ (formes développées).`,
@@ -233,7 +237,7 @@
 
     // ================================================================== AJOUTS : ARITHMÉTIQUES
     {
-      id: 's2-a4', cat: 's2-arith', level: 1, time: 8, title: 'Reconnaître une suite arithmétique', ref: 'type manuel ex. 95, 96, 104',
+      id: 's2-a4', cat: 's2-arith', kind: 'app', level: 1, time: 8, title: 'Reconnaître une suite arithmétique', ref: 'type manuel ex. 103, 104 p. 93',
       intro: L`Méthode : on calcule $u_{n+1}-u_n$. Si on trouve une **constante** (sans $n$), la suite est arithmétique et cette constante est la raison.`,
       qs: [
         { q: L`a) $u_n=5-3n$.`, ans: [choice('(uₙ) est', ['arithmétique', 'non arithmétique'], 0), num('raison =', '-3')],
@@ -247,7 +251,7 @@
       ],
     },
     {
-      id: 's2-a5', cat: 's2-arith', level: 2, time: 10, title: 'Retrouver le premier terme et la raison', ref: 'type manuel ex. 102, 106',
+      id: 's2-a5', cat: 's2-arith', kind: 'app', level: 2, time: 10, title: 'Retrouver le premier terme et la raison', ref: 'type manuel ex. 54, 102 p. 89 et p. 93',
       intro: L`$(u_n)$ est une suite arithmétique telle que $u_3=11$ et $u_{10}=32$.`,
       qs: [
         { q: L`Calculer la raison $r$ et $u_0$.`, ans: [num('r =', '3'), num('u₀ =', '2')],
@@ -261,7 +265,7 @@
       ],
     },
     {
-      id: 's2-a6', cat: 's2-arith', level: 2, time: 10, title: 'Sommes d\'entiers', ref: 'type manuel ex. 108, 145',
+      id: 's2-a6', cat: 's2-arith', kind: 'app', level: 2, time: 10, title: 'Sommes d\'entiers', ref: 'type manuel ex. 104, 110, 145 p. 93 et p. 94 et p. 99',
       intro: L`Somme de termes consécutifs d'une suite arithmétique $=\text{(nombre de termes)}\times\dfrac{\text{premier}+\text{dernier}}{2}$.`,
       qs: [
         { q: L`$S_1=2+4+6+\dots+200$.`, ans: [num('S₁ =', '10100')], sol: L`$S_1=2(1+2+\dots+100)=2\times5050=10\,100$ (ou : 100 termes, $100\times\dfrac{2+200}2$).` },
@@ -275,7 +279,7 @@
       ],
     },
     {
-      id: 's2-a7', cat: 's2-arith', level: 2, time: 10, title: 'Épargne qui augmente chaque semaine', ref: 'type manuel ex. 110',
+      id: 's2-a7', cat: 's2-arith', kind: 'pb', level: 2, time: 10, title: 'Épargne qui augmente chaque semaine', ref: 'type manuel ex. 110 p. 94',
       intro: L`Sam met 20 € de côté la 1re semaine, puis chaque semaine 5 € de plus que la semaine précédente. $u_n$ = somme mise de côté la $n$-ième semaine ($u_1=20$).`,
       qs: [
         { q: L`Exprimer $u_n$ en fonction de $n$ et calculer $u_{10}$.`, ans: [en('20+5(n-1)', 'uₙ =', [1, 30], [{ v: '20+5n', m: L`Vérifie avec $n=1$ : on doit trouver $u_1=20$. Ici le premier terme est $u_1$, donc $u_n=u_1+(n-1)r$.` }]), num('u₁₀ =', '65')],
@@ -287,7 +291,7 @@
       ],
     },
     {
-      id: 's2-a8', cat: 's2-arith', level: 2, time: 10, title: 'Les gradins d\'une tribune', ref: 'type manuel ex. 111, 147',
+      id: 's2-a8', cat: 's2-arith', kind: 'pb', level: 2, time: 10, title: 'Les gradins d\'une tribune', ref: 'type manuel ex. 110, 113 p. 94',
       intro: L`Une tribune compte 16 places au 1er rang, et chaque rang a 3 places de plus que le précédent.`,
       qs: [
         { q: L`Nombre de places au 20e rang, et nombre total de places pour 20 rangs.`, ans: [num('20e rang :', '73'), num('total 20 rangs :', '890')],
@@ -300,7 +304,7 @@
 
     // ================================================================== AJOUTS : GÉOMÉTRIQUES
     {
-      id: 's2-q4', cat: 's2-geo', level: 1, time: 8, title: 'Reconnaître une suite géométrique', ref: 'type manuel ex. 113, 114',
+      id: 's2-q4', cat: 's2-geo', kind: 'app', level: 1, time: 8, title: 'Reconnaître une suite géométrique', ref: 'type manuel ex. 122 p. 95',
       intro: L`Méthode (termes non nuls) : on calcule $\dfrac{u_{n+1}}{u_n}$, ou on écrit $u_n$ sous la forme $u_0\times q^n$. Si le quotient est une **constante**, la suite est géométrique de raison $q$.`,
       qs: [
         { q: L`a) $u_n=3\times2^n$.`, ans: [choice('(uₙ) est', ['géométrique', 'non géométrique'], 0), num('raison =', '2')], sol: L`$\dfrac{u_{n+1}}{u_n}=\dfrac{3\times2^{n+1}}{3\times2^n}=2$.` },
@@ -312,7 +316,7 @@
       ],
     },
     {
-      id: 's2-q5', cat: 's2-geo', level: 2, time: 10, title: 'Retrouver la raison et le premier terme', ref: 'type manuel ex. 118, 119',
+      id: 's2-q5', cat: 's2-geo', kind: 'app', level: 2, time: 10, title: 'Retrouver la raison et le premier terme', ref: 'type manuel ex. 61 p. 89',
       intro: L`Deux suites géométriques **à termes positifs**.`,
       qs: [
         { q: L`a) $u_2=12$ et $u_5=324$ : raison, $u_0$, puis $u_n$.`, ans: [num('q =', '3'), num('u₀ =', '4/3'), en('(4/3)*3^n', 'uₙ =')],
@@ -324,7 +328,7 @@
       ],
     },
     {
-      id: 's2-q6', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'La voiture qui perd de la valeur', ref: 'type manuel ex. 127, 129',
+      id: 's2-q6', calc: true, cat: 's2-geo', kind: 'pb', level: 2, time: 12, title: 'La voiture qui perd de la valeur', ref: 'type manuel ex. 124, 127 p. 95 et p. 96',
       intro: L`Une voiture achetée 24 000 € perd 15 % de sa valeur chaque année. $v_n$ = valeur après $n$ années ($v_0=24000$). Calculatrice autorisée.`,
       qs: [
         { q: L`Calculer $v_1$ et $v_2$, puis exprimer $v_n$ en fonction de $n$.`, ans: [num('v₁ =', '20400'), num('v₂ =', '17340'), en('24000*0.85^n', 'vₙ =', [0.5, 6], [{ v: '24000-3600n', m: L`Baisser de 15 % chaque année, c'est **multiplier** par $0{,}85$ (pas enlever 3600 € à chaque fois) : la suite est géométrique.` }])],
@@ -337,7 +341,7 @@
       ],
     },
     {
-      id: 's2-q7', calc: true, cat: 's2-geo', level: 2, time: 12, title: 'Intérêts simples ou composés ?', ref: 'type manuel ex. 131',
+      id: 's2-q7', calc: true, cat: 's2-geo', kind: 'pb', level: 2, time: 12, title: 'Intérêts simples ou composés ?', ref: 'type manuel ex. 115, 151 p. 95 et p. 101',
       intro: L`On place 1000 €. Placement A : 40 € d'intérêts chaque année (intérêts simples). Placement B : 3 % par an (intérêts composés). $a_n$ et $b_n$ = capital après $n$ années. Calculatrice autorisée.`,
       qs: [
         { q: L`Exprimer $a_n$ et $b_n$ en fonction de $n$.`, ans: [en('1000+40n', 'aₙ ='), en('1000*1.03^n', 'bₙ ='), choice('Nature', ['(aₙ) géométrique et (bₙ) arithmétique', '(aₙ) arithmétique et (bₙ) géométrique', 'les deux sont géométriques'], 1)],
@@ -350,7 +354,7 @@
       ],
     },
     {
-      id: 's2-q8', calc: true, cat: 's2-geo', level: 3, time: 15, title: 'Les rebonds d\'une balle', ref: 'type manuel ex. 134, 163',
+      id: 's2-q8', calc: true, cat: 's2-geo', kind: 'pb', level: 3, time: 15, title: 'Les rebonds d\'une balle', ref: 'type manuel ex. 126 p. 96',
       intro: L`On lâche une balle d'une hauteur de 10 m. À chaque rebond, elle remonte à 60 % de la hauteur précédente. $h_n$ = hauteur atteinte après le $n$-ième rebond ($h_0=10$).`,
       qs: [
         { q: L`Calculer $h_1$, $h_2$, $h_3$ et exprimer $h_n$.`, ans: [num('h₁ =', '6'), num('h₂ =', '3.6'), num('h₃ =', '2.16'), en('10*0.6^n', 'hₙ =')],
@@ -365,7 +369,7 @@
 
     // ================================================================== AJOUTS : SENS DE VARIATION
     {
-      id: 's2-v2', cat: 's2-var', level: 2, time: 10, title: 'Méthode du quotient', ref: 'type manuel ex. 89, 151',
+      id: 's2-v2', cat: 's2-var', kind: 'pb', level: 2, time: 10, title: 'Méthode du quotient', ref: 'type manuel ex. 77 p. 91',
       intro: L`Pour une suite à termes **strictement positifs**, on peut comparer $\dfrac{u_{n+1}}{u_n}$ à 1. Pour $n\geq1$ : $u_n=\dfrac{2^n}{n}$ et $v_n=\dfrac{n}{2^n}$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$, $u_3$.`, ans: [num('u₁ =', '2'), num('u₂ =', '2'), num('u₃ =', '8/3')], sol: L`$2$, $2$, $\dfrac83$.` },
@@ -376,7 +380,7 @@
       ],
     },
     {
-      id: 's2-v3', cat: 's2-var', level: 2, time: 10, title: 'Utiliser une fonction (lien avec la dérivation)', ref: 'type manuel ex. 90',
+      id: 's2-v3', cat: 's2-var', kind: 'pb', level: 2, time: 10, title: 'Utiliser une fonction (lien avec la dérivation)', ref: 'type manuel ex. 79 p. 91',
       intro: L`$u_n=f(n)$ pour tout $n\in\mathbb N$, avec $f(x)=\dfrac{3x-1}{x+2}$ sur $[0;+\infty[$. Si $f$ est croissante sur $[0;+\infty[$, alors $(u_n)$ est croissante.`,
       qs: [
         { q: L`Calculer $f'(x)$.`, ans: [Lecons.h.fx('7/(x+2)^2', [0, 5], [Lecons.h.TR.quot('3'), Lecons.h.TR.inv('-7/(x+2)^2')])],
@@ -388,7 +392,7 @@
       ],
     },
     {
-      id: 's2-v4', cat: 's2-var', level: 2, time: 10, title: 'Croissante, puis décroissante', ref: 'type manuel ex. 152',
+      id: 's2-v4', cat: 's2-var', kind: 'pb', level: 2, time: 10, title: 'Croissante, puis décroissante', ref: 'type manuel ex. 77, 112 p. 91 et p. 94',
       intro: L`$u_0=1$ et $u_{n+1}=u_n-2n+5$ pour tout $n\in\mathbb N$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$, $u_3$, $u_4$.`, ans: [num('u₁ =', '6'), num('u₂ =', '9'), num('u₃ =', '10'), num('u₄ =', '9')], sol: L`$6$, $9$, $10$, $9$.` },
@@ -398,7 +402,7 @@
       ],
     },
     {
-      id: 's2-v5', cat: 's2-var', level: 1, time: 6, title: 'Suites géométriques : les 4 cas', ref: 'type manuel ex. 121',
+      id: 's2-v5', cat: 's2-var', kind: 'app', level: 1, time: 6, title: 'Suites géométriques : les 4 cas', ref: 'type manuel ex. 117 à 120 p. 95',
       intro: L`Le sens de variation de $u_n=u_0\times q^n$ dépend de $q$ **et** du signe de $u_0$.`,
       qs: [
         { q: L`a) $u_n=5\times0{,}9^n$`, ans: [choice('Sens', ['croissante', 'décroissante', 'ni croissante ni décroissante'], 1)], sol: L`$0<q<1$ et $u_0>0$ : décroissante.` },
@@ -411,7 +415,7 @@
 
     // ================================================================== AJOUTS : ALGORITHMES
     {
-      id: 's2-al2', calc: true, cat: 's2-algo', level: 2, time: 10, title: 'Compléter un algorithme de seuil', ref: 'type manuel ex. 135',
+      id: 's2-al2', calc: true, cat: 's2-algo', kind: 'pb', level: 2, time: 10, title: 'Compléter un algorithme de seuil', ref: 'type manuel ex. 92, 132 p. 92 et p. 97',
       intro: L`On reprend la voiture : $v_0=24000$ et $v_{n+1}=0{,}85\,v_n$. On veut savoir en quelle année elle vaut moins de 6000 €.${py('v = 24000\nn = 0\nwhile ............ :\n    v = 0.85 * v\n    n = n + 1\nprint(n)')}`,
       qs: [
         { q: L`Quelle condition faut-il écrire après while ?`, ans: [choice('Condition', ['v &lt; 6000', 'n &lt; 6000', 'v >= 6000', 'v > 0.85'], 2)],
@@ -422,7 +426,7 @@
       ],
     },
     {
-      id: 's2-al3', cat: 's2-algo', level: 2, time: 10, title: 'Une somme calculée en Python', ref: 'type manuel ex. 136',
+      id: 's2-al3', cat: 's2-algo', kind: 'pb', level: 2, time: 10, title: 'Une somme calculée en Python', ref: 'type manuel ex. 85, 131 p. 92 et p. 96',
       intro: L`${py('def somme(n):\n    s = 0\n    u = 3\n    for i in range(n + 1):\n        s = s + u\n        u = u + 4\n    return s')}`,
       qs: [
         { q: L`Que calcule somme(n) ?`, ans: [choice('somme(n) =', ['le terme uₙ de la suite uₙ = 3 + 4n', 'u₀ + u₁ + … + uₙ, avec uₙ = 3 + 4n', '3 + 4 + 5 + … + n'], 1)],
@@ -434,7 +438,7 @@
       ],
     },
     {
-      id: 's2-al4', cat: 's2-algo', level: 1, time: 8, title: 'Faire tourner un programme à la main', ref: 'type manuel ex. 154',
+      id: 's2-al4', cat: 's2-algo', kind: 'app', level: 1, time: 8, title: 'Faire tourner un programme à la main', ref: 'type manuel ex. 43, 44 p. 88',
       intro: L`${py('u = 1\nfor i in range(1, 5):\n    u = u * i + 1\nprint(u)')}`,
       qs: [
         { q: L`Quelles valeurs prend i ?`, ans: [choice('i prend les valeurs', ['0, 1, 2, 3, 4', '1, 2, 3, 4, 5', '1, 2, 3, 4'], 2)], sol: L`range(1, 5) va de 1 à 4 (5 est exclu).` },
@@ -443,7 +447,7 @@
       ],
     },
     {
-      id: 's2-al5', cat: 's2-algo', level: 2, time: 8, title: 'Une liste de termes', ref: 'type manuel ex. 157',
+      id: 's2-al5', cat: 's2-algo', kind: 'app', level: 2, time: 8, title: 'Une liste de termes', ref: 'type manuel ex. 130 p. 96',
       intro: L`${py('L = [2 * 3**k for k in range(6)]\nprint(L)\nprint(sum(L))')}`,
       qs: [
         { q: L`Que contient la liste L ?`, ans: [choice('L contient', ['les termes u₁ à u₆ de uₙ = 2 × 3ⁿ', 'les termes u₀ à u₅ de uₙ = 2 × 3ⁿ', 'six termes d\'une suite arithmétique'], 1), num('nombre d\'éléments', '6'), num('dernier élément', '486')],
@@ -454,7 +458,7 @@
 
     // ================================================================== AJOUTS : PROBLÈMES
     {
-      id: 's2-p2', calc: true, cat: 's2-pb', level: 3, time: 15, title: 'Abonnés : 10 % partent, 300 arrivent', ref: 'type manuel ex. 137',
+      id: 's2-p2', calc: true, cat: 's2-pb', kind: 'pb', level: 3, time: 15, title: 'Abonnés : 10 % partent, 300 arrivent', ref: 'type manuel ex. 66, 137 p. 90 et p. 98',
       intro: L`Une chaîne compte 1000 abonnés. Chaque mois, 10 % des abonnés se désabonnent et 300 nouveaux s'abonnent. $a_n$ = nombre d'abonnés après $n$ mois ($a_0=1000$).`,
       qs: [
         { q: L`Calculer $a_1$, $a_2$ et choisir la relation de récurrence.`, ans: [num('a₁ =', '1200'), num('a₂ =', '1380'), choice('Relation', [L`$a_{n+1}=1{,}1\,a_n+300$`, L`$a_{n+1}=a_n-0{,}1+300$`, L`$a_{n+1}=0{,}9\,a_n+300$`], 2)],
@@ -466,7 +470,7 @@
       ],
     },
     {
-      id: 's2-p3', cat: 's2-pb', level: 3, time: 12, title: 'Suite auxiliaire : l\'inverse est arithmétique', ref: 'type manuel ex. 158',
+      id: 's2-p3', cat: 's2-pb', kind: 'pb', level: 3, time: 12, title: 'Suite auxiliaire : l\'inverse est arithmétique', ref: 'aller plus loin',
       intro: L`$u_0=1$ et $u_{n+1}=\dfrac{u_n}{1+2u_n}$. On admet que $u_n>0$ pour tout $n$, et on pose $v_n=\dfrac{1}{u_n}$.`,
       qs: [
         { q: L`Calculer $u_1$, $u_2$, $u_3$.`, ans: [num('u₁ =', '1/3'), num('u₂ =', '1/5'), num('u₃ =', '1/7')], sol: L`$\dfrac13$, $\dfrac15$, $\dfrac17$.` },
@@ -478,7 +482,7 @@
       ],
     },
     {
-      id: 's2-p4', calc: true, cat: 's2-pb', level: 3, time: 12, title: 'Un lac pollué', ref: 'type manuel ex. 153, 160',
+      id: 's2-p4', calc: true, cat: 's2-pb', kind: 'pb', level: 3, time: 12, title: 'Un lac pollué', ref: 'type manuel ex. 153 p. 101',
       intro: L`Un lac contient 200 t de polluant. Chaque année, 20 % du polluant est éliminé naturellement, mais 10 t sont rejetées. $p_0=200$ et $p_{n+1}=0{,}8\,p_n+10$.`,
       qs: [
         { q: L`Calculer $p_1$ et $p_2$.`, ans: [num('p₁ =', '170'), num('p₂ =', '146')], sol: L`$p_1=160+10=170$, $p_2=136+10=146$.` },
@@ -489,7 +493,7 @@
       ],
     },
     {
-      id: 's2-p5', calc: true, cat: 's2-pb', level: 2, time: 12, title: 'Deux forfaits à comparer', ref: 'type manuel ex. 130',
+      id: 's2-p5', calc: true, cat: 's2-pb', kind: 'pb', level: 2, time: 12, title: 'Deux forfaits à comparer', ref: 'type manuel ex. 134, 151 p. 97 et p. 101',
       intro: L`Offre A : 50 € le 1er mois, puis 2 € de plus chaque mois. Offre B : 40 € le 1er mois, puis 4 % de plus chaque mois. $a_n$ et $b_n$ = prix du $n$-ième mois ($n\geq1$). Calculatrice autorisée.`,
       qs: [
         { q: L`Exprimer $a_n$ et $b_n$ en fonction de $n$.`, ans: [en('48+2n', 'aₙ =', [1, 24]), en('40*1.04^(n-1)', 'bₙ =', [1, 24])],
@@ -501,7 +505,7 @@
       ],
     },
     {
-      id: 's2-p6', calc: true, cat: 's2-pb', level: 3, time: 12, title: 'La suite de Fibonacci', ref: 'aller plus loin',
+      id: 's2-p6', calc: true, cat: 's2-pb', kind: 'pb', level: 3, time: 12, title: 'La suite de Fibonacci', ref: 'type manuel algorithme 15 p. 86',
       intro: L`$F_1=F_2=1$ et $F_{n+2}=F_{n+1}+F_n$ pour tout $n\geq1$ : chaque terme est la somme des deux précédents.`,
       qs: [
         { q: L`Calculer $F_6$, $F_{10}$ et $F_{12}$.`, ans: [num('F₆ =', '8'), num('F₁₀ =', '55'), num('F₁₂ =', '144')], sol: L`$1,1,2,3,5,8,13,21,34,55,89,144$.` },
@@ -511,7 +515,7 @@
       ],
     },
     {
-      id: 's2-p7', cat: 's2-pb', level: 3, time: 12, title: 'Les nombres triangulaires', ref: 'aller plus loin',
+      id: 's2-p7', cat: 's2-pb', kind: 'pb', level: 3, time: 12, title: 'Les nombres triangulaires', ref: 'aller plus loin',
       intro: L`On note $T_n=1+2+\dots+n$ pour $n\geq1$ (nombre de points dans un triangle de $n$ rangées).`,
       qs: [
         { q: L`Calculer $T_{10}$, $T_{100}$ et exprimer $T_n$ en fonction de $n$.`, ans: [num('T₁₀ =', '55'), num('T₁₀₀ =', '5050'), en('n(n+1)/2', 'Tₙ =')], sol: L`$T_n=\dfrac{n(n+1)}2$ : $55$ et $5050$.` },
@@ -523,7 +527,7 @@
 
     // ================================================================== AJOUTS : VRAI / FAUX
     {
-      id: 's2-vf2', cat: 's2-vf', level: 2, time: 6, title: 'Vrai / Faux : variations', ref: 'type manuel ex. 92, 124',
+      id: 's2-vf2', cat: 's2-vf', kind: 'app', level: 2, time: 6, title: 'Vrai / Faux : variations', ref: 'type manuel ex. 86, 98 p. 92 et p. 93',
       intro: L`Justifier chaque réponse (un contre-exemple suffit pour « Faux »).`,
       qs: [
         { q: L`Si $(u_n)$ est croissante, alors $u_n\geq u_0$ pour tout $n$.`, ans: [vf(true)], sol: L`**Vrai** : $u_0\leq u_1\leq u_2\leq\dots$` },
@@ -534,7 +538,7 @@
       ],
     },
     {
-      id: 's2-vf3', cat: 's2-vf', level: 1, time: 6, title: 'QCM express : les formules', ref: 'type manuel ex. 98, 123',
+      id: 's2-vf3', cat: 's2-vf', kind: 'app', level: 1, time: 6, title: 'QCM express : les formules', ref: 'type manuel ex. 49, 57, 104, 146 p. 89 et p. 93 et p. 99',
       intro: L`Une seule bonne réponse par question, sans calculatrice.`,
       qs: [
         { q: L`$1+2+\dots+50=$`, ans: [choice('Réponse', [L`$2550$`, L`$1275$`, L`$1250$`, L`$1225$`], 1)], sol: L`$\dfrac{50\times51}2=1275$.` },
@@ -547,7 +551,7 @@
 
     // ================================================================== DS BLANC (format de ton prof)
     {
-      id: 's2-ds1', cat: 's2-ds', level: 1, time: 12, title: 'DS Suites : Ex. 1, modes de génération', ref: '4 points',
+      id: 's2-ds1', cat: 's2-ds', kind: 'app', level: 1, time: 12, title: 'DS Suites : Ex. 1, modes de génération', ref: '4 points',
       intro: L`$u_n=\dfrac{n+3}{2n+1}$ pour tout $n\in\mathbb N$ ; $v_0=2$ et $v_{n+1}=\dfrac{v_n}{2}+3$.`,
       qs: [
         { q: L`Calculer $u_0$, $u_1$, $u_2$, puis exprimer $u_{n+1}$ en fonction de $n$.`,
@@ -559,7 +563,7 @@
       ],
     },
     {
-      id: 's2-ds2', cat: 's2-ds', level: 2, time: 22, title: 'DS Suites : Ex. 2, calculs en série (a → e)', ref: '6 points',
+      id: 's2-ds2', cat: 's2-ds', kind: 'app', level: 2, time: 22, title: 'DS Suites : Ex. 2, calculs en série (a → e)', ref: '6 points',
       intro: L`Questions indépendantes, de difficulté croissante. **Donner la nature de chaque suite avant de calculer.** La e) est un piège.`,
       qs: [
         { q: L`a) $(u_n)$ arithmétique, $u_0=-3$, $r=4$ : $u_n$, $u_{25}$ et $S=u_0+\dots+u_{25}$.`, ans: [en('-3+4n', 'uₙ ='), num('u₂₅ =', '97'), num('S =', '1222')],
@@ -575,7 +579,7 @@
       ],
     },
     {
-      id: 's2-ds3', cat: 's2-ds', level: 2, time: 10, title: 'DS Suites : Ex. 3, sens de variation', ref: '2,5 points',
+      id: 's2-ds3', cat: 's2-ds', kind: 'app', level: 2, time: 10, title: 'DS Suites : Ex. 3, sens de variation', ref: '2,5 points',
       intro: L`Étudier le sens de variation de chaque suite en **justifiant**.`,
       qs: [
         { q: L`a) $u_n=2n^2-9n+1$.`, ans: [en('4n-7', 'uₙ₊₁ − uₙ ='), choice('(uₙ) est', ['croissante', 'décroissante jusqu\'à u₂, puis croissante', 'décroissante'], 1)],
@@ -587,7 +591,7 @@
       ],
     },
     {
-      id: 's2-ds4', cat: 's2-ds', level: 3, time: 12, title: 'DS Suites : Ex. 4, problème guidé', ref: '2,5 points',
+      id: 's2-ds4', cat: 's2-ds', kind: 'pb', level: 3, time: 12, title: 'DS Suites : Ex. 4, problème guidé', ref: '2,5 points',
       intro: L`$u_0=5$ et $u_{n+1}=3u_n-4$ pour tout $n\in\mathbb N$.`,
       qs: [
         { q: L`Calculer $u_1$ et $u_2$. Trouver le réel $\ell$ tel que $\ell=3\ell-4$.`, ans: [num('u₁ =', '11'), num('u₂ =', '29'), num('ℓ =', '2')], sol: L`$u_1=11$, $u_2=29$ ; $\ell=3\ell-4\iff\ell=2$.` },
@@ -598,7 +602,7 @@
       ],
     },
     {
-      id: 's2-ds5', cat: 's2-ds', level: 3, time: 12, title: 'DS Suites : Ex. 5, retrouver des paramètres', ref: '3 points',
+      id: 's2-ds5', cat: 's2-ds', kind: 'open', level: 3, time: 12, title: 'DS Suites : Ex. 5, retrouver des paramètres', ref: '3 points',
       intro: L`Deux suites dont on ne connaît que quelques informations.`,
       qs: [
         { q: L`a) $(u_n)$ est arithmétique, $u_4=17$ et $u_2+u_7=37$. Trouver $u_0$ et $r$.`, ans: [num('u₀ =', '5'), num('r =', '3')],

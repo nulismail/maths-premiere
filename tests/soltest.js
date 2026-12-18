@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const PUB = process.argv[2], VERB = process.argv.includes('-v');
 const win = {}; win.window = win; const ctx = vm.createContext(win);
-for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), ctx, { filename: f });
+for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch2-pb.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), ctx, { filename: f });
 const MC = win.MathCheck, P = win.PROBLEMS, C = win.CATEGORIES;
 const L = String.raw;
 let errs = 0, nEq = 0, nTv = 0, shown = 0;
@@ -79,7 +79,7 @@ function approx(seg, where) {
 }
 
 // ---------------------------------------------------------------- 1 et 2 : calculs des corrigés (et des indices)
-const SKIP = new Set([L`2a=-\dfrac{1}{a^2}`, L`x^2=36-12x`, L`x^2+36=72-12x`]); // corrigés où « = » exprime une équation à résoudre, vérifiés à la main
+const SKIP = new Set([L`2a=-\dfrac{1}{a^2}`, L`x^2=36-12x`, L`x^2+36=72-12x`, L`a+2a(q-1)=aq^2`, L`a^2+(aq)^2=(aq^2)^2`, L`1+q^2=q^4`, L`q^{n+2}=\dfrac34q^{n+1}-\dfrac18q^n`]); // corrigés où « = » exprime une équation à résoudre, vérifiés à la main
 function scan(html, where) {
   const s = String(html || '').replace(/<table[\s\S]*?<\/table>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   for (const m of s.matchAll(/\$\$?([^$]+?)\$\$?/g)) {

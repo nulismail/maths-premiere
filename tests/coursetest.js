@@ -6,7 +6,7 @@ const PUB = process.argv[2];
 const katex = require(path.resolve(PUB, '..', 'node_modules', 'katex'));
 const win = {}; win.window = win;
 const ctx = vm.createContext(win);
-for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js']) {
+for (const f of ['mathcheck.js', 'lecons.js', 'problems.js', 'ch2.js', 'ch2-pb.js', 'ch4.js', 'ch4-pb.js', 'ds.js', 'gen.js', 'cours-ch2.js', 'cours-ch3.js', 'cours-ch4.js', 'cours-ds.js']) {
   vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), ctx, { filename: f });
 }
 const MC = win.MathCheck, P = win.PROBLEMS, LS = win.LESSONS, CO = win.COURSES;

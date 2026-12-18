@@ -32,7 +32,8 @@ Essai local de la version en ligne : `npm run site` → http://localhost:8774/ma
 | `public/appli.html` + `appli.js` + `appli.css` | **L'appli publiée** (téléphone, PC, hors ligne, copie au stylet) |
 | `public/index.html` + `app.js`, `pad.*`, `server.js` | Version PC avec serveur local (`lancer.bat`, port 8770) : **non publiée** |
 | `public/lecons.js` | API de contenu : `Lecons.add(lecon, catégories, problèmes)`, aides `Lecons.h`, blocs de cours |
-| `public/ch2.js` | Ch. 2 **Suites** (exercices) |
+| `public/ch2.js` | Ch. 2 **Suites** : catégories et premiers exercices |
+| `public/ch2-pb.js` | Ch. 2 : deuxième banque, qui donne un exercice du même type pour **chaque numéro du manuel** (13 à 163). `selftest` vérifie qu'aucun numéro ne manque |
 | `public/problems.js` | Ch. 3 **Dérivation** (exercices) |
 | `public/ch4.js` | Ch. 4 **Variations** : catégories et exercices d'application |
 | `public/ch4-pb.js` | Ch. 4 : **problèmes** guidés / non guidés et DS blanc n° 2 |
